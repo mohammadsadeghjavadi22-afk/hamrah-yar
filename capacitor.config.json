@@ -1,0 +1,8 @@
+{
+  "appId": "ir.hamrahyar.app",
+  "appName": "همراه‌یار",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
