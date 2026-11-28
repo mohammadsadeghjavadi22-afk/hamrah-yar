@@ -2,117 +2,257 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10091f">
-  <title>همراه‌یار | راهی آسان برای انجام کارها</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #0b0912;
-      color: #fff;
-      font-family: Tahoma, sans-serif;
-      padding-bottom: 85px;
-    }
-    header {
-      padding: 24px 18px;
-      background: linear-gradient(135deg,#241044,#10091f);
-      border-bottom: 1px solid #39205e;
-    }
-    .brand { font-size: 25px; font-weight: bold; color: #c5a3ff; }
-    .slogan { color: #c5b8d7; font-size: 12px; margin-top: 8px; }
-    .search {
-      width: 100%; margin-top: 20px; padding: 14px;
-      border: 1px solid #49316b; border-radius: 14px;
-      background: #191323; color: white; outline: none;
-    }
-    main { padding: 18px; }
-    .welcome { font-size: 19px; margin: 8px 0; }
-    .date { color: #aaa0b9; font-size: 12px; }
-    h3 { color: #c5a3ff; margin-top: 28px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 12px;
-    }
-    .item {
-      background: linear-gradient(145deg,#211632,#15111e);
-      border: 1px solid #39264f;
-      border-radius: 17px;
-      padding: 17px 5px;
-      text-align: center;
-      cursor: pointer;
-      min-width: 0;
-    }
-    .item .emoji { font-size: 27px; display: block; margin-bottom: 10px; }
-    .item span:last-child { font-size: 11px; }
-    nav {
-      position: fixed; bottom: 0; right: 0; left: 0;
-      background: #151020; border-top: 1px solid #39264f;
-      display: flex; justify-content: space-around;
-      padding: 13px 4px;
-    }
-    nav button {
-      background: none; border: 0; color: #c5a3ff;
-      font-family: inherit; font-size: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10091f">
 <link rel="manifest" href="./manifest.json">
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js");
-  });
-}
-</script>
+<title>همراه‌یار</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0912;color:#fff;font-family:Tahoma,sans-serif;padding-bottom:85px}
+header{padding:22px 18px;background:linear-gradient(135deg,#30145a,#10091f);border-bottom:1px solid #49316b}
+.brand{font-size:25px;font-weight:bold;color:#d1b4ff}
+.slogan{font-size:12px;color:#c5b8d7;margin-top:7px}
+.search{width:100%;padding:14px;margin-top:18px;border-radius:13px;border:1px solid #49316b;background:#191323;color:white;font-size:14px}
+main{padding:18px}
+h3{color:#c5a3ff;margin:25px 0 13px}
+.welcome{font-size:19px;margin:8px 0}
+.date{font-size:12px;color:#aaa0b9}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.item{background:linear-gradient(145deg,#251839,#15111e);border:1px solid #39264f;border-radius:16px;padding:17px 4px;text-align:center;cursor:pointer;min-width:0}
+.item:active{background:#39205e}
+.emoji{display:block;font-size:27px;margin-bottom:9px}
+.item span:last-child{font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#151020;border-top:1px solid #39264f;display:flex;justify-content:space-around;padding:12px 3px;z-index:5}
+nav button{background:none;border:0;color:#c5a3ff;font-family:inherit;font-size:11px}
+nav button.active{color:white}
+.page{display:none}
+.page.active{display:block}
+.panel{background:#191323;border:1px solid #39264f;border-radius:16px;padding:16px;margin:12px 0}
+input,textarea,select{font-family:inherit}
+.field{width:100%;padding:13px;border-radius:10px;background:#0f0b18;border:1px solid #49316b;color:white;margin:7px 0}
+.btn{background:#7541b5;color:white;border:0;border-radius:10px;padding:12px 17px;font-family:inherit;margin:5px;cursor:pointer}
+.btn2{background:#292039;color:#d9c4ff;border:1px solid #49316b}
+.calc-display{width:100%;padding:18px;background:#0d0a14;border:1px solid #49316b;border-radius:12px;color:white;font-size:25px;text-align:left;direction:ltr;margin-bottom:12px}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-grid button{padding:17px 3px;border-radius:12px;background:#292039;border:1px solid #49316b;color:white;font-size:18px}
+.calc-grid button.operator{background:#503078}
+.note{padding:12px;background:#211632;border-radius:10px;margin:9px 0;overflow-wrap:anywhere}
+.small{font-size:12px;color:#aaa0b9}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">✦ همراه‌یار</div>
-    <div class="slogan">راهی آسان برای انجام کارها</div>
-    <input class="search" placeholder="جست‌وجو در همراه‌یار..." />
-  </header>
 
-  <main>
-    <div class="welcome">خوش آمدید 👋</div>
-    <div class="date">همراه همیشگی شما</div>
+<header>
+<div class="brand">✦ همراه‌یار</div>
+<div class="slogan">راهی آسان برای انجام کارها</div>
+<input id="search" class="search" placeholder="جست‌وجو در همراه‌یار..." oninput="searchTools()">
+</header>
 
-    <h3>ابزارهای روزمره</h3>
-    <section class="grid">
-      <div class="item"><span class="emoji">📅</span><span>تقویم</span></div>
-      <div class="item"><span class="emoji">🌤️</span><span>آب‌وهوا</span></div>
-      <div class="item"><span class="emoji">🧮</span><span>ماشین‌حساب</span></div>
-      <div class="item"><span class="emoji">📝</span><span>یادداشت</span></div>
-      <div class="item"><span class="emoji">💰</span><span>دخل‌وخرج</span></div>
-      <div class="item"><span class="emoji">📚</span><span>مطالعه</span></div>
-    </section>
+<main>
+<section id="home" class="page active">
+<div class="welcome">خوش آمدید 👋</div>
+<div class="date">همراه همیشگی شما</div>
 
-    <h3>مالی و اقتصادی</h3>
-    <section class="grid">
-      <div class="item"><span class="emoji">🪙</span><span>طلا و ارز</span></div>
-      <div class="item"><span class="emoji">💳</span><span>کارت بانکی</span></div>
-      <div class="item"><span class="emoji">📊</span><span>گزارش مالی</span></div>
-    </section>
+<h3>ابزارهای روزمره</h3>
+<div class="grid" id="tools">
+<div class="item" data-name="تقویم" onclick="openTool('calendar')"><span class="emoji">📅</span><span>تقویم</span></div>
+<div class="item" data-name="آب و هوا" onclick="openTool('weather')"><span class="emoji">🌤️</span><span>آب‌وهوا</span></div>
+<div class="item" data-name="ماشین حساب" onclick="openTool('calculator')"><span class="emoji">🧮</span><span>ماشین‌حساب</span></div>
+<div class="item" data-name="یادداشت" onclick="openTool('notes')"><span class="emoji">📝</span><span>یادداشت</span></div>
+<div class="item" data-name="دخل و خرج" onclick="openTool('finance')"><span class="emoji">💰</span><span>دخل‌وخرج</span></div>
+<div class="item" data-name="مطالعه" onclick="openTool('study')"><span class="emoji">📚</span><span>مطالعه</span></div>
+</div>
 
-    <h3>ارتباطات</h3>
-    <section class="grid">
-      <div class="item"><span class="emoji">💬</span><span>پیام‌رسان</span></div>
-    </section>
+<h3>مالی و اقتصادی</h3>
+<div class="grid">
+<div class="item" data-name="طلا و ارز" onclick="openTool('gold')"><span class="emoji">🪙</span><span>طلا و ارز</span></div>
+<div class="item" data-name="کارت بانکی" onclick="openTool('cards')"><span class="emoji">💳</span><span>کارت بانکی</span></div>
+<div class="item" data-name="گزارش مالی" onclick="openTool('reports')"><span class="emoji">📊</span><span>گزارش مالی</span></div>
+</div>
 
-    <h3>قرآن و معنویت</h3>
-    <section class="grid">
-      <div class="item"><span class="emoji">📖</span><span>قرآن و دعاها</span></div>
-      <div class="item"><span class="emoji">🕌</span><span>اوقات شرعی</span></div>
-    </section>
-  </main>
+<h3>ارتباطات</h3>
+<div class="grid">
+<div class="item" data-name="پیام رسان" onclick="openTool('messenger')"><span class="emoji">💬</span><span>پیام‌رسان</span></div>
+</div>
 
-  <nav>
-    <button>⌂<br>خانه</button>
-    <button>▦<br>ابزارها</button>
-    <button>♡<br>علاقه‌مندی</button>
-    <button>⚙<br>تنظیمات</button>
-  </nav>
+<h3>قرآن و معنویت</h3>
+<div class="grid">
+<div class="item" data-name="قرآن و دعا" onclick="openTool('quran')"><span class="emoji">📖</span><span>قرآن و دعاها</span></div>
+<div class="item" data-name="اوقات شرعی" onclick="openTool('prayer')"><span class="emoji">🕌</span><span>اوقات شرعی</span></div>
+</div>
+</section>
+
+<section id="calculator" class="page">
+<h3>🧮 ماشین‌حساب</h3>
+<div class="panel">
+<input id="display" class="calc-display" value="0" readonly>
+<div class="calc-grid">
+<button onclick="calcClear()">C</button>
+<button onclick="calcAdd('%')">%</button>
+<button onclick="calcDelete()">⌫</button>
+<button class="operator" onclick="calcAdd('/')">÷</button>
+<button onclick="calcAdd('7')">7</button>
+<button onclick="calcAdd('8')">8</button>
+<button onclick="calcAdd('9')">9</button>
+<button class="operator" onclick="calcAdd('*')">×</button>
+<button onclick="calcAdd('4')">4</button>
+<button onclick="calcAdd('5')">5</button>
+<button onclick="calcAdd('6')">6</button>
+<button class="operator" onclick="calcAdd('-')">−</button>
+<button onclick="calcAdd('1')">1</button>
+<button onclick="calcAdd('2')">2</button>
+<button onclick="calcAdd('3')">3</button>
+<button class="operator" onclick="calcAdd('+')">+</button>
+<button onclick="calcAdd('0')">0</button>
+<button onclick="calcAdd('.')">.</button>
+<button onclick="calcClear()">AC</button>
+<button class="operator" onclick="calcResult()">=</button>
+</div>
+</div>
+<button class="btn btn2" onclick="goHome()">بازگشت به خانه</button>
+</section>
+
+<section id="notes" class="page">
+<h3>📝 یادداشت‌های من</h3>
+<div class="panel">
+<textarea id="noteText" class="field" rows="4" placeholder="یادداشت خود را بنویس..."></textarea>
+<button class="btn" onclick="saveNote()">ذخیره یادداشت</button>
+</div>
+<div id="notesList"></div>
+<button class="btn btn2" onclick="goHome()">بازگشت</button>
+</section>
+
+<section id="favorites" class="page">
+<h3>♡ علاقه‌مندی‌ها</h3>
+<div class="panel">ابزارهای مورد علاقه‌ات را در نسخه‌های بعدی اینجا مدیریت می‌کنیم.</div>
+<button class="btn btn2" onclick="goHome()">بازگشت</button>
+</section>
+
+<section id="settings" class="page">
+<h3>⚙ تنظیمات همراه‌یار</h3>
+<div class="panel">
+<p>نام برنامه: همراه‌یار</p>
+<p>شعار: راهی آسان برای انجام کارها</p>
+<p>زبان: فارسی</p>
+<p>حالت نمایش: تیره</p>
+<p class="small">نسخه آزمایشی اولیه</p>
+</div>
+<button class="btn btn2" onclick="goHome()">بازگشت</button>
+</section>
+
+<section id="other" class="page">
+<h3 id="otherTitle">ابزار</h3>
+<div class="panel" id="otherContent"></div>
+<button class="btn btn2" onclick="goHome()">بازگشت به خانه</button>
+</section>
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">⌂<br>خانه</button>
+<button onclick="showPage('home',this)">▦<br>ابزارها</button>
+<button onclick="showPage('favorites',this)">♡<br>علاقه‌مندی</button>
+<button onclick="showPage('settings',this)">⚙<br>تنظیمات</button>
+</nav>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ document.getElementById('search').value='';
+ window.scrollTo(0,0);
+}
+function goHome(){showPage('home',document.querySelector('nav button'))}
+function openTool(id){
+ if(id==='calculator'||id==='notes'){
+  showPage(id);
+  if(id==='notes')renderNotes();
+  return;
+ }
+ const names={
+ calendar:'📅 تقویم',weather:'🌤️ آب‌وهوا',finance:'💰 دخل‌وخرج',
+ study:'📚 مطالعه',gold:'🪙 طلا و ارز',cards:'💳 کارت بانکی',
+ reports:'📊 گزارش مالی',messenger:'💬 پیام‌رسان',
+ quran:'📖 قرآن و دعاها',prayer:'🕌 اوقات شرعی'
+ };
+ document.getElementById('otherTitle').textContent=names[id]||'ابزار';
+ document.getElementById('otherContent').textContent=
+ 'بخش '+names[id]+' در برنامه توسعه همراه‌یار قرار دارد. در مراحل بعدی قابلیت‌های واقعی این بخش را اضافه می‌کنیم.';
+ showPage('other');
+}
+function searchTools(){
+ const q=document.getElementById('search').value.trim();
+ showPage('home',document.querySelector('nav button'));
+ document.getElementById('search').value=q;
+ document.querySelectorAll('.item').forEach(item=>{
+  item.style.display=item.dataset.name.includes(q)?'block':'none';
+ });
+}
+function calcAdd(v){
+ const d=document.getElementById('display');
+ if(d.value==='0'&&'0123456789.'.includes(v))d.value=v;
+ else d.value+=v;
+}
+function calcClear(){document.getElementById('display').value='0'}
+function calcDelete(){
+ const d=document.getElementById('display');
+ d.value=d.value.length>1?d.value.slice(0,-1):'0';
+}
+function calcResult(){
+ const d=document.getElementById('display');
+ try{
+  if(!/^[0-9+\-*/%.() ]+$/.test(d.value))throw Error();
+  let result=Function('"use strict";return ('+d.value+')')();
+  if(!Number.isFinite(result))throw Error();
+  d.value=String(Number(result.toFixed(8)));
+ }catch(e){d.value='خطا'}
+}
+function getNotes(){
+ try{return JSON.parse(localStorage.getItem('hamrah_notes')||'[]')}
+ catch(e){return []}
+}
+function saveNote(){
+ const input=document.getElementById('noteText');
+ const value=input.value.trim();
+ if(!value){alert('متن یادداشت را بنویس');return}
+ const notes=getNotes();
+ notes.unshift({text:value,date:new Date().toLocaleDateString('fa-IR')});
+ localStorage.setItem('hamrah_notes',JSON.stringify(notes));
+ input.value='';
+ renderNotes();
+}
+function renderNotes(){
+ const list=document.getElementById('notesList');
+ list.innerHTML='';
+ getNotes().forEach((n,i)=>{
+  const div=document.createElement('div');
+  div.className='note';
+  const p=document.createElement('p');
+  p.textContent=n.text;
+  const small=document.createElement('div');
+  small.className='small';
+  small.textContent=n.date||'';
+  const del=document.createElement('button');
+  del.className='btn btn2';
+  del.textContent='حذف';
+  del.onclick=()=>deleteNote(i);
+  div.append(p,small,del);
+  list.appendChild(div);
+ });
+}
+function deleteNote(i){
+ const notes=getNotes();
+ notes.splice(i,1);
+ localStorage.setItem('hamrah_notes',JSON.stringify(notes));
+ renderNotes();
+}
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+ });
+}
+</script>
 </body>
 </html>
-
