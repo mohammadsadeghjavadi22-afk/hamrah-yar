@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "translations": [
+    {
+      "id": "makarem",
+      "name": "مکارم شیرازی",
+      "language": "fa",
+      "verses": []
+    },
+    {
+      "id": "fooladvand",
+      "name": "فولادوند",
+      "language": "fa",
+      "verses": []
+    },
+    {
+      "id": "ghomshei",
+      "name": "الهی قمشه‌ای",
+      "language": "fa",
+      "verses": []
+    }
+  ]
+}
