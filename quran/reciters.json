@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "offline": true,
+  "reciters": [
+    {
+      "id": "abdulbasit",
+      "name": "عبدالباسط عبدالصمد",
+      "folder": "audio/abdulbasit"
+    },
+    {
+      "id": "menshawi",
+      "name": "محمد صدیق منشاوی",
+      "folder": "audio/menshawi"
+    },
+    {
+      "id": "husary",
+      "name": "محمود خلیل حصری",
+      "folder": "audio/husary"
+    },
+    {
+      "id": "parhizgar",
+      "name": "شهریار پرهیزگار",
+      "folder": "audio/parhizgar"
+    },
+    {
+      "id": "mostafa-ismail",
+      "name": "مصطفی اسماعیل",
+      "folder": "audio/mostafa-ismail"
+    }
+  ]
+}
