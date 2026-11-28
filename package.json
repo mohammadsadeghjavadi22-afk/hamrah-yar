@@ -1,0 +1,15 @@
+{
+  "name": "hamrah-yar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "همراه‌یار؛ راهی آسان برای انجام کارها",
+  "scripts": {
+    "build": "mkdir -p www && cp index.html www/index.html && cp manifest.json www/manifest.json && cp service-worker.js www/service-worker.js"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
