@@ -1,1 +1,110 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10091f">
+  <title>همراه‌یار | راهی آسان برای انجام کارها</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0b0912;
+      color: #fff;
+      font-family: Tahoma, sans-serif;
+      padding-bottom: 85px;
+    }
+    header {
+      padding: 24px 18px;
+      background: linear-gradient(135deg,#241044,#10091f);
+      border-bottom: 1px solid #39205e;
+    }
+    .brand { font-size: 25px; font-weight: bold; color: #c5a3ff; }
+    .slogan { color: #c5b8d7; font-size: 12px; margin-top: 8px; }
+    .search {
+      width: 100%; margin-top: 20px; padding: 14px;
+      border: 1px solid #49316b; border-radius: 14px;
+      background: #191323; color: white; outline: none;
+    }
+    main { padding: 18px; }
+    .welcome { font-size: 19px; margin: 8px 0; }
+    .date { color: #aaa0b9; font-size: 12px; }
+    h3 { color: #c5a3ff; margin-top: 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 12px;
+    }
+    .item {
+      background: linear-gradient(145deg,#211632,#15111e);
+      border: 1px solid #39264f;
+      border-radius: 17px;
+      padding: 17px 5px;
+      text-align: center;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .item .emoji { font-size: 27px; display: block; margin-bottom: 10px; }
+    .item span:last-child { font-size: 11px; }
+    nav {
+      position: fixed; bottom: 0; right: 0; left: 0;
+      background: #151020; border-top: 1px solid #39264f;
+      display: flex; justify-content: space-around;
+      padding: 13px 4px;
+    }
+    nav button {
+      background: none; border: 0; color: #c5a3ff;
+      font-family: inherit; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">✦ همراه‌یار</div>
+    <div class="slogan">راهی آسان برای انجام کارها</div>
+    <input class="search" placeholder="جست‌وجو در همراه‌یار..." />
+  </header>
+
+  <main>
+    <div class="welcome">خوش آمدید 👋</div>
+    <div class="date">همراه همیشگی شما</div>
+
+    <h3>ابزارهای روزمره</h3>
+    <section class="grid">
+      <div class="item"><span class="emoji">📅</span><span>تقویم</span></div>
+      <div class="item"><span class="emoji">🌤️</span><span>آب‌وهوا</span></div>
+      <div class="item"><span class="emoji">🧮</span><span>ماشین‌حساب</span></div>
+      <div class="item"><span class="emoji">📝</span><span>یادداشت</span></div>
+      <div class="item"><span class="emoji">💰</span><span>دخل‌وخرج</span></div>
+      <div class="item"><span class="emoji">📚</span><span>مطالعه</span></div>
+    </section>
+
+    <h3>مالی و اقتصادی</h3>
+    <section class="grid">
+      <div class="item"><span class="emoji">🪙</span><span>طلا و ارز</span></div>
+      <div class="item"><span class="emoji">💳</span><span>کارت بانکی</span></div>
+      <div class="item"><span class="emoji">📊</span><span>گزارش مالی</span></div>
+    </section>
+
+    <h3>ارتباطات</h3>
+    <section class="grid">
+      <div class="item"><span class="emoji">💬</span><span>پیام‌رسان</span></div>
+    </section>
+
+    <h3>قرآن و معنویت</h3>
+    <section class="grid">
+      <div class="item"><span class="emoji">📖</span><span>قرآن و دعاها</span></div>
+      <div class="item"><span class="emoji">🕌</span><span>اوقات شرعی</span></div>
+    </section>
+  </main>
+
+  <nav>
+    <button>⌂<br>خانه</button>
+    <button>▦<br>ابزارها</button>
+    <button>♡<br>علاقه‌مندی</button>
+    <button>⚙<br>تنظیمات</button>
+  </nav>
+</body>
+</html>
+
