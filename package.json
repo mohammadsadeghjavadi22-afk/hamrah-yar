@@ -7,7 +7,8 @@
     "build": "mkdir -p www && cp index.html www/index.html && cp manifest.json www/manifest.json && cp service-worker.js www/service-worker.js"
   },
   "dependencies": {
-    "@capacitor/core": "^7.4.3"
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3"
