@@ -3,7 +3,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10091f">
 <link rel="manifest" href="./manifest.json">
 <title>همراه‌یار</title>
@@ -11,101 +11,169 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#0b0912;color:#fff;
- font-family:Tahoma,sans-serif;padding-bottom:85px
+ margin:0;
+ background:#0b0912;
+ color:#fff;
+ font-family:Tahoma,sans-serif;
+ padding-bottom:calc(110px + env(safe-area-inset-bottom));
 }
 header{
  padding:20px 16px;
  background:linear-gradient(135deg,#32145a,#10091f);
- border-bottom:1px solid #49316b
+ border-bottom:1px solid #49316b;
 }
 .brand{font-size:25px;font-weight:bold;color:#d5baff}
 .slogan{font-size:12px;color:#c5b8d7;margin-top:7px}
-input,textarea,select{font-family:inherit}
+input,textarea,select,button{font-family:inherit}
 .search,.field{
- width:100%;padding:13px;margin-top:10px;
- border:1px solid #49316b;border-radius:12px;
- background:#191323;color:white
+ width:100%;
+ padding:13px;
+ margin-top:10px;
+ border:1px solid #49316b;
+ border-radius:12px;
+ background:#191323;
+ color:white;
 }
 main{padding:15px}
 .page{display:none}
 .page.active{display:block}
 h3{color:#c5a3ff;margin:22px 0 13px}
 .welcome{font-size:19px;margin:8px 0}
-.small{font-size:11px;color:#aaa0b9;line-height:1.8}
+.small{font-size:11px;color:#aaa0b9;line-height:1.9}
 .grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:10px
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;
 }
 .item{
  background:linear-gradient(145deg,#251839,#15111e);
- border:1px solid #39264f;border-radius:15px;
- padding:16px 3px;text-align:center;cursor:pointer
+ border:1px solid #39264f;
+ border-radius:15px;
+ padding:16px 3px;
+ text-align:center;
+ cursor:pointer;
+ min-width:0;
 }
 .item:active{background:#49316b}
 .emoji{display:block;font-size:26px;margin-bottom:9px}
 .item span:last-child{font-size:11px}
 .panel{
- background:#191323;border:1px solid #39264f;
- border-radius:14px;padding:14px;margin:12px 0
+ background:#191323;
+ border:1px solid #39264f;
+ border-radius:14px;
+ padding:14px;
+ margin:12px 0;
 }
 .btn{
- background:#7541b5;color:white;border:0;
- border-radius:10px;padding:12px 15px;
- margin:5px 2px;font-family:inherit;cursor:pointer
+ background:#7541b5;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:12px 15px;
+ margin:5px 2px;
+ cursor:pointer;
 }
-.secondary{background:#292039;color:#d9c4ff;border:1px solid #49316b}
+.secondary{
+ background:#292039;
+ color:#d9c4ff;
+ border:1px solid #49316b;
+}
 .field{margin:6px 0}
 nav{
- position:fixed;bottom:0;right:0;left:0;
- background:#151020;border-top:1px solid #39264f;
- display:flex;justify-content:space-around;
- padding:12px 2px;z-index:5
+ position:fixed;
+ bottom:0;
+ right:0;
+ left:0;
+ background:#151020;
+ border-top:1px solid #39264f;
+ display:flex;
+ justify-content:space-around;
+ padding:10px 2px calc(10px + env(safe-area-inset-bottom));
+ z-index:20;
 }
 nav button{
- background:none;border:0;color:#c5a3ff;
- font-family:inherit;font-size:11px
+ background:none;
+ border:0;
+ color:#c5a3ff;
+ font-size:11px;
+ line-height:1.7;
+ min-width:55px;
+ cursor:pointer;
 }
-nav button.active{color:white}
-.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+nav button.active{color:white;font-weight:bold}
+.calc{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:7px;
+}
 .calc button{
- padding:17px 2px;border-radius:10px;
- background:#292039;border:1px solid #49316b;
- color:white;font-size:18px
+ padding:17px 2px;
+ border-radius:10px;
+ background:#292039;
+ border:1px solid #49316b;
+ color:white;
+ font-size:18px;
 }
 .calc button.op{background:#503078}
 .display{
- width:100%;padding:18px;background:#0d0a14;
- border:1px solid #49316b;border-radius:12px;
- color:white;font-size:24px;text-align:left;
- direction:ltr;margin-bottom:10px
+ width:100%;
+ padding:18px;
+ background:#0d0a14;
+ border:1px solid #49316b;
+ border-radius:12px;
+ color:white;
+ font-size:24px;
+ text-align:left;
+ direction:ltr;
+ margin-bottom:10px;
 }
 .entry{
- padding:12px;background:#211632;
- border-radius:10px;margin:9px 0;overflow-wrap:anywhere
+ padding:12px;
+ background:#211632;
+ border-radius:10px;
+ margin:9px 0;
+ overflow-wrap:anywhere;
 }
 .entry button{margin-top:8px}
 .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.money{font-size:20px;color:#d5baff}
+.money{font-size:20px;color:#d5baff;margin:12px 0}
 hr{border:0;border-top:1px solid #39264f;margin:14px 0}
 #quranVerses .entry{padding:15px}
 .ayah-arabic{
  font-family:Tahoma,serif;
- font-size:27px;line-height:2.2;
- text-align:justify;color:#fff
+ font-size:27px;
+ line-height:2.2;
+ text-align:justify;
+ color:#fff;
 }
 .ayah-translation{
- color:#d5baff;line-height:2;
- font-size:14px;margin-top:10px
+ color:#d5baff;
+ line-height:2;
+ font-size:14px;
+ margin-top:10px;
 }
 #quranAudio{width:100%;margin-top:12px}
 #homeBack{
- display:none;position:fixed;bottom:75px;right:15px;
- z-index:10;background:#7541b5;color:white;
- border:0;border-radius:30px;padding:13px 20px;
- font-family:Tahoma;box-shadow:0 4px 15px #0008
+ display:none;
+ position:fixed;
+ bottom:calc(85px + env(safe-area-inset-bottom));
+ right:15px;
+ z-index:15;
+ background:#7541b5;
+ color:white;
+ border:0;
+ border-radius:30px;
+ padding:13px 20px;
+ box-shadow:0 4px 15px #0008;
 }
 .notice{color:#e8c98d;line-height:2;font-size:12px}
+label{display:block;color:#d5baff;font-size:12px;margin-top:12px}
+button:active{opacity:.75}
+.empty{color:#aaa0b9;text-align:center;padding:18px;font-size:13px}
+@media(max-width:360px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .item{padding:13px 3px}
+}
 </style>
 </head>
 
@@ -120,7 +188,6 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
 
 <main>
 
-<!-- خانه -->
 <section id="home" class="page active">
  <div class="welcome">خوش آمدید 👋</div>
  <div class="small">همراه همیشگی شما</div>
@@ -162,7 +229,6 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
  </div>
 </section>
 
-<!-- ماشین حساب -->
 <section id="calculator" class="page">
  <h3>🧮 ماشین‌حساب</h3>
  <div class="panel">
@@ -192,7 +258,6 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
  </div>
 </section>
 
-<!-- یادداشت -->
 <section id="notes" class="page">
  <h3>📝 یادداشت‌ها</h3>
  <div class="panel">
@@ -202,7 +267,6 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
  <div id="noteList"></div>
 </section>
 
-<!-- کارها -->
 <section id="tasks" class="page">
  <h3>✅ کارهای من</h3>
  <div class="panel">
@@ -212,12 +276,11 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
  <div id="taskList"></div>
 </section>
 
-<!-- دخل و خرج -->
 <section id="finance" class="page">
  <h3>💰 دخل‌وخرج</h3>
  <div class="panel">
   <div>موجودی ثبت‌شده:</div>
-  <div class="money" id="balance">۰</div>
+  <div class="money" id="balance">۰ تومان</div>
   <hr>
   <select id="moneyType" class="field">
    <option value="in">درآمد</option>
@@ -230,7 +293,6 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
  <div id="moneyList"></div>
 </section>
 
-<!-- خرید -->
 <section id="shopping" class="page">
  <h3>🛒 فهرست خرید</h3>
  <div class="panel">
@@ -240,7 +302,6 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
  <div id="shopList"></div>
 </section>
 
-<!-- تقویم -->
 <section id="calendar" class="page">
  <h3>📅 تقویم</h3>
  <div class="panel">
@@ -249,7 +310,6 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
  </div>
 </section>
 
-<!-- مطالعه -->
 <section id="study" class="page">
  <h3>📚 برنامه مطالعه</h3>
  <div class="panel">
@@ -258,7 +318,6 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
  </div>
 </section>
 
-<!-- تایمر -->
 <section id="timer" class="page">
  <h3>⏱️ تایمر</h3>
  <div class="panel">
@@ -269,12 +328,10 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
  </div>
 </section>
 
-<!-- قرآن -->
 <section id="quran" class="page">
  <h3>📖 قرآن کریم</h3>
-
  <div class="panel">
-  <div id="quranStatus" class="small">در حال بارگذاری اطلاعات قرآن...</div>
+  <div id="quranStatus" class="small">آماده بارگذاری اطلاعات قرآن...</div>
 
   <label>انتخاب سوره</label>
   <select id="quranSurah" class="field" onchange="showSurah()">
@@ -323,7 +380,6 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
  <div id="quranBookmarks"></div>
 </section>
 
-<!-- تنظیمات -->
 <section id="settings" class="page">
  <h3>⚙ تنظیمات</h3>
  <div class="panel">
@@ -331,17 +387,17 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
   <p>شعار: راهی آسان برای انجام کارها</p>
   <p>زبان: فارسی</p>
   <p>نمایش: تیره</p>
+  <hr>
   <p class="small">اطلاعات این نسخه روی همین مرورگر ذخیره می‌شود.</p>
+  <p class="small">برای حفظ اطلاعات، داده‌های مرورگر را پاک نکن.</p>
  </div>
 </section>
 
-<!-- ابزارهای در حال توسعه -->
 <section id="other" class="page">
  <h3 id="otherTitle">ابزار</h3>
  <div class="panel" id="otherText"></div>
 </section>
 
-<!-- علاقه مندی -->
 <section id="favorites" class="page">
  <h3>♡ علاقه‌مندی‌ها</h3>
  <div class="panel">
@@ -352,9 +408,7 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
 
 </main>
 
-<button id="homeBack" onclick="openPage('home')">
- 🏠 بازگشت به صفحه اصلی
-</button>
+<button id="homeBack" onclick="openPage('home')">🏠 بازگشت به صفحه اصلی</button>
 
 <nav>
  <button class="active" onclick="openPage('home',this)">⌂<br>خانه</button>
@@ -366,50 +420,59 @@ hr{border:0;border-top:1px solid #39264f;margin:14px 0}
 <script>
 const $ = id => document.getElementById(id);
 
-/* مسیریابی */
+/* مسیر صفحات */
 const pages = {
- weather:'برای نمایش وضعیت زنده آب‌وهوا باید به منبع آنلاین متصل شویم.',
+ weather:'نمایش وضعیت زنده آب‌وهوا به اتصال به منبع آنلاین نیاز دارد.',
  gold:'قیمت زنده طلا و ارز به منبع معتبر آنلاین نیاز دارد.',
  cards:'برای امنیت، شماره کامل کارت و رمز بانکی را در این بخش وارد نکن.',
  prayer:'برای محاسبه دقیق اوقات شرعی، شهر و روش محاسبه باید مشخص شود.',
  files:'مدیریت فایل به مجوز مرورگر و قابلیت‌های دستگاه وابسته است.',
  scanner:'اسکن دوربین و ساخت PDF به ابزار پردازش تصویر نیاز دارد.',
  qr:'ساخت و اسکن QR در نسخه بعدی تکمیل می‌شود.',
- media:'ویرایش پیشرفته عکس و فیلم نیازمند ابزار پردازش جداگانه است.',
+ media:'ویرایش عکس و فیلم نیازمند ابزار پردازش جداگانه است.',
  library:'کتاب‌خوان PDF و EPUB در مرحله بعد تکمیل می‌شود.',
  language:'گفتار و ترجمه به موتورهای زبانی مناسب نیاز دارند.',
  messenger:'پیام‌رسان محلی بلوتوثی به نسخه اندرویدی بومی نیاز دارد.'
 };
 
 const titles = {
- weather:'🌤️ آب‌وهوا',gold:'🪙 طلا و ارز',
- cards:'💳 کارت بانکی',prayer:'🕌 اوقات شرعی',
- files:'📁 مدیریت فایل',scanner:'📄 اسکن و PDF',
- qr:'▦ QR و بارکد',media:'🎬 عکس و فیلم',
- library:'📚 کتابخانه',language:'🌐 زبان و گفتار',
+ weather:'🌤️ آب‌وهوا',
+ gold:'🪙 طلا و ارز',
+ cards:'💳 کارت بانکی',
+ prayer:'🕌 اوقات شرعی',
+ files:'📁 مدیریت فایل',
+ scanner:'📄 اسکن و PDF',
+ qr:'▦ QR و بارکد',
+ media:'🎬 عکس و فیلم',
+ library:'📚 کتابخانه',
+ language:'🌐 زبان و گفتار',
  messenger:'💬 پیام‌رسان'
 };
 
 function openPage(id,btn){
  if(pages[id]){
-  $('otherTitle').textContent=titles[id] || 'ابزار';
+  $('otherTitle').textContent=titles[id]||'ابزار';
   $('otherText').textContent=pages[id];
   id='other';
  }
 
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
  const target=$(id);
  if(!target)return;
+
  target.classList.add('active');
 
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
  if(btn)btn.classList.add('active');
+ else if(id==='home')document.querySelector('nav button').classList.add('active');
 
  $('search').value='';
- document.querySelectorAll('.item').forEach(x=>x.style.display='block');
+ document.querySelectorAll('.item').forEach(x=>x.style.display='');
 
  $('homeBack').style.display=id==='home'?'none':'block';
- window.scrollTo(0,0);
+ window.scrollTo({top:0,behavior:'smooth'});
 
  if(id==='notes')renderNotes();
  if(id==='tasks')renderTasks();
@@ -419,25 +482,32 @@ function openPage(id,btn){
 }
 
 function searchTools(){
- const q=$('search').value.trim();
+ const q=$('search').value.trim().toLowerCase();
  document.querySelectorAll('.item').forEach(x=>{
-  x.style.display=(!q || x.dataset.key.includes(q))?'block':'none';
+  x.style.display=(!q||x.dataset.key.toLowerCase().includes(q))?'':'none';
  });
 }
 
-/* ذخیره سازی */
+/* ذخیره‌سازی */
 function getData(key){
- try{return JSON.parse(localStorage.getItem('hy_'+key)||'[]')}
- catch(e){return []}
-}
-function putData(key,data){
- localStorage.setItem('hy_'+key,JSON.stringify(data));
+ try{
+  const value=JSON.parse(localStorage.getItem('hy_'+key)||'[]');
+  return Array.isArray(value)?value:[];
+ }catch(e){return []}
 }
 
-/* یادداشت */
+function putData(key,data){
+ try{
+  localStorage.setItem('hy_'+key,JSON.stringify(data));
+ }catch(e){
+  alert('ذخیره اطلاعات انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کن.');
+ }
+}
+
+/* یادداشت‌ها */
 function addNote(){
  const t=$('noteInput').value.trim();
- if(!t)return alert('متن یادداشت را بنویس');
+ if(!t)return alert('متن یادداشت را بنویس.');
 
  const a=getData('notes');
  a.unshift({text:t,date:new Date().toLocaleDateString('fa-IR')});
@@ -445,24 +515,47 @@ function addNote(){
  $('noteInput').value='';
  renderNotes();
 }
+
 function renderNotes(){
  $('noteList').innerHTML='';
- getData('notes').forEach((n,i)=>{
-  const d=document.createElement('div');d.className='entry';
-  const p=document.createElement('p');p.textContent=n.text;
-  const s=document.createElement('div');s.className='small';s.textContent=n.date;
-  const b=document.createElement('button');b.className='btn secondary';b.textContent='حذف';
+ const a=getData('notes');
+
+ if(!a.length){
+  $('noteList').innerHTML='<div class="empty">هنوز یادداشتی ثبت نشده است.</div>';
+  return;
+ }
+
+ a.forEach((n,i)=>{
+  const d=document.createElement('div');
+  d.className='entry';
+
+  const p=document.createElement('p');
+  p.textContent=n.text;
+
+  const s=document.createElement('div');
+  s.className='small';
+  s.textContent=n.date||'';
+
+  const b=document.createElement('button');
+  b.className='btn secondary';
+  b.textContent='حذف';
+
   b.onclick=()=>{
-   const a=getData('notes');a.splice(i,1);putData('notes',a);renderNotes();
+   const list=getData('notes');
+   list.splice(i,1);
+   putData('notes',list);
+   renderNotes();
   };
-  d.append(p,s,b);$('noteList').append(d);
+
+  d.append(p,s,b);
+  $('noteList').append(d);
  });
 }
 
 /* کارها */
 function addTask(){
  const t=$('taskInput').value.trim();
- if(!t)return alert('نام کار را بنویس');
+ if(!t)return alert('نام کار را بنویس.');
 
  const a=getData('tasks');
  a.push({text:t,done:false});
@@ -470,20 +563,48 @@ function addTask(){
  $('taskInput').value='';
  renderTasks();
 }
+
 function renderTasks(){
  $('taskList').innerHTML='';
- getData('tasks').forEach((t,i)=>{
-  const d=document.createElement('div');d.className='entry';
-  const c=document.createElement('input');c.type='checkbox';c.checked=t.done;
+ const a=getData('tasks');
+
+ if(!a.length){
+  $('taskList').innerHTML='<div class="empty">هنوز کاری ثبت نشده است.</div>';
+  return;
+ }
+
+ a.forEach((t,i)=>{
+  const d=document.createElement('div');
+  d.className='entry';
+
+  const c=document.createElement('input');
+  c.type='checkbox';
+  c.checked=!!t.done;
+
   c.onchange=()=>{
-   const a=getData('tasks');a[i].done=c.checked;putData('tasks',a);renderTasks();
+   const list=getData('tasks');
+   list[i].done=c.checked;
+   putData('tasks',list);
+   renderTasks();
   };
-  const s=document.createElement('span');s.textContent=' '+t.text;
-  const b=document.createElement('button');b.className='btn secondary';b.textContent='حذف';
+
+  const s=document.createElement('span');
+  s.textContent=' '+t.text;
+  if(t.done)s.style.textDecoration='line-through';
+
+  const b=document.createElement('button');
+  b.className='btn secondary';
+  b.textContent='حذف';
+
   b.onclick=()=>{
-   const a=getData('tasks');a.splice(i,1);putData('tasks',a);renderTasks();
+   const list=getData('tasks');
+   list.splice(i,1);
+   putData('tasks',list);
+   renderTasks();
   };
-  d.append(c,s,b);$('taskList').append(d);
+
+  d.append(c,s,b);
+  $('taskList').append(d);
  });
 }
 
@@ -493,42 +614,67 @@ function addMoney(){
  const title=$('moneyTitle').value.trim();
 
  if(!Number.isFinite(amount)||amount<=0)
-  return alert('مبلغ معتبر وارد کن');
+  return alert('مبلغ معتبر وارد کن.');
 
  const a=getData('money');
  a.unshift({
-  amount,type:$('moneyType').value,title,
+  amount,
+  type:$('moneyType').value,
+  title,
   date:new Date().toLocaleDateString('fa-IR')
  });
+
  putData('money',a);
  $('moneyAmount').value='';
  $('moneyTitle').value='';
  renderMoney();
 }
+
 function renderMoney(){
  const a=getData('money');
- const balance=a.reduce((s,x)=>s+(x.type==='in'?x.amount:-x.amount),0);
+ const balance=a.reduce((s,x)=>s+(x.type==='in'?Number(x.amount):-Number(x.amount)),0);
+
  $('balance').textContent=balance.toLocaleString('fa-IR')+' تومان';
  $('moneyList').innerHTML='';
 
- a.forEach((x,i)=>{
-  const d=document.createElement('div');d.className='entry';
-  const p=document.createElement('span');
-  p.textContent=(x.type==='in'?'درآمد: ':'هزینه: ')+
-   x.title+' — '+x.amount.toLocaleString('fa-IR')+' تومان';
+ if(!a.length){
+  $('moneyList').innerHTML='<div class="empty">هنوز تراکنشی ثبت نشده است.</div>';
+  return;
+ }
 
-  const b=document.createElement('button');b.className='btn secondary';b.textContent='حذف';
+ a.forEach((x,i)=>{
+  const d=document.createElement('div');
+  d.className='entry';
+
+  const p=document.createElement('div');
+  p.textContent=(x.type==='in'?'درآمد: ':'هزینه: ')+
+   (x.title||'بدون عنوان')+' — '+
+   Number(x.amount).toLocaleString('fa-IR')+' تومان';
+
+  const s=document.createElement('div');
+  s.className='small';
+  s.textContent=x.date||'';
+
+  const b=document.createElement('button');
+  b.className='btn secondary';
+  b.textContent='حذف';
+
   b.onclick=()=>{
-   const z=getData('money');z.splice(i,1);putData('money',z);renderMoney();
+   const list=getData('money');
+   list.splice(i,1);
+   putData('money',list);
+   renderMoney();
   };
-  d.append(p,b);$('moneyList').append(d);
+
+  d.append(p,s,b);
+  $('moneyList').append(d);
  });
 }
 
 /* فهرست خرید */
 function addShop(){
  const t=$('shopInput').value.trim();
- if(!t)return;
+ if(!t)return alert('نام کالا را وارد کن.');
 
  const a=getData('shop');
  a.push({text:t,done:false});
@@ -536,61 +682,107 @@ function addShop(){
  $('shopInput').value='';
  renderShop();
 }
+
 function renderShop(){
  $('shopList').innerHTML='';
- getData('shop').forEach((x,i)=>{
-  const d=document.createElement('div');d.className='entry';
-  const c=document.createElement('input');c.type='checkbox';c.checked=x.done;
+ const a=getData('shop');
+
+ if(!a.length){
+  $('shopList').innerHTML='<div class="empty">فهرست خرید خالی است.</div>';
+  return;
+ }
+
+ a.forEach((x,i)=>{
+  const d=document.createElement('div');
+  d.className='entry';
+
+  const c=document.createElement('input');
+  c.type='checkbox';
+  c.checked=!!x.done;
+
   c.onchange=()=>{
-   const a=getData('shop');a[i].done=c.checked;putData('shop',a);renderShop();
+   const list=getData('shop');
+   list[i].done=c.checked;
+   putData('shop',list);
+   renderShop();
   };
-  const s=document.createElement('span');s.textContent=' '+x.text;
-  const b=document.createElement('button');b.className='btn secondary';b.textContent='حذف';
+
+  const s=document.createElement('span');
+  s.textContent=' '+x.text;
+
+  const b=document.createElement('button');
+  b.className='btn secondary';
+  b.textContent='حذف';
+
   b.onclick=()=>{
-   const a=getData('shop');a.splice(i,1);putData('shop',a);renderShop();
+   const list=getData('shop');
+   list.splice(i,1);
+   putData('shop',list);
+   renderShop();
   };
-  d.append(c,s,b);$('shopList').append(d);
+
+  d.append(c,s,b);
+  $('shopList').append(d);
  });
 }
 
-/* ماشین حساب */
+/* ماشین‌حساب */
 function addCalc(v){
  const d=$('display');
+ if(d.value==='خطا')d.value='0';
+
  if(d.value==='0'&&'0123456789.'.includes(v))d.value=v;
  else d.value+=v;
 }
+
 function clearCalc(){$('display').value='0'}
+
 function delCalc(){
  const d=$('display');
  d.value=d.value.length>1?d.value.slice(0,-1):'0';
 }
+
 function resultCalc(){
  const d=$('display');
+
  try{
   if(!/^[0-9+\-*/%.() ]+$/.test(d.value))throw Error();
-  const v=Function('"use strict";return ('+d.value+')')();
-  if(!Number.isFinite(v))throw Error();
-  d.value=String(Number(v.toFixed(8)));
- }catch(e){d.value='خطا'}
+
+  const value=Function('"use strict";return ('+d.value+')')();
+
+  if(!Number.isFinite(value))throw Error();
+
+  d.value=String(Number(value.toFixed(8)));
+ }catch(e){
+  d.value='خطا';
+ }
 }
 
 /* تایمر */
-let timer=null,left=0;
+let timer=null;
+let left=0;
+
 function startTimer(){
  stopTimer();
+
  left=Number($('seconds').value);
- if(!Number.isInteger(left)||left<1)return alert('زمان را به ثانیه وارد کن');
+
+ if(!Number.isInteger(left)||left<1)
+  return alert('زمان را به ثانیه وارد کن.');
 
  $('timerDisplay').textContent=left.toLocaleString('fa-IR');
+
  timer=setInterval(()=>{
   left--;
   $('timerDisplay').textContent=Math.max(0,left).toLocaleString('fa-IR');
+
   if(left<=0){
    stopTimer();
-   alert('زمان تمام شد');
+   alert('زمان تمام شد.');
   }
  },1000);
 }
+
 function stopTimer(){
  if(timer)clearInterval(timer);
  timer=null;
@@ -608,13 +800,30 @@ let quranNight=false;
 let quranLoaded=false;
 
 async function fetchJson(path){
- const response=await fetch(path);
- if(!response.ok)throw new Error('فایل پیدا نشد: '+path);
+ const url=new URL(path,document.baseURI);
+ url.searchParams.set('v',Date.now());
+
+ const response=await fetch(url.toString(),{
+  cache:'no-store'
+ });
+
+ if(!response.ok){
+  throw new Error('خطای دریافت فایل: '+response.status);
+ }
+
  return await response.json();
 }
 
+function normalizeSurahs(data){
+ if(Array.isArray(data))return data;
+ if(Array.isArray(data?.surahs))return data.surahs;
+ if(Array.isArray(data?.data?.surahs))return data.data.surahs;
+ if(Array.isArray(data?.chapters))return data.chapters;
+ return [];
+}
+
 async function loadQuran(){
- if(quranLoaded && quranData){
+ if(quranLoaded&&quranData){
   restoreLastSurah();
   return;
  }
@@ -622,7 +831,14 @@ async function loadQuran(){
  $('quranStatus').textContent='در حال دریافت اطلاعات قرآن...';
 
  try{
-  quranData=await fetchJson('./quran/surahs.json');
+  const raw=await fetchJson('./quran/surahs.json');
+  const surahs=normalizeSurahs(raw);
+
+  if(!surahs.length){
+   throw new Error('فایل دریافت شد اما فهرست سوره‌ها در ساختار مورد انتظار نیست.');
+  }
+
+  quranData={surahs};
 
   try{
    quranTranslations=await fetchJson('./quran/translations.json');
@@ -634,14 +850,6 @@ async function loadQuran(){
    quranReciters=await fetchJson('./quran/reciters.json');
   }catch(e){
    quranReciters=null;
-  }
-
-  const surahs=quranData.surahs||[];
-
-  if(!surahs.length){
-   $('quranStatus').textContent=
-    'فایل سوره‌ها وجود دارد، اما فهرست سوره‌ها هنوز خالی است.';
-   return;
   }
 
   const select=$('quranSurah');
@@ -660,34 +868,44 @@ async function loadQuran(){
 
   $('quranStatus').textContent=
    'اطلاعات '+surahs.length.toLocaleString('fa-IR')+
-   ' سوره بارگذاری شد.';
+   ' سوره با موفقیت بارگذاری شد.';
 
   restoreLastSurah();
 
  }catch(e){
-  $('quranStatus').textContent=
-   'فایل اطلاعات قرآن بارگذاری نشد. فایل quran/surahs.json را بررسی کن.';
+  $('quranStatus').textContent='خطا در بارگذاری قرآن: '+e.message;
  }
 }
 
 function loadReciterOptions(){
- if(!quranReciters || !Array.isArray(quranReciters.reciters))return;
+ if(!quranReciters)return;
+
+ const reciters=Array.isArray(quranReciters)
+  ?quranReciters
+  :quranReciters.reciters;
+
+ if(!Array.isArray(reciters)||!reciters.length)return;
 
  const select=$('quranReciter');
+ const previous=select.value;
  select.innerHTML='';
 
- quranReciters.reciters.forEach(r=>{
+ reciters.forEach(r=>{
   const option=document.createElement('option');
   option.value=r.id;
-  option.textContent=r.name;
+  option.textContent=r.name||r.id;
   select.append(option);
  });
+
+ if(reciters.some(r=>r.id===previous))select.value=previous;
 }
 
 function restoreLastSurah(){
  const last=localStorage.getItem('hy_quran_last');
- if(last && quranData && quranData.surahs){
+
+ if(last&&quranData){
   const exists=quranData.surahs.some(s=>String(s.number)===last);
+
   if(exists){
    $('quranSurah').value=last;
    showSurah();
@@ -696,19 +914,25 @@ function restoreLastSurah(){
 }
 
 function getTranslation(surah,ayah,id){
- if(!quranTranslations || !id)return '';
+ if(!quranTranslations||!id)return '';
 
- const item=(quranTranslations.translations||[])
-  .find(x=>x.id===id);
+ const translations=Array.isArray(quranTranslations)
+  ?quranTranslations
+  :quranTranslations.translations;
 
+ if(!Array.isArray(translations))return '';
+
+ const item=translations.find(x=>x.id===id);
  if(!item)return '';
 
- const verse=(item.verses||[]).find(x=>
-  Number(x.surah)===Number(surah) &&
+ const verses=item.verses||[];
+
+ const verse=verses.find(x=>
+  Number(x.surah)===Number(surah)&&
   Number(x.ayah)===Number(ayah)
  );
 
- return verse?verse.text:'';
+ return verse?verse.text||'':'';
 }
 
 function showSurah(){
@@ -716,6 +940,7 @@ function showSurah(){
 
  const number=Number($('quranSurah').value);
  const surah=quranData.surahs.find(s=>Number(s.number)===number);
+
  if(!surah)return;
 
  localStorage.setItem('hy_quran_last',String(number));
@@ -723,42 +948,56 @@ function showSurah(){
  const translationId=$('quranTranslation').value;
  const container=$('quranVerses');
  container.innerHTML='';
-
  $('quranSearch').value='';
 
- (surah.ayahs||[]).forEach(ayah=>{
+ const ayahs=surah.ayahs||surah.verses||[];
+
+ if(!ayahs.length){
+  container.innerHTML='<div class="empty">آیات این سوره در فایل اطلاعات موجود نیست.</div>';
+  return;
+ }
+
+ ayahs.forEach(ayah=>{
   const box=document.createElement('div');
   box.className='entry';
 
+  const ayahNumber=ayah.number||ayah.number_in_surah||ayah.ayah;
+
   const numberText=document.createElement('div');
   numberText.className='small';
-  numberText.textContent='آیه '+ayah.number;
+  numberText.textContent='آیه '+ayahNumber;
 
   const arabic=document.createElement('div');
   arabic.className='ayah-arabic';
   arabic.style.fontSize=quranFontSize+'px';
-  arabic.textContent=ayah.text||'';
+  arabic.textContent=ayah.text||ayah.text_uthmani||ayah.arabic||'';
 
   const translation=document.createElement('p');
   translation.className='ayah-translation';
-  const translationText=getTranslation(number,ayah.number,translationId);
+
+  const translationText=getTranslation(number,ayahNumber,translationId);
 
   translation.textContent=translationId
-   ? (translationText||'ترجمه این آیه هنوز در فایل ترجمه موجود نیست.')
-   : '';
+   ?(translationText||'ترجمه این آیه هنوز در فایل ترجمه موجود نیست.')
+   :'';
 
   const save=document.createElement('button');
   save.className='btn secondary';
-  save.textContent='☆ نشان‌کردن آیه';
 
   const bookmarks=getData('quran_bookmarks');
-  if(bookmarks.some(x=>x.surah===number && x.ayah===ayah.number)){
-   save.textContent='★ نشان‌شده';
-  }
+
+  const alreadySaved=bookmarks.some(x=>
+   Number(x.surah)===number&&Number(x.ayah)===Number(ayahNumber)
+  );
+
+  save.textContent=alreadySaved?'★ نشان‌شده':'☆ نشان‌کردن آیه';
 
   save.onclick=()=>{
    const list=getData('quran_bookmarks');
-   const index=list.findIndex(x=>x.surah===number && x.ayah===ayah.number);
+
+   const index=list.findIndex(x=>
+    Number(x.surah)===number&&Number(x.ayah)===Number(ayahNumber)
+   );
 
    if(index>=0){
     list.splice(index,1);
@@ -767,43 +1006,53 @@ function showSurah(){
     list.push({
      surah:number,
      surahName:surah.name_arabic||surah.name||'',
-     ayah:ayah.number,
-     text:ayah.text||''
+     ayah:Number(ayahNumber),
+     text:ayah.text||ayah.text_uthmani||ayah.arabic||''
     });
     save.textContent='★ نشان‌شده';
    }
+
    putData('quran_bookmarks',list);
   };
 
   box.append(numberText,arabic);
+
   if(translationId)box.append(translation);
+
   box.append(save);
   container.append(box);
  });
+
+ applyQuranNight();
 }
 
 function searchQuran(){
  const query=$('quranSearch').value.trim();
+
  document.querySelectorAll('#quranVerses .entry').forEach(entry=>{
-  entry.style.display=
-   (!query || entry.textContent.includes(query))?'block':'none';
+  entry.style.display=(!query||entry.textContent.includes(query))?'block':'none';
  });
 }
 
 function changeQuranFont(amount){
  quranFontSize=Math.max(18,Math.min(44,quranFontSize+amount));
+
  document.querySelectorAll('.ayah-arabic').forEach(el=>{
   el.style.fontSize=quranFontSize+'px';
  });
 }
 
-function toggleQuranNight(){
- quranNight=!quranNight;
+function applyQuranNight(){
  $('quranVerses').style.background=quranNight?'#050409':'transparent';
- $('quranVerses').style.color=quranNight?'#e5d7ff':'#fff';
- document.querySelectorAll('.ayah-arabic').forEach(el=>{
+
+ document.querySelectorAll('#quranVerses .ayah-arabic').forEach(el=>{
   el.style.color=quranNight?'#e5d7ff':'#fff';
  });
+}
+
+function toggleQuranNight(){
+ quranNight=!quranNight;
+ applyQuranNight();
 }
 
 function showBookmarks(){
@@ -823,7 +1072,7 @@ function showBookmarks(){
 
   const title=document.createElement('div');
   title.className='small';
-  title.textContent='سوره '+item.surah+'، آیه '+item.ayah;
+  title.textContent='سوره '+(item.surahName||item.surah)+'، آیه '+item.ayah;
 
   const text=document.createElement('div');
   text.className='ayah-arabic';
@@ -832,10 +1081,12 @@ function showBookmarks(){
   const remove=document.createElement('button');
   remove.className='btn secondary';
   remove.textContent='حذف نشان';
+
   remove.onclick=()=>{
    const a=getData('quran_bookmarks').filter(x=>
-    !(x.surah===item.surah && x.ayah===item.ayah)
+    !(Number(x.surah)===Number(item.surah)&&Number(x.ayah)===Number(item.ayah))
    );
+
    putData('quran_bookmarks',a);
    showBookmarks();
   };
@@ -847,11 +1098,16 @@ function showBookmarks(){
 
 function playSurah(){
  const number=Number($('quranSurah').value);
- if(!number)return alert('ابتدا یک سوره انتخاب کن');
+
+ if(!number)return alert('ابتدا یک سوره انتخاب کن.');
 
  const reciterId=$('quranReciter').value;
- let reciter=(quranReciters?.reciters||[])
-  .find(r=>r.id===reciterId);
+
+ const reciters=Array.isArray(quranReciters)
+  ?quranReciters
+  :(quranReciters?.reciters||[]);
+
+ const reciter=reciters.find(r=>r.id===reciterId);
 
  const folder=reciter?.folder||('audio/'+reciterId);
  const file=String(number).padStart(3,'0')+'.mp3';
@@ -861,7 +1117,7 @@ function playSurah(){
  audio.load();
 
  audio.play().catch(()=>{
-  alert('فایل صوتی این سوره هنوز در پوشه قاری قرار نگرفته است.');
+  alert('فایل صوتی این سوره پیدا نشد یا هنوز در پوشه قاری قرار نگرفته است.');
  });
 }
 
@@ -871,12 +1127,14 @@ function stopQuran(){
  audio.currentTime=0;
 }
 
-/* راه‌اندازی آفلاین */
+/* ثبت سرویس آفلاین */
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+  navigator.serviceWorker.register('./service-worker.js')
+   .catch(error=>console.log('Service Worker:',error));
  });
 }
 </script>
+
 </body>
 </html>
