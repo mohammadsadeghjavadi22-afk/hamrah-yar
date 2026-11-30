@@ -3,6 +3,7 @@
   "appName": "همراه‌یار",
   "webDir": "www",
   "server": {
+    "url": "https://mohammadsadeghjavadi22-afk.github.io/hamrah-yar/",
     "androidScheme": "https"
   }
 }
