@@ -11,9 +11,9 @@
 <style>
 *{box-sizing:border-box}
 :root{
- --bg:#0d0b16;--surface:#191526;--surface2:#241d35;
- --border:#403253;--accent:#9560d2;--light:#d9bdff;
- --muted:#aaa0ba;--text:#fff;
+ --bg:#0a0911;--surface:#14121d;--surface2:#1c1928;
+ --border:#30283f;--accent:#8b5cf6;--light:#c9a7ff;
+ --muted:#a69bb8;--text:#f8f6fc;
 }
 body{
  margin:0;background:
@@ -22,33 +22,44 @@ body{
  padding-bottom:100px;
 }
 header{
- padding:19px 16px;
- background:linear-gradient(135deg,#47256e,#171126);
- border-bottom:1px solid #554078;
- box-shadow:0 8px 25px #0005;
+ padding:22px 16px 18px;
+ background:linear-gradient(135deg,#241632 0%,#15111f 62%,#100e18 100%);
+ border-bottom:1px solid #3b2b50;
+ box-shadow:0 12px 32px #0006;
 }
-.brand{font-size:27px;font-weight:bold;color:var(--light)}
-.slogan{font-size:12px;color:#c5b8d7;margin-top:7px}
+.brand{font-size:28px;font-weight:800;color:#e3ceff;letter-spacing:-.4px}
+.slogan{font-size:12px;color:#c1b4d2;margin-top:6px}
+.header-info{margin:15px 0 12px;padding:14px 15px;border:1px solid #57416f;border-radius:18px;background:linear-gradient(135deg,#ffffff10,#ffffff05);box-shadow:inset 0 1px #ffffff0b}
+.header-clock{font-size:27px;font-weight:800;color:#eadbff;letter-spacing:1px;direction:ltr;text-align:right}
+.header-date{font-size:12px;color:#d4c6e4;margin-top:5px}
+.header-quote{font-size:12px;color:#f0e5ff;margin-top:9px;line-height:1.9}
+.header-weekday{font-size:12px;color:#c7a8ef;margin-top:8px;font-weight:bold}
+.header-zikr{font-size:11px;color:#d7c6ea;margin-top:6px}
 main{max-width:850px;margin:auto;padding:15px}
 .page{display:none}
 .page.active{display:block}
-h3{color:var(--light);margin:20px 0 12px;font-size:17px}
+h3{color:var(--light);margin:22px 0 13px;font-size:16px;font-weight:700}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:21px}
+.section-head h3{margin:0 0 12px}
+.section-link{border:0;background:transparent;color:#c7a8ef;font:inherit;font-size:11px;cursor:pointer;margin-bottom:12px}
+.home-intro{font-size:18px;font-weight:700;margin:5px 0 4px;color:#f5efff}
+.home-subtitle{font-size:11px;color:var(--muted);margin-bottom:13px}
 .small{font-size:11px;color:var(--muted);line-height:2}
 .welcome{font-size:20px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .item{
- background:linear-gradient(145deg,#261d38,#171321);
- border:1px solid var(--border);border-radius:18px;
- padding:17px 4px;text-align:center;cursor:pointer;
- transition:.2s;box-shadow:0 5px 16px #0003;
+ background:linear-gradient(145deg,#1d1929,#13111b);
+ border:1px solid #30283e;border-radius:17px;
+ padding:17px 5px;text-align:center;cursor:pointer;
+ transition:transform .18s,border-color .18s,box-shadow .18s;box-shadow:0 7px 20px #0003;
 }
-.item:active{transform:scale(.97);border-color:var(--light)}
-.emoji{display:block;font-size:28px;margin-bottom:9px}
+.item:active{transform:scale(.975);border-color:#9b70d3;box-shadow:0 0 0 1px #9b70d322}
+.emoji{display:block;font-size:27px;margin-bottom:10px;filter:drop-shadow(0 3px 8px #0005)}
 .item span:last-child{font-size:11px}
 .panel{
- background:linear-gradient(145deg,#201a30,#171321);
- border:1px solid var(--border);border-radius:18px;
- padding:15px;margin:12px 0;box-shadow:0 6px 20px #0003;
+ background:linear-gradient(145deg,#1b1726,#13111b);
+ border:1px solid #30283e;border-radius:18px;
+ padding:16px;margin:12px 0;box-shadow:0 8px 24px #0003;
 }
 input,textarea,select,button{font-family:inherit}
 .field,.search{
@@ -59,7 +70,7 @@ input,textarea,select,button{font-family:inherit}
 .field:focus,.search:focus{outline:none;border-color:var(--light)}
 textarea{resize:vertical}
 .btn{
- background:linear-gradient(135deg,#925fd1,#62359c);
+ background:linear-gradient(135deg,#9565dc,#7043b5);
  color:white;border:0;border-radius:12px;
  padding:12px 15px;margin:5px 2px;cursor:pointer;
 }
@@ -76,13 +87,13 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 label{display:block;color:var(--light);font-size:12px;margin-top:12px}
 nav{
  position:fixed;bottom:0;right:0;left:0;
- background:#171321ed;backdrop-filter:blur(15px);
- border-top:1px solid var(--border);
+ background:#100e18ed;backdrop-filter:blur(18px);
+ border-top:1px solid #342a43;
  display:flex;justify-content:space-around;
  padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:20;
 }
-nav button{background:none;border:0;color:#c5a3ff;font-size:11px;line-height:1.7;min-width:55px;cursor:pointer}
-nav button.active{color:white;font-weight:bold}
+nav button{background:none;border:0;color:#a99ab9;font-size:11px;line-height:1.7;min-width:55px;cursor:pointer;padding:3px 8px;border-radius:12px;transition:.2s}
+nav button.active{color:#eadbff;font-weight:bold;background:#ffffff0d}
 .calc{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 .calc button{padding:16px 2px;border-radius:11px;background:#292039;border:1px solid #49316b;color:white;font-size:18px}
 .calc button.op{background:#503078}
@@ -115,9 +126,6 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 .light-mode .field,.light-mode .search,.light-mode .display{background:#fff;color:#241b2d;border-color:#d4c3e8}
 .light-mode nav{background:#fffF;border-color:#d4c3e8}
 .light-mode nav button{color:#63379a}
-.peer-message{padding:8px 10px;margin:6px 0;border-radius:10px;background:#302443;overflow-wrap:anywhere}
-.peer-message.mine{background:#57377d;text-align:left;direction:ltr}
-#imageEditorCanvas{max-height:65vh;object-fit:contain}
 </style>
 </head>
 
@@ -125,18 +133,40 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 <header>
  <div class="brand">✦ همراه‌یار</div>
  <div class="slogan">راهی آسان برای انجام کارها</div>
+ <div class="header-info" aria-live="polite">
+  <div class="header-weekday" id="headerWeekday">سلام، خوش آمدی 🌙</div>
+  <div id="headerClock" class="header-clock">--:--</div>
+  <div id="headerDate" class="header-date">در حال دریافت تاریخ...</div>
+  <div id="headerQuote" class="header-quote">امروز را با امید و توکل آغاز کن.</div>
+  <div id="headerZikr" class="header-zikr">ذکر روز: یا نور</div>
+ </div>
  <input id="search" class="search" placeholder="جست‌وجو در ابزارها..." oninput="searchTools()">
 </header>
 
 <main>
 
 <section id="home" class="page active">
- <div class="welcome">خوش آمدید 👋</div>
- <div class="small">همراه همیشگی شما</div>
+ <div class="home-intro">امروزت روشن و پربرکت 🌙</div>
+ <div class="home-subtitle">همراه همیشگی شما برای کارهای روزمره</div>
 
- <h3>ابزارهای روزمره</h3>
+ <div class="section-head"><h3>ابزارهای پرکاربرد</h3><button class="section-link" onclick="document.getElementById('allTools').scrollIntoView({behavior:'smooth'})">مشاهده همه</button></div>
+ <div class="grid">
+  <div class="item" data-key="ماشین حساب" onclick="openPage('calculator')"><span class="emoji">🧮</span><span>ماشین‌حساب</span></div>
+  <div class="item" data-key="تقویم" onclick="openPage('calendar')"><span class="emoji">📅</span><span>تقویم</span></div>
+  <div class="item" data-key="قرآن" onclick="openPage('quran')"><span class="emoji">📖</span><span>قرآن کریم</span></div>
+ </div>
+
+ <div class="section-head"><h3>امکانات مذهبی</h3><span class="small">دسترسی سریع</span></div>
+ <div class="grid">
+  <div class="item" data-key="قرآن کریم" onclick="openPage('quran')"><span class="emoji">📖</span><span>قرآن کریم</span></div>
+  <div class="item" data-key="تلاوت قرآن" onclick="openPage('quran')"><span class="emoji">🎧</span><span>تلاوت قرآن</span></div>
+  <div class="item" data-key="اوقات شرعی" onclick="openPage('prayer')"><span class="emoji">🕌</span><span>اوقات شرعی</span></div>
+ </div>
+
+ <div id="allTools" class="section-head"><h3>ابزارهای روزمره</h3></div>
  <div class="grid">
   <div class="item" data-key="تقویم" onclick="openPage('calendar')"><span class="emoji">📅</span><span>تقویم</span></div>
+  <div class="item" data-key="اوقات شرعی" onclick="openPage('prayer')"><span class="emoji">🕌</span><span>اوقات شرعی</span></div>
   <div class="item" data-key="آب و هوا" onclick="openPage('weather')"><span class="emoji">🌤️</span><span>آب‌وهوا</span></div>
   <div class="item" data-key="ماشین حساب" onclick="openPage('calculator')"><span class="emoji">🧮</span><span>ماشین‌حساب</span></div>
   <div class="item" data-key="یادداشت" onclick="openPage('notes')"><span class="emoji">📝</span><span>یادداشت</span></div>
@@ -151,23 +181,19 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  <div class="grid">
   <div class="item" data-key="دخل خرج" onclick="openPage('finance')"><span class="emoji">💰</span><span>دخل‌وخرج</span></div>
   <div class="item" data-key="طلا ارز" onclick="openPage('gold')"><span class="emoji">🪙</span><span>طلا و ارز</span></div>
-  <div class="item" data-key="کارت بانکی" onclick="openPage('cards')"><span class="emoji">💳</span><span>کارت بانکی</span></div>
  </div>
 
  <h3>قرآن و معنویت</h3>
  <div class="grid">
   <div class="item" data-key="قرآن دعا" onclick="openPage('quran')"><span class="emoji">📖</span><span>قرآن و دعاها</span></div>
-  <div class="item" data-key="اوقات شرعی" onclick="openPage('prayer')"><span class="emoji">🕌</span><span>اوقات شرعی</span></div>
  </div>
 
  <h3>ابزارهای پیشرفته</h3>
  <div class="grid">
   <div class="item" data-key="اسکن pdf" onclick="openPage('scanner')"><span class="emoji">📄</span><span>اسکن و PDF</span></div>
   <div class="item" data-key="qr بارکد" onclick="openPage('qr')"><span class="emoji">▦</span><span>QR و بارکد</span></div>
-  <div class="item" data-key="عکس فیلم" onclick="openPage('media')"><span class="emoji">🎬</span><span>عکس و فیلم</span></div>
   <div class="item" data-key="کتابخانه" onclick="openPage('library')"><span class="emoji">📚</span><span>کتابخانه</span></div>
   <div class="item" data-key="زبان گفتار" onclick="openPage('language')"><span class="emoji">🌐</span><span>زبان و گفتار</span></div>
-  <div class="item" data-key="پیام رسان" onclick="openPage('messenger')"><span class="emoji">💬</span><span>اشتراک‌گذاری</span></div>
  </div>
 </section>
 
@@ -175,6 +201,15 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  <h3>🧮 ماشین‌حساب مهندسی</h3>
  <div class="panel">
   <input id="display" class="display" value="0" readonly aria-label="نمایشگر ماشین حساب">
+  <div class="row"><button id="basicModeBtn" class="btn" onclick="setCalcMode('basic')">حالت ساده</button><button id="advancedModeBtn" class="btn secondary" onclick="setCalcMode('advanced')">حالت پیشرفته</button></div>
+  <div id="basicCalc" class="calc" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+   <button onclick="clearCalc()">C</button><button onclick="delCalc()">⌫</button><button onclick="addCalc('%')">%</button><button class="op" onclick="addCalc('/')">÷</button>
+   <button onclick="addCalc('7')">۷</button><button onclick="addCalc('8')">۸</button><button onclick="addCalc('9')">۹</button><button class="op" onclick="addCalc('*')">×</button>
+   <button onclick="addCalc('4')">۴</button><button onclick="addCalc('5')">۵</button><button onclick="addCalc('6')">۶</button><button class="op" onclick="addCalc('-')">−</button>
+   <button onclick="addCalc('1')">۱</button><button onclick="addCalc('2')">۲</button><button onclick="addCalc('3')">۳</button><button class="op" onclick="addCalc('+')">+</button>
+   <button onclick="addCalc('0')" style="grid-column:span 2">۰</button><button onclick="addCalc('.')">.</button><button class="op" onclick="resultCalc()">=</button>
+  </div>
+  <div id="advancedCalc" style="display:none">
   <div class="row"><label style="margin:0">واحد زاویه</label><select id="angleMode" class="field" style="width:auto;min-width:120px"><option value="DEG">درجه (DEG)</option><option value="RAD">رادیان (RAD)</option></select></div>
   <div class="calc scientific">
    <button onclick="addCalc('sin(')">sin</button><button onclick="addCalc('cos(')">cos</button><button onclick="addCalc('tan(')">tan</button><button class="op" onclick="addCalc('^')">xʸ</button>
@@ -188,6 +223,7 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
    <button onclick="addCalc('0')">0</button><button onclick="addCalc('.')">.</button><button onclick="addCalc('^2')">x²</button><button onclick="addCalc('!')">x!</button>
   </div>
   <p class="small">از پرانتز برای توابع استفاده کن؛ مثال: sin(30)+sqrt(16). ارزیابی عبارت با تجزیه‌گر امن انجام می‌شود.</p>
+  </div>
  </div>
 </section>
 
@@ -297,16 +333,7 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  </div>
 </section>
 
-<section id="cards" class="page">
- <h3>💳 یادآور کارت‌های بانکی</h3>
- <div class="panel">
-  <p>برای امنیت، شماره کامل کارت، رمز، CVV2 و تاریخ انقضا را اینجا ذخیره نکن.</p>
-  <input id="bankName" class="field" placeholder="نام بانک یا عنوان کارت">
-  <input id="bankHint" class="field" placeholder="یادداشت غیرحساس، مثلاً کارت حقوق">
-  <button class="btn" onclick="saveCard()">ذخیره یادآور</button>
-  <div id="cardList"></div>
- </div>
-</section>
+
 
 <section id="prayer" class="page">
  <h3>🕌 اوقات شرعی</h3>
@@ -438,40 +465,6 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  </div>
 </section>
 
-<section id="media" class="page">
- <h3>🎬 ویرایش عکس و ویدئو</h3>
- <div class="panel">
-  <label>انتخاب عکس یا ویدئو</label><input id="mediaInput" class="field" type="file" accept="image/*,video/*" multiple>
-  <div id="mediaPreview"></div>
- </div>
- <div class="panel">
-  <h3>ویرایش عکس</h3>
-  <input id="editImageInput" class="field" type="file" accept="image/*">
-  <canvas id="imageEditorCanvas" style="width:100%;background:#100e1a"></canvas>
-  <label>روشنایی</label><input id="editBrightness" class="field" type="range" min="50" max="150" value="100">
-  <label>کنتراست</label><input id="editContrast" class="field" type="range" min="50" max="150" value="100">
-  <label>اشباع رنگ</label><input id="editSaturation" class="field" type="range" min="0" max="200" value="100">
-  <div class="row"><button class="btn secondary" onclick="rotateEditedImage()">چرخش ۹۰ درجه</button><button class="btn" onclick="downloadEditedImage()">ذخیره عکس ویرایش‌شده</button><button class="btn secondary" onclick="resetImageEditor()">بازنشانی</button></div>
- </div>
- <div class="panel">
-  <h3>برش و خروجی گرفتن از ویدئو</h3>
-  <video id="videoTrimPreview" controls style="width:100%;display:none"></video>
-  <div class="row"><label>شروع (ثانیه)</label><input id="videoTrimStart" class="field" type="number" min="0" value="0"><label>پایان (ثانیه)</label><input id="videoTrimEnd" class="field" type="number" min="0" value="0"></div>
-  <div class="row"><button class="btn secondary" onclick="previewVideoTrim()">پیش‌نمایش بازه</button><button class="btn" id="exportVideoTrimBtn" onclick="exportVideoTrim()">ساخت و دانلود ویدئوی تدوین‌شده</button></div>
-  <hr>
-  <h4>ابزارهای حرفه‌ای تدوین</h4>
-  <label>سرعت پخش</label><select id="videoEditSpeed" class="field"><option value="0.5">نیم‌سرعت (0.5x)</option><option value="0.75">آهسته (0.75x)</option><option value="1" selected>عادی (1x)</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">دوبرابر (2x)</option></select>
-  <label>فیلتر تصویر</label><select id="videoEditFilter" class="field"><option value="none">بدون فیلتر</option><option value="grayscale(1)">سیاه‌وسفید</option><option value="sepia(1)">سپیا</option><option value="contrast(1.35) saturate(1.2)">کنتراست و رنگ بیشتر</option><option value="brightness(1.15) saturate(1.25)">روشن و پررنگ</option><option value="blur(1px)">محو ملایم</option></select>
-  <label>متن روی ویدئو (عنوان یا زیرنویس کوتاه)</label><input id="videoEditText" class="field" type="text" maxlength="100" placeholder="متن دلخواه…">
-  <label>جایگاه متن</label><select id="videoEditTextPosition" class="field"><option value="bottom">پایین</option><option value="top">بالا</option><option value="center">وسط</option></select>
-  <label><input id="videoEditMirror" type="checkbox"> آینه‌ای کردن تصویر</label><label><input id="videoEditMute" type="checkbox"> بی‌صدا کردن خروجی</label>
-  <label>نسبت تصویر خروجی</label><select id="videoEditAspect" class="field"><option value="source">اصلی (بدون تغییر)</option><option value="16:9">افقی 16:9</option><option value="9:16">عمودی 9:16</option><option value="1:1">مربعی 1:1</option></select>
-  <p class="small">سرعت، فیلتر، متن، آینه‌ای‌کردن و نسبت تصویر هنگام خروجی روی ویدئو اعمال می‌شوند. خروجی این ابزار WebM است.</p>
-  <div id="videoTrimStatus" class="small" role="status" aria-live="polite">ویدئو را انتخاب کن، زمان شروع و پایان را مشخص کن و خروجی بگیر.</div>
-  <p class="small">خروجی در مرورگرهای سازگار با MediaRecorder به فرمت WebM ساخته می‌شود. هنگام ساخت خروجی، ویدئو باید در زمان واقعی پخش شود؛ صفحه را نبند.</p>
- </div>
-</section>
-
 <section id="library" class="page">
  <h3>📚 کتابخانه</h3>
  <div class="panel">
@@ -491,35 +484,6 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
   <label>تبدیل گفتار به متن</label>
   <button class="btn" onclick="startSpeechRecognition()">🎙 شروع گفتار</button>
   <div id="speechResult" class="entry">متن شناسایی‌شده اینجا نمایش داده می‌شود.</div>
- </div>
-</section>
-
-<section id="messenger" class="page">
- <h3>💬 پیام‌رسان مستقیم همراه‌یار</h3>
- <div class="panel">
-  <div id="peerStatus" class="entry">وضعیت: هنوز به دستگاهی متصل نیستی.</div>
-  <p class="small">این نسخه برای اتصال مستقیم دو دستگاه از WebRTC استفاده می‌کند و سرور چت مرکزی ندارد. برای جفت‌سازی باید کد دعوت و پاسخ را یک‌بار از راه دیگری برای هم بفرستید. اتصال بلوتوثی/Wi‑Fi Direct و پیدا کردن خودکار افراد، به افزونه بومی اندروید نیاز دارد.</p>
-  <button class="btn" onclick="createPeerInvite()">۱) ساخت کد دعوت</button>
-  <label>کد دعوت شما</label><textarea id="peerOffer" class="field" rows="4" placeholder="بعد از ساخت دعوت، اینجا ظاهر می‌شود"></textarea>
-  <button class="btn secondary" onclick="copyField('peerOffer')">کپی کد دعوت</button>
-  <hr>
-  <label>اگر دوستت کد دعوت فرستاده، آن را اینجا وارد کن</label><textarea id="peerIncomingOffer" class="field" rows="4" placeholder="کد دعوت دریافتی"></textarea>
-  <button class="btn" onclick="acceptPeerInvite()">۲) پذیرش دعوت و ساخت پاسخ</button>
-  <label>کد پاسخ</label><textarea id="peerAnswer" class="field" rows="4" placeholder="پاسخ اتصال اینجا ساخته می‌شود"></textarea>
-  <button class="btn secondary" onclick="copyField('peerAnswer')">کپی کد پاسخ</button>
-  <hr>
-  <label>اگر تو دعوت را ساخته‌ای، پاسخ دوستت را اینجا وارد کن</label><textarea id="peerIncomingAnswer" class="field" rows="4" placeholder="کد پاسخ دریافتی"></textarea>
-  <button class="btn" onclick="completePeerConnection()">۳) تکمیل اتصال</button>
- </div>
- <div class="panel">
-  <h3>گفت‌وگو</h3>
-  <div id="peerMessages" class="entry" style="min-height:90px">پیام‌ها پس از اتصال اینجا نمایش داده می‌شوند.</div>
-  <textarea id="peerMessageInput" class="field" rows="3" placeholder="پیام خود را بنویس..."></textarea>
-  <button class="btn" onclick="sendPeerMessage()">ارسال پیام مستقیم</button>
-  <button class="btn secondary" onclick="closePeerConnection()">قطع اتصال</button>
-  <hr>
-  <textarea id="messageText" class="field" rows="2" placeholder="یا متن را از طریق برنامه‌های دیگر به اشتراک بگذار..."></textarea>
-  <button class="btn secondary" onclick="shareMessage()">اشتراک‌گذاری متن</button><button class="btn secondary" onclick="copyMessage()">کپی متن</button>
  </div>
 </section>
 
@@ -607,6 +571,39 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 const $=id=>document.getElementById(id);
 let currentAudioUrl=null;
 
+/* ساعت، تاریخ و جمله انگیزشی سربرگ */
+const dailyQuotes=[
+ 'امروز را با امید و توکل آغاز کن.',
+ 'هر قدم کوچک، شروع یک پیشرفت بزرگ است.',
+ 'به توانایی‌هایت اعتماد کن و ادامه بده.',
+ 'امروز فرصت تازه‌ای برای یادگیری است.',
+ 'پشتکار، مسیر رسیدن به هدف را روشن می‌کند.',
+ 'با آرامش شروع کن؛ پیشرفت با استمرار ساخته می‌شود.',
+ 'برای بهتر شدن، لازم نیست کامل باشی؛ فقط ادامه بده.'
+];
+const dailyAzkar={
+ 'شنبه':'یا رَبَّ الْعالَمین',
+ 'یکشنبه':'یا ذَالْجَلالِ وَالْإِکْرام',
+ 'دوشنبه':'یا قاضِیَ الْحاجات',
+ 'سه‌شنبه':'یا أَرْحَمَ الرّاحِمین',
+ 'چهارشنبه':'یا حَیُّ یا قَیّوم',
+ 'پنجشنبه':'لا إلهَ إِلَّا اللهُ الْمَلِکُ الْحَقُّ الْمُبین',
+ 'جمعه':'اللّهُمَّ صَلِّ عَلی مُحَمَّدٍ وَآلِ مُحَمَّد'
+};
+function updateHeaderInfo(){
+ const now=new Date();
+ const clock=$('headerClock'),date=$('headerDate'),quote=$('headerQuote');
+ const weekday=now.toLocaleDateString('fa-IR',{weekday:'long'});
+ if(clock)clock.textContent=now.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+ if(date)date.textContent=now.toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'});
+ if($('headerWeekday'))$('headerWeekday').textContent=weekday+'، سلام و خوش آمدی 🌙';
+ if($('headerZikr'))$('headerZikr').textContent='ذکر روز: '+(dailyAzkar[weekday]||'یا نور');
+ if(quote){const day=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()/86400000);quote.textContent='✦ '+dailyQuotes[((day%dailyQuotes.length)+dailyQuotes.length)%dailyQuotes.length]}
+}
+updateHeaderInfo();
+setInterval(updateHeaderInfo,1000);
+localStorage.removeItem('hy_cards');
+
 function openPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  const target=$(id);if(!target)return;
@@ -635,7 +632,6 @@ function openPage(id,btn){
  if(id==='calendar')renderCalendar();
  if(id==='gold'){renderGold();loadGlobalMarkets()}
  if(id==='prayer')loadCachedPrayerTimes();
- if(id==='cards')renderCards();
 }
 
 function searchTools(){
@@ -719,6 +715,14 @@ function renderShop(){
   b.onclick=()=>{const z=getData('shop');z.splice(i,1);putData('shop',z);renderShop()};
   d.append(c,s,b);box.append(d);
  });
+}
+
+function setCalcMode(mode){
+ const basic=mode==='basic';
+ $('basicCalc').style.display=basic?'grid':'none';
+ $('advancedCalc').style.display=basic?'none':'block';
+ $('basicModeBtn').classList.toggle('secondary',!basic);
+ $('advancedModeBtn').classList.toggle('secondary',basic);
 }
 
 /* ماشین‌حساب مهندسی: parser امن، بدون eval یا Function */
@@ -848,17 +852,6 @@ function renderGlobalMarkets(data){
 }
 function saveGold(){const name=$('goldName').value.trim(),price=Number($('goldPrice').value);if(!name||!Number.isFinite(price)||price<=0)return alert('عنوان و قیمت معتبر وارد کن.');const a=getData('gold');a.unshift({name,price});putData('gold',a);$('goldName').value='';$('goldPrice').value='';renderGold()}
 function renderGold(){const box=$('goldList');box.innerHTML='';getData('gold').forEach((x,i)=>makeEntry(box,x.name+': '+Number(x.price).toLocaleString('fa-IR'),'یادداشت دستی',()=>{const a=getData('gold');a.splice(i,1);putData('gold',a);renderGold()}))}
-
-/* یادآور کارت */
-function saveCard(){
- const name=$('bankName').value.trim(),hint=$('bankHint').value.trim();
- if(!name)return alert('نام بانک یا عنوان را بنویس.');
- const a=getData('cards');a.push({name,hint});putData('cards',a);$('bankName').value='';$('bankHint').value='';renderCards();
-}
-function renderCards(){
- const box=$('cardList');box.innerHTML='';
- getData('cards').forEach((x,i)=>makeEntry(box,x.name,x.hint,()=>{const a=getData('cards');a.splice(i,1);putData('cards',a);renderCards()}));
-}
 
 /* اذان: تنظیمات در بخش تنظیمات */
 $('adhanFile').addEventListener('change',()=>{
@@ -1161,42 +1154,6 @@ let qrStream=null,qrScanActive=false;
 async function startLiveQR(){if(!('BarcodeDetector'in window))return $('qrResult').textContent='اسکن زنده در این مرورگر پشتیبانی نمی‌شود؛ تصویر را انتخاب کن.';if(!navigator.mediaDevices?.getUserMedia)return $('qrResult').textContent='دسترسی دوربین در این محیط پشتیبانی نمی‌شود.';try{qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$('qrLiveVideo');v.srcObject=qrStream;v.style.display='block';await v.play();qrScanActive=true;const detector=new BarcodeDetector({formats:['qr_code','code_128','ean_13','ean_8','upc_a','upc_e']});const scan=async()=>{if(!qrScanActive)return;try{const codes=await detector.detect(v);if(codes.length){$('qrResult').textContent=codes.map(c=>c.rawValue).join(' | ');stopLiveQR();return}}catch(e){}requestAnimationFrame(scan)};scan()}catch(e){$('qrResult').textContent='بازکردن دوربین ناموفق بود؛ اجازه دوربین را بررسی کن.'}}
 function stopLiveQR(){qrScanActive=false;if(qrStream)qrStream.getTracks().forEach(t=>t.stop());qrStream=null;const v=$('qrLiveVideo');if(v){v.pause();v.srcObject=null;v.style.display='none'}}
 
-/* عکس و فیلم + ویرایش تصویری با Canvas */
-let editorImage=null,editorRotation=0,editorObjectUrl=null;
-$('mediaInput').addEventListener('change',()=>{const box=$('mediaPreview');box.innerHTML='';[...$('mediaInput').files].forEach(f=>{const url=URL.createObjectURL(f);let el;if(f.type.startsWith('image/')){el=document.createElement('img');el.src=url;el.className='preview'}else if(f.type.startsWith('video/')){el=document.createElement('video');el.src=url;el.controls=true}else return;el.style.display='block';el.style.margin='10px 0';box.append(el)})});
-$('editImageInput').addEventListener('change',()=>{const f=$('editImageInput').files[0];if(!f)return;if(editorObjectUrl)URL.revokeObjectURL(editorObjectUrl);editorObjectUrl=URL.createObjectURL(f);editorImage=new Image();editorImage.onload=drawEditedImage;editorImage.src=editorObjectUrl;editorRotation=0});
-['editBrightness','editContrast','editSaturation'].forEach(id=>$(id).addEventListener('input',drawEditedImage));
-function drawEditedImage(){if(!editorImage)return;const c=$('imageEditorCanvas'),ctx=c.getContext('2d'),rot=editorRotation%180!==0;c.width=rot?editorImage.height:editorImage.width;c.height=rot?editorImage.width:editorImage.height;ctx.clearRect(0,0,c.width,c.height);ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(editorRotation*Math.PI/180);ctx.filter='brightness('+ $('editBrightness').value+'%) contrast('+ $('editContrast').value+'%) saturate('+ $('editSaturation').value+'%)';ctx.drawImage(editorImage,-editorImage.width/2,-editorImage.height/2);ctx.restore()}
-function rotateEditedImage(){if(!editorImage)return alert('ابتدا عکس انتخاب کن.');editorRotation=(editorRotation+90)%360;drawEditedImage()}
-function resetImageEditor(){if(!editorImage)return;$('editBrightness').value=100;$('editContrast').value=100;$('editSaturation').value=100;editorRotation=0;drawEditedImage()}
-function downloadEditedImage(){if(!editorImage)return alert('ابتدا عکس انتخاب کن.');const a=document.createElement('a');a.href=$('imageEditorCanvas').toDataURL('image/jpeg',.92);a.download='hamrah-yar-edited.jpg';a.click()}
-function getVideoTrimRange(){const v=$('videoTrimPreview');const start=Number($('videoTrimStart').value),end=Number($('videoTrimEnd').value);if(!v.src||!Number.isFinite(v.duration))throw Error('ابتدا یک ویدئو انتخاب کن.');if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start||end>v.duration+0.05)throw Error('زمان شروع و پایان معتبر نیست؛ پایان باید بیشتر از شروع و حداکثر برابر مدت ویدئو باشد.');return {v,start,end}}
-function previewVideoTrim(){try{const {v,start,end}=getVideoTrimRange();v.pause();v.currentTime=start;const playWhenReady=()=>{v.removeEventListener('seeked',playWhenReady);v.play().catch(()=>{});const stop=()=>{if(v.currentTime>=end){v.pause();v.removeEventListener('timeupdate',stop)}};v.addEventListener('timeupdate',stop)};v.addEventListener('seeked',playWhenReady,{once:true})}catch(e){alert(e.message)}}
-async function exportVideoTrim(){
- const btn=$('exportVideoTrimBtn'),status=$('videoTrimStatus');let recorder=null,outputStream=null,sourceStream=null,raf=0;
- try{
-  const {v,start,end}=getVideoTrimRange();
-  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw Error('این مرورگر خروجی‌گیری ویدئویی را پشتیبانی نمی‌کند؛ Chrome یا Edge به‌روز را امتحان کن.');
-  btn.disabled=true;btn.textContent='در حال تدوین…';status.textContent='آماده‌سازی خروجی…';
-  const speed=Number($('videoEditSpeed').value)||1,filter=$('videoEditFilter').value,text=$('videoEditText').value.trim(),position=$('videoEditTextPosition').value,mirror=$('videoEditMirror').checked,mute=$('videoEditMute').checked,aspect=$('videoEditAspect').value;
-  const vw=v.videoWidth||1280,vh=v.videoHeight||720;let cw=vw,ch=vh;
-  if(aspect==='16:9'){cw=1280;ch=720}else if(aspect==='9:16'){cw=720;ch=1280}else if(aspect==='1:1'){cw=900;ch=900}
-  const canvas=document.createElement('canvas');canvas.width=cw;canvas.height=ch;const ctx=canvas.getContext('2d');
-  const fit=()=>{const scale=Math.min(cw/vw,ch/vh),dw=vw*scale,dh=vh*scale;return {x:(cw-dw)/2,y:(ch-dh)/2,w:dw,h:dh}};
-  const draw=()=>{if(v.readyState>=2){ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);const d=fit();ctx.save();ctx.filter=filter==='none'?'none':filter;if(mirror){ctx.translate(cw,0);ctx.scale(-1,1)}ctx.drawImage(v,d.x,d.y,d.w,d.h);ctx.restore();ctx.filter='none';if(text){const fs=Math.max(24,Math.round(cw*.045));ctx.font='bold '+fs+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const y=position==='top'?fs*1.6:position==='center'?ch/2:ch-fs*1.8,maxWidth=cw*.88;let shown=text;while(ctx.measureText(shown).width>maxWidth&&shown.length>4)shown=shown.slice(0,-2)+'…';const tw=ctx.measureText(shown).width;ctx.fillStyle='rgba(0,0,0,.58)';ctx.fillRect((cw-tw)/2-18,y-fs*.72,tw+36,fs*1.45);ctx.fillStyle='#fff';ctx.fillText(shown,cw/2,y,maxWidth)}}if(!v.paused&&!v.ended)raf=requestAnimationFrame(draw)};
-  outputStream=canvas.captureStream(30);const cap=v.captureStream||v.mozCaptureStream;if(cap){sourceStream=cap.call(v);if(!mute)sourceStream.getAudioTracks().forEach(t=>outputStream.addTrack(t))}
-  const mimeTypes=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];const mimeType=mimeTypes.find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(outputStream,mimeType?{mimeType}:undefined);const chunks=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};const finished=new Promise((resolve,reject)=>{recorder.onerror=()=>reject(Error('هنگام ساخت فایل خروجی خطا رخ داد.'));recorder.onstop=resolve});
-  v.pause();v.playbackRate=speed;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('آماده‌سازی ویدئو بیش از حد طول کشید.')),10000);const done=()=>{clearTimeout(timer);resolve()};if(Math.abs(v.currentTime-start)<.05)done();else{v.addEventListener('seeked',done,{once:true});v.currentTime=start}});
-  recorder.start(250);status.textContent='در حال رندر و ضبط ویدئوی تدوین‌شده؛ تا پایان پردازش صفحه را باز نگه دار.';
-  const ended=new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('پردازش بیش از زمان مورد انتظار طول کشید؛ دوباره امتحان کن.')),Math.max(60000,(end-start)/speed*5000));const check=()=>{if(v.currentTime>=end-.04||v.ended){clearTimeout(timeout);resolve()}else requestAnimationFrame(check)};check()});
-  await v.play();draw();await ended;v.pause();cancelAnimationFrame(raf);draw();if(recorder.state!=='inactive')recorder.stop();await finished;
-  const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});if(!blob.size)throw Error('فایل خروجی ساخته نشد؛ ممکن است فرمت ویدئو پشتیبانی نشود.');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hamrah-yar-edited.webm';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='تدوین کامل شد؛ دانلود فایل WebM آغاز شد.';v.currentTime=start;
- }catch(e){status.textContent=e.message||'ساخت خروجی ناموفق بود.';alert(status.textContent)}
- finally{cancelAnimationFrame(raf);if(outputStream)outputStream.getTracks().forEach(t=>t.stop());if(sourceStream)sourceStream.getTracks().forEach(t=>t.stop());$('videoTrimPreview').playbackRate=1;btn.disabled=false;btn.textContent='ساخت و دانلود ویدئوی تدوین‌شده'}
-}
-const originalMediaHandler=$('mediaInput').onchange;
-$('mediaInput').addEventListener('change',()=>{const f=[...$('mediaInput').files].find(x=>x.type.startsWith('video/'));const v=$('videoTrimPreview');if(f){v.src=URL.createObjectURL(f);v.style.display='block';v.onloadedmetadata=()=>{$('videoTrimEnd').value=Math.floor(v.duration)}}else{v.removeAttribute('src');v.style.display='none'}});
-
 /* کتابخانه */
 $('bookInput').addEventListener('change',()=>{
  const f=$('bookInput').files[0];if(!f)return;
@@ -1220,31 +1177,6 @@ function startSpeechRecognition(){
  if(!Rec)return alert('تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود.');
  const r=new Rec();r.lang='fa-IR';r.onresult=e=>{$('speechResult').textContent=e.results[0][0].transcript};
  r.onerror=()=>{$('speechResult').textContent='تشخیص گفتار ناموفق بود.'};r.start();
-}
-
-/* پیام‌رسان مستقیم WebRTC با جفت‌سازی دستی کدها */
-let peerConnection=null,peerChannel=null;
-function waitIceGathering(pc){return new Promise(resolve=>{if(pc.iceGatheringState==='complete')return resolve();const timer=setTimeout(resolve,10000);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(timer);resolve()}},{once:false})})}
-function setupPeer(pc){peerConnection=pc;pc.onconnectionstatechange=()=>{$('peerStatus').textContent='وضعیت اتصال: '+pc.connectionState};pc.ondatachannel=e=>{peerChannel=e.channel;setupPeerChannel(peerChannel)}}
-function setupPeerChannel(ch){peerChannel=ch;ch.onopen=()=>{$('peerStatus').textContent='✅ اتصال مستقیم برقرار شد.'};ch.onclose=()=>{$('peerStatus').textContent='اتصال بسته شد.'};ch.onmessage=e=>appendPeerMessage(String(e.data),false)}
-async function createPeerInvite(){try{closePeerConnection(false);const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});setupPeer(pc);setupPeerChannel(pc.createDataChannel('hamrah-yar-chat'));const offer=await pc.createOffer();await pc.setLocalDescription(offer);$('peerStatus').textContent='در حال آماده‌سازی کد دعوت...';await waitIceGathering(pc);$('peerOffer').value=JSON.stringify(pc.localDescription);$('peerStatus').textContent='کد دعوت آماده است؛ آن را برای دستگاه دوم بفرست.'}catch(e){$('peerStatus').textContent='ساخت دعوت انجام نشد: '+e.message}}
-async function acceptPeerInvite(){try{const raw=JSON.parse($('peerIncomingOffer').value.trim());closePeerConnection(false);const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});setupPeer(pc);await pc.setRemoteDescription(raw);const answer=await pc.createAnswer();await pc.setLocalDescription(answer);$('peerStatus').textContent='در حال ساخت پاسخ اتصال...';await waitIceGathering(pc);$('peerAnswer').value=JSON.stringify(pc.localDescription);$('peerStatus').textContent='پاسخ آماده است؛ آن را برای سازنده دعوت بفرست.'}catch(e){$('peerStatus').textContent='کد دعوت نامعتبر است یا اتصال برقرار نشد: '+e.message}}
-async function completePeerConnection(){try{if(!peerConnection)throw Error('ابتدا دعوت خودت را بساز');const answer=JSON.parse($('peerIncomingAnswer').value.trim());await peerConnection.setRemoteDescription(answer);$('peerStatus').textContent='پاسخ دریافت شد؛ در انتظار اتصال دستگاه دوم...'}catch(e){$('peerStatus').textContent='کد پاسخ نامعتبر است: '+e.message}}
-function appendPeerMessage(text,mine){const box=$('peerMessages');if(box.textContent.includes('پیام‌ها پس از اتصال'))box.textContent='';const d=document.createElement('div');d.className='peer-message'+(mine?' mine':'');d.textContent=(mine?'من: ':'طرف مقابل: ')+text;box.append(d);box.scrollTop=box.scrollHeight}
-function sendPeerMessage(){const text=$('peerMessageInput').value.trim();if(!text)return;if(!peerChannel||peerChannel.readyState!=='open')return alert('هنوز اتصال مستقیم برقرار نشده است.');peerChannel.send(text);appendPeerMessage(text,true);$('peerMessageInput').value=''}
-function closePeerConnection(update=true){if(peerChannel){try{peerChannel.close()}catch(e){}}if(peerConnection){try{peerConnection.close()}catch(e){}}peerChannel=null;peerConnection=null;if(update&&$('peerStatus'))$('peerStatus').textContent='اتصال قطع شد.'}
-async function copyField(id){const text=$(id).value;if(!text)return alert('هنوز کدی ساخته نشده است.');try{await navigator.clipboard.writeText(text);alert('کپی شد.')}catch(e){$(id).focus();$(id).select();alert('متن انتخاب شد؛ آن را کپی کن.')}}
-
-/* اشتراک‌گذاری */
-async function shareMessage(){
- const text=$('messageText').value.trim();if(!text)return alert('پیام را بنویس.');
- if(navigator.share){try{await navigator.share({text})}catch(e){}}
- else copyMessage();
-}
-async function copyMessage(){
- const text=$('messageText').value.trim();if(!text)return alert('پیام را بنویس.');
- try{await navigator.clipboard.writeText(text);alert('پیام کپی شد.')}
- catch(e){alert('کپی خودکار پشتیبانی نشد.')}
 }
 
 /* تنظیمات ظاهر، اندازه متن، پشتیبان‌گیری */
