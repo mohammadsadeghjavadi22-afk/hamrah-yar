@@ -298,23 +298,42 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  <h3>📖 قرآن کریم</h3>
  <div class="panel">
   <div id="quranStatus" class="small">آماده بارگذاری قرآن...</div>
-  <label>انتخاب سوره</label><select id="quranSurah" class="field" onchange="showSurah()"><option value="">انتخاب سوره</option></select>
+  <label>انتخاب سوره</label><select id="quranSurah" class="field"><option value="">انتخاب سوره</option></select>
   <label>ترجمه</label>
-  <select id="quranTranslation" class="field" onchange="showSurah()">
+  <select id="quranTranslation" class="field">
    <option value="">بدون ترجمه</option><option value="makarem">مکارم شیرازی</option><option value="fooladvand">فولادوند</option><option value="ghomshei">الهی قمشه‌ای</option>
   </select>
   <label>قاری</label>
   <select id="quranReciter" class="field">
    <option value="abdulbasit">عبدالباسط عبدالصمد</option><option value="menshawi">محمد صدیق منشاوی</option><option value="husary">محمود خلیل حصری</option><option value="parhizgar">شهریار پرهیزگار</option><option value="mostafa-ismail">مصطفی اسماعیل</option>
   </select>
+  <button class="btn" onclick="showSurah()">📖 ورود به صفحه سوره</button>
   <div class="row"><button class="btn" onclick="playSurah()">▶ پخش سوره</button><button class="btn secondary" onclick="stopQuran()">توقف</button></div>
-  <audio id="quranAudio" controls></audio>
+  <audio id="quranAudio" controls preload="none"></audio>
+  <div id="quranAudioStatus" class="small">پخش صوت به‌صورت آنلاین انجام می‌شود و به اینترنت نیاز دارد.</div>
+  <div class="ayah-source">منبع پخش صوت: <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener" style="color:#d5baff">Al Quran Cloud CDN</a>؛ نام قاری کنار انتخاب او نمایش داده می‌شود.</div>
   <div class="row">
    <button class="btn secondary" onclick="changeQuranFont(-2)">A−</button><button class="btn secondary" onclick="changeQuranFont(2)">A+</button>
    <button class="btn secondary" onclick="toggleQuranNight()">☾ حالت شب</button><button class="btn secondary" onclick="showBookmarks()">★ نشان‌شده‌ها</button>
   </div>
  </div>
- <div class="panel"><input id="quranSearch" class="field" placeholder="جست‌وجو در آیات..." oninput="searchQuran()"><div id="quranVerses"></div></div>
+</section>
+
+<section id="quran-reader" class="page">
+ <div class="row" style="justify-content:space-between">
+  <button class="btn secondary" onclick="openPage('quran')">← بازگشت به انتخاب سوره</button>
+  <button class="btn secondary" onclick="showBookmarks()">★ نشان‌شده‌ها</button>
+ </div>
+ <h3 id="quranReaderTitle">📖 سوره</h3>
+ <div class="panel">
+  <div class="row">
+   <button class="btn secondary" onclick="changeQuranFont(-2)">A−</button>
+   <button class="btn secondary" onclick="changeQuranFont(2)">A+</button>
+   <button class="btn secondary" onclick="toggleQuranNight()">☾ حالت شب</button>
+  </div>
+  <input id="quranSearch" class="field" placeholder="جست‌وجو در آیات..." oninput="searchQuran()">
+  <div id="quranVerses"></div>
+ </div>
  <div id="quranBookmarks"></div>
 </section>
 
@@ -484,7 +503,13 @@ function openPage(id,btn){
 
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  if(btn)btn.classList.add('active');
- else if(id==='home')document.querySelector('nav button').classList.add('active');
+ else {
+  const navButtons=document.querySelectorAll('nav button');
+  if(id==='home')navButtons[0]?.classList.add('active');
+  else if(id==='favorites')navButtons[2]?.classList.add('active');
+  else if(id==='settings')navButtons[3]?.classList.add('active');
+  else navButtons[1]?.classList.add('active');
+ }
 
  $('search').value='';
  document.querySelectorAll('.item').forEach(x=>x.style.display='');
@@ -801,16 +826,28 @@ async function loadQuran(){
  }catch(e){$('quranStatus').textContent='خطا در بارگذاری قرآن: '+e.message}
  finally{quranLoading=false}
 }
+// فقط قاری‌هایی فعال‌اند که نسخهٔ صوتی سوره‌ای آن‌ها در CDN منبع تأیید شده است.
+const quranOnlineAudio={
+ abdulbasit:{edition:'ar.abdulbasit',bitrate:192},
+ menshawi:{edition:'ar.minshawi',bitrate:128},
+ husary:{edition:'ar.husary',bitrate:128}
+};
 function loadReciterOptions(){
  const reciters=Array.isArray(quranReciters)?quranReciters:quranReciters?.reciters;
  if(!Array.isArray(reciters)||!reciters.length)return;
  const select=$('quranReciter'),previous=select.value;select.innerHTML='';
- reciters.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name||r.id;select.append(o)});
- if(reciters.some(r=>r.id===previous))select.value=previous;
+ reciters.forEach(r=>{
+  const o=document.createElement('option');o.value=r.id;
+  const available=!!quranOnlineAudio[r.id];
+  o.textContent=(r.name||r.id)+(available?'':' — صوت آنلاین فعلاً در دسترس نیست');
+  o.disabled=!available;select.append(o);
+ });
+ if(reciters.some(r=>r.id===previous&&quranOnlineAudio[r.id]))select.value=previous;
+ else if(select.options.length)select.value=select.options[0].value;
 }
 function restoreLastSurah(){
  const last=localStorage.getItem('hy_quran_last');
- if(last&&quranData?.surahs.some(s=>String(s.number)===last)){$('quranSurah').value=last;showSurah()}
+ if(last&&quranData?.surahs.some(s=>String(s.number)===last))$('quranSurah').value=last;
 }
 async function getTranslation(surah,id){
  const edition=translationEditions[id];if(!edition)return null;
@@ -826,6 +863,8 @@ async function showSurah(){
  localStorage.setItem('hy_quran_last',String(number));
  const translationId=$('quranTranslation').value,container=$('quranVerses');container.innerHTML='';
  $('quranSearch').value='';
+ $('quranReaderTitle').textContent='📖 '+(surah.name_arabic||surah.name||('سوره '+number))+(translationId?' — '+translationNames[translationId]:'');
+ openPage('quran-reader');
  const ayahs=surah.ayahs||surah.verses||[];
  if(!ayahs.length)return container.innerHTML='<div class="empty">آیات این سوره در فایل موجود نیست.</div>';
  ayahs.forEach((ayah,index)=>{
@@ -882,13 +921,27 @@ function showBookmarks(){
  });
 }
 function playSurah(){
- const n=Number($('quranSurah').value);if(!n)return alert('ابتدا یک سوره انتخاب کن.');
- const id=$('quranReciter').value,reciters=Array.isArray(quranReciters)?quranReciters:(quranReciters?.reciters||[]);
- const r=reciters.find(x=>x.id===id),folder=r?.folder||('audio/'+id);
- const audio=$('quranAudio');audio.src='./'+folder+'/'+String(n).padStart(3,'0')+'.mp3';audio.load();
- audio.play().catch(()=>alert('فایل صوتی این سوره پیدا نشد یا در پوشه قاری موجود نیست.'));
+ const n=Number($('quranSurah').value);
+ if(!n)return alert('ابتدا یک سوره انتخاب کن.');
+ const id=$('quranReciter').value,edition=quranOnlineAudio[id];
+ if(!edition){
+  $('quranAudioStatus').textContent='برای این قاری هنوز منبع صوت آنلاینِ تأییدشده‌ای در برنامه تنظیم نشده است.';
+  return alert('صوت آنلاین این قاری فعلاً در دسترس نیست.');
+ }
+ const audio=$('quranAudio');
+ audio.pause();audio.removeAttribute('src');audio.load();
+ audio.src='https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3';
+ $('quranAudioStatus').textContent='در حال آماده‌سازی پخش آنلاین؛ برای دریافت صوت اینترنت لازم است.';
+ audio.load();
+ audio.play().then(()=>{
+  $('quranAudioStatus').textContent='در حال پخش آنلاین سوره با صدای '+$('quranReciter').selectedOptions[0].textContent+'؛ منبع: Al Quran Cloud CDN.';
+ }).catch(()=>{
+  $('quranAudioStatus').textContent='پخش شروع نشد؛ اتصال اینترنت یا دسترسی به منبع صوت را بررسی کن.';
+ });
 }
-function stopQuran(){$('quranAudio').pause();$('quranAudio').currentTime=0}
+$('quranAudio').addEventListener('ended',()=>{$('quranAudioStatus').textContent='پخش سوره به پایان رسید.'});
+$('quranAudio').addEventListener('error',()=>{$('quranAudioStatus').textContent='دریافت صوت ناموفق بود؛ ممکن است این فایل موقتاً در دسترس نباشد.'});
+function stopQuran(){const audio=$('quranAudio');audio.pause();audio.currentTime=0;$('quranAudioStatus').textContent='پخش متوقف شد.'}
 
 /* فایل‌ها */
 $('filePicker').addEventListener('change',()=>{
