@@ -107,6 +107,17 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 .prayer-time strong{color:#e0caff}
 #prayerCountdown{direction:ltr;font-size:27px;font-weight:bold;color:#e0caff}
 @media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.scientific{grid-template-columns:repeat(4,minmax(0,1fr))}
+.scientific button{font-size:15px;padding:12px 2px}
+.light-mode{--bg:#f4effb;--surface:#fff;--surface2:#eee5fa;--border:#d4c3e8;--light:#63379a;--muted:#665a73;--text:#241b2d;background:#f4effb;color:#241b2d}
+.light-mode .panel,.light-mode .entry,.light-mode .item,.light-mode .calendar-cell{background:#fff;color:#241b2d;border-color:#d4c3e8}
+.light-mode .field,.light-mode .search,.light-mode .display{background:#fff;color:#241b2d;border-color:#d4c3e8}
+.light-mode nav{background:#fffF;border-color:#d4c3e8}
+.light-mode nav button{color:#63379a}
+.peer-message{padding:8px 10px;margin:6px 0;border-radius:10px;background:#302443;overflow-wrap:anywhere}
+.peer-message.mine{background:#57377d;text-align:left;direction:ltr}
+#imageEditorCanvas{max-height:65vh;object-fit:contain}
 </style>
 </head>
 
@@ -161,16 +172,22 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 </section>
 
 <section id="calculator" class="page">
- <h3>🧮 ماشین‌حساب</h3>
+ <h3>🧮 ماشین‌حساب مهندسی</h3>
  <div class="panel">
-  <input id="display" class="display" value="0" readonly>
-  <div class="calc">
-   <button onclick="clearCalc()">C</button><button onclick="addCalc('%')">%</button><button onclick="delCalc()">⌫</button><button class="op" onclick="addCalc('/')">÷</button>
-   <button onclick="addCalc('7')">7</button><button onclick="addCalc('8')">8</button><button onclick="addCalc('9')">9</button><button class="op" onclick="addCalc('*')">×</button>
-   <button onclick="addCalc('4')">4</button><button onclick="addCalc('5')">5</button><button onclick="addCalc('6')">6</button><button class="op" onclick="addCalc('-')">−</button>
-   <button onclick="addCalc('1')">1</button><button onclick="addCalc('2')">2</button><button onclick="addCalc('3')">3</button><button class="op" onclick="addCalc('+')">+</button>
-   <button onclick="addCalc('0')">0</button><button onclick="addCalc('.')">.</button><button onclick="clearCalc()">AC</button><button class="op" onclick="resultCalc()">=</button>
+  <input id="display" class="display" value="0" readonly aria-label="نمایشگر ماشین حساب">
+  <div class="row"><label style="margin:0">واحد زاویه</label><select id="angleMode" class="field" style="width:auto;min-width:120px"><option value="DEG">درجه (DEG)</option><option value="RAD">رادیان (RAD)</option></select></div>
+  <div class="calc scientific">
+   <button onclick="addCalc('sin(')">sin</button><button onclick="addCalc('cos(')">cos</button><button onclick="addCalc('tan(')">tan</button><button class="op" onclick="addCalc('^')">xʸ</button>
+   <button onclick="addCalc('asin(')">sin⁻¹</button><button onclick="addCalc('acos(')">cos⁻¹</button><button onclick="addCalc('atan(')">tan⁻¹</button><button class="op" onclick="addCalc('sqrt(')">√</button>
+   <button onclick="addCalc('log(')">log</button><button onclick="addCalc('ln(')">ln</button><button onclick="addCalc('(')">(</button><button onclick="addCalc(')')">)</button>
+   <button onclick="addCalc('pi')">π</button><button onclick="addCalc('e')">e</button><button onclick="addCalc('abs(')">|x|</button><button class="op" onclick="addCalc('%')">%</button>
+   <button onclick="clearCalc()">C</button><button onclick="delCalc()">⌫</button><button onclick="addCalc('/')">÷</button><button class="op" onclick="addCalc('*')">×</button>
+   <button onclick="addCalc('7')">7</button><button onclick="addCalc('8')">8</button><button onclick="addCalc('9')">9</button><button class="op" onclick="addCalc('-')">−</button>
+   <button onclick="addCalc('4')">4</button><button onclick="addCalc('5')">5</button><button onclick="addCalc('6')">6</button><button class="op" onclick="addCalc('+')">+</button>
+   <button onclick="addCalc('1')">1</button><button onclick="addCalc('2')">2</button><button onclick="addCalc('3')">3</button><button class="op" onclick="resultCalc()">=</button>
+   <button onclick="addCalc('0')">0</button><button onclick="addCalc('.')">.</button><button onclick="addCalc('^2')">x²</button><button onclick="addCalc('!')">x!</button>
   </div>
+  <p class="small">از پرانتز برای توابع استفاده کن؛ مثال: sin(30)+sqrt(16). ارزیابی عبارت با تجزیه‌گر امن انجام می‌شود.</p>
  </div>
 </section>
 
@@ -212,12 +229,26 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 </section>
 
 <section id="timer" class="page">
- <h3>⏱️ تایمر</h3>
+ <h3>⏱️ تایمر، کرنومتر و زنگ هشدار</h3>
  <div class="panel">
+  <h3>شمارش معکوس</h3>
   <input id="seconds" class="field" type="number" min="1" placeholder="مدت به ثانیه">
-  <div class="money" id="timerDisplay">۰</div>
-  <button class="btn" onclick="startTimer()">شروع</button><button class="btn secondary" onclick="stopTimer()">توقف</button>
+  <div class="money" id="timerDisplay">۰۰:۰۰</div>
+  <button class="btn" onclick="startTimer()">شروع</button><button class="btn secondary" onclick="stopTimer()">توقف</button><button class="btn secondary" onclick="resetTimer()">بازنشانی</button>
  </div>
+ <div class="panel">
+  <h3>⏱ کرنومتر</h3>
+  <div class="money" id="stopwatchDisplay">۰۰:۰۰:۰۰.۰</div>
+  <button class="btn" onclick="startStopwatch()">شروع</button><button class="btn secondary" onclick="pauseStopwatch()">مکث</button><button class="btn secondary" onclick="resetStopwatch()">صفرکردن</button>
+ </div>
+ <div class="panel">
+  <h3>🔔 زنگ هشدار</h3>
+  <label>زمان هشدار</label><input id="alarmTime" class="field" type="time">
+  <button class="btn" onclick="setAlarm()">تنظیم زنگ</button><button class="btn secondary" onclick="cancelAlarm()">لغو زنگ</button>
+  <div id="alarmStatus" class="small">هشدار فقط وقتی برنامه باز و فعال باشد قابل اتکاست.</div>
+  <button class="btn secondary" onclick="enableTimerNotifications()">اجازه اعلان‌ها</button>
+ </div>
+ <p class="small">برای زنگ‌زدن هنگام بسته‌بودن برنامه یا در پس‌زمینه، نسخه بومی اندروید با AlarmManager و مجوز اعلان لازم است؛ صفحه وب به‌تنهایی این موضوع را تضمین نمی‌کند.</p>
 </section>
 
 <section id="calendar" class="page">
@@ -244,14 +275,25 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 </section>
 
 <section id="gold" class="page">
- <h3>🪙 طلا و ارز</h3>
+ <h3>🪙 طلا و ارز جهانی</h3>
  <div class="panel">
-  <p>این بخش برای ثبت و محاسبه دستی قیمت‌هاست.</p>
-  <label>عنوان</label><input id="goldName" class="field" placeholder="مثلاً قیمت هر گرم طلا">
+  <div class="row" style="justify-content:space-between"><strong>قیمت جهانی طلا (XAU)</strong><button class="btn" onclick="loadGlobalMarkets(true)">به‌روزرسانی</button></div>
+  <div id="globalGoldPrice" class="money">در انتظار دریافت نرخ...</div>
+  <div id="globalGoldMeta" class="small">قیمت مرجع جهانی، نه قیمت خریدوفروش فروشگاه‌ها</div>
+  <hr>
+  <strong>نرخ مرجع دلار آمریکا</strong>
+  <div id="globalFxRates" class="entry">در حال دریافت نرخ ارز...</div>
+  <div id="globalMarketStatus" class="small"></div>
+  <p class="small">منابع: XAUS برای طلای جهانی و Frankfurter برای نرخ‌های مرجع ارز. نرخ‌ها قیمت بازار آزاد ایران نیستند و برای معامله قطعی مناسب نیستند.</p>
+  <p class="small"><a href="https://xaus.com/api/" target="_blank" rel="noopener">منبع داده طلا: XAUS</a> · <a href="https://frankfurter.dev/" target="_blank" rel="noopener">منبع نرخ ارز: Frankfurter</a></p>
+ </div>
+ <div class="panel">
+  <h3>ثبت یادداشت قیمت دلخواه</h3>
+  <label>عنوان</label><input id="goldName" class="field" placeholder="عنوان یادداشت قیمت">
   <label>قیمت</label><input id="goldPrice" class="field" type="number" placeholder="مبلغ">
-  <button class="btn" onclick="saveGold()">ذخیره قیمت</button>
+  <button class="btn" onclick="saveGold()">ذخیره یادداشت</button>
   <div id="goldList"></div>
-  <p class="small">قیمت‌های ثبت‌شده دستی هستند و قیمت زنده بازار نیستند.</p>
+  <p class="small">این قسمت فقط برای یادداشت شخصی است و با نرخ زنده جهانی تفاوت دارد.</p>
  </div>
 </section>
 
@@ -280,7 +322,11 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
   <input id="prayerCity" class="field" value="Tehran" placeholder="نام شهر به انگلیسی">
   <label>کشور</label>
   <input id="prayerCountry" class="field" value="Iran" placeholder="نام کشور به انگلیسی">
+  <label>روش محاسبه</label>
+  <select id="prayerMethod" class="field"><option value="7">مؤسسه ژئوفیزیک دانشگاه تهران (۷)</option><option value="3">اتحادیه جهان اسلام (۳)</option><option value="2">ISNA (۲)</option><option value="1">کراچی (۱)</option></select>
+  <button class="btn" onclick="savePrayerLocation()">ذخیره شهر من</button>
   <button class="btn" onclick="getPrayerTimes()">دریافت اوقات شرعی</button>
+  <div id="prayerCacheStatus" class="small">اوقات دریافت‌شده برای همان روز در دستگاه ذخیره می‌شوند.</div>
  </div>
  <div class="panel">
   <h3>برنامه امروز</h3>
@@ -385,16 +431,44 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
   <label>اسکن QR یا بارکد با دوربین</label>
   <input id="qrCamera" class="field" type="file" accept="image/*" capture="environment">
   <button class="btn secondary" onclick="scanQR()">اسکن تصویر انتخابی</button>
+  <video id="qrLiveVideo" playsinline style="display:none;width:100%;margin-top:10px"></video>
+  <div class="row"><button class="btn" onclick="startLiveQR()">شروع دوربین زنده</button><button class="btn secondary" onclick="stopLiveQR()">توقف دوربین</button></div>
   <div id="qrResult" class="small"></div>
   <p class="small">اسکن تصویر به پشتیبانی مرورگر از BarcodeDetector وابسته است.</p>
  </div>
 </section>
 
 <section id="media" class="page">
- <h3>🎬 عکس و فیلم</h3>
+ <h3>🎬 ویرایش عکس و ویدئو</h3>
  <div class="panel">
-  <input id="mediaInput" class="field" type="file" accept="image/*,video/*" multiple>
+  <label>انتخاب عکس یا ویدئو</label><input id="mediaInput" class="field" type="file" accept="image/*,video/*" multiple>
   <div id="mediaPreview"></div>
+ </div>
+ <div class="panel">
+  <h3>ویرایش عکس</h3>
+  <input id="editImageInput" class="field" type="file" accept="image/*">
+  <canvas id="imageEditorCanvas" style="width:100%;background:#100e1a"></canvas>
+  <label>روشنایی</label><input id="editBrightness" class="field" type="range" min="50" max="150" value="100">
+  <label>کنتراست</label><input id="editContrast" class="field" type="range" min="50" max="150" value="100">
+  <label>اشباع رنگ</label><input id="editSaturation" class="field" type="range" min="0" max="200" value="100">
+  <div class="row"><button class="btn secondary" onclick="rotateEditedImage()">چرخش ۹۰ درجه</button><button class="btn" onclick="downloadEditedImage()">ذخیره عکس ویرایش‌شده</button><button class="btn secondary" onclick="resetImageEditor()">بازنشانی</button></div>
+ </div>
+ <div class="panel">
+  <h3>برش و خروجی گرفتن از ویدئو</h3>
+  <video id="videoTrimPreview" controls style="width:100%;display:none"></video>
+  <div class="row"><label>شروع (ثانیه)</label><input id="videoTrimStart" class="field" type="number" min="0" value="0"><label>پایان (ثانیه)</label><input id="videoTrimEnd" class="field" type="number" min="0" value="0"></div>
+  <div class="row"><button class="btn secondary" onclick="previewVideoTrim()">پیش‌نمایش بازه</button><button class="btn" id="exportVideoTrimBtn" onclick="exportVideoTrim()">ساخت و دانلود ویدئوی تدوین‌شده</button></div>
+  <hr>
+  <h4>ابزارهای حرفه‌ای تدوین</h4>
+  <label>سرعت پخش</label><select id="videoEditSpeed" class="field"><option value="0.5">نیم‌سرعت (0.5x)</option><option value="0.75">آهسته (0.75x)</option><option value="1" selected>عادی (1x)</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">دوبرابر (2x)</option></select>
+  <label>فیلتر تصویر</label><select id="videoEditFilter" class="field"><option value="none">بدون فیلتر</option><option value="grayscale(1)">سیاه‌وسفید</option><option value="sepia(1)">سپیا</option><option value="contrast(1.35) saturate(1.2)">کنتراست و رنگ بیشتر</option><option value="brightness(1.15) saturate(1.25)">روشن و پررنگ</option><option value="blur(1px)">محو ملایم</option></select>
+  <label>متن روی ویدئو (عنوان یا زیرنویس کوتاه)</label><input id="videoEditText" class="field" type="text" maxlength="100" placeholder="متن دلخواه…">
+  <label>جایگاه متن</label><select id="videoEditTextPosition" class="field"><option value="bottom">پایین</option><option value="top">بالا</option><option value="center">وسط</option></select>
+  <label><input id="videoEditMirror" type="checkbox"> آینه‌ای کردن تصویر</label><label><input id="videoEditMute" type="checkbox"> بی‌صدا کردن خروجی</label>
+  <label>نسبت تصویر خروجی</label><select id="videoEditAspect" class="field"><option value="source">اصلی (بدون تغییر)</option><option value="16:9">افقی 16:9</option><option value="9:16">عمودی 9:16</option><option value="1:1">مربعی 1:1</option></select>
+  <p class="small">سرعت، فیلتر، متن، آینه‌ای‌کردن و نسبت تصویر هنگام خروجی روی ویدئو اعمال می‌شوند. خروجی این ابزار WebM است.</p>
+  <div id="videoTrimStatus" class="small" role="status" aria-live="polite">ویدئو را انتخاب کن، زمان شروع و پایان را مشخص کن و خروجی بگیر.</div>
+  <p class="small">خروجی در مرورگرهای سازگار با MediaRecorder به فرمت WebM ساخته می‌شود. هنگام ساخت خروجی، ویدئو باید در زمان واقعی پخش شود؛ صفحه را نبند.</p>
  </div>
 </section>
 
@@ -421,12 +495,31 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 </section>
 
 <section id="messenger" class="page">
- <h3>💬 اشتراک‌گذاری و پیام</h3>
+ <h3>💬 پیام‌رسان مستقیم همراه‌یار</h3>
  <div class="panel">
-  <textarea id="messageText" class="field" rows="4" placeholder="پیام خود را بنویس..."></textarea>
-  <button class="btn" onclick="shareMessage()">اشتراک‌گذاری پیام</button>
-  <button class="btn secondary" onclick="copyMessage()">کپی پیام</button>
-  <p class="small">این بخش برای اشتراک‌گذاری متن از طریق برنامه‌های نصب‌شده دستگاه است.</p>
+  <div id="peerStatus" class="entry">وضعیت: هنوز به دستگاهی متصل نیستی.</div>
+  <p class="small">این نسخه برای اتصال مستقیم دو دستگاه از WebRTC استفاده می‌کند و سرور چت مرکزی ندارد. برای جفت‌سازی باید کد دعوت و پاسخ را یک‌بار از راه دیگری برای هم بفرستید. اتصال بلوتوثی/Wi‑Fi Direct و پیدا کردن خودکار افراد، به افزونه بومی اندروید نیاز دارد.</p>
+  <button class="btn" onclick="createPeerInvite()">۱) ساخت کد دعوت</button>
+  <label>کد دعوت شما</label><textarea id="peerOffer" class="field" rows="4" placeholder="بعد از ساخت دعوت، اینجا ظاهر می‌شود"></textarea>
+  <button class="btn secondary" onclick="copyField('peerOffer')">کپی کد دعوت</button>
+  <hr>
+  <label>اگر دوستت کد دعوت فرستاده، آن را اینجا وارد کن</label><textarea id="peerIncomingOffer" class="field" rows="4" placeholder="کد دعوت دریافتی"></textarea>
+  <button class="btn" onclick="acceptPeerInvite()">۲) پذیرش دعوت و ساخت پاسخ</button>
+  <label>کد پاسخ</label><textarea id="peerAnswer" class="field" rows="4" placeholder="پاسخ اتصال اینجا ساخته می‌شود"></textarea>
+  <button class="btn secondary" onclick="copyField('peerAnswer')">کپی کد پاسخ</button>
+  <hr>
+  <label>اگر تو دعوت را ساخته‌ای، پاسخ دوستت را اینجا وارد کن</label><textarea id="peerIncomingAnswer" class="field" rows="4" placeholder="کد پاسخ دریافتی"></textarea>
+  <button class="btn" onclick="completePeerConnection()">۳) تکمیل اتصال</button>
+ </div>
+ <div class="panel">
+  <h3>گفت‌وگو</h3>
+  <div id="peerMessages" class="entry" style="min-height:90px">پیام‌ها پس از اتصال اینجا نمایش داده می‌شوند.</div>
+  <textarea id="peerMessageInput" class="field" rows="3" placeholder="پیام خود را بنویس..."></textarea>
+  <button class="btn" onclick="sendPeerMessage()">ارسال پیام مستقیم</button>
+  <button class="btn secondary" onclick="closePeerConnection()">قطع اتصال</button>
+  <hr>
+  <textarea id="messageText" class="field" rows="2" placeholder="یا متن را از طریق برنامه‌های دیگر به اشتراک بگذار..."></textarea>
+  <button class="btn secondary" onclick="shareMessage()">اشتراک‌گذاری متن</button><button class="btn secondary" onclick="copyMessage()">کپی متن</button>
  </div>
 </section>
 
@@ -470,6 +563,24 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
   <p class="small">نام برنامه: همراه‌یار | زبان: فارسی</p>
  </div>
 
+ <div class="panel">
+  <h3>🎨 ظاهر و دسترس‌پذیری</h3>
+  <label>پوسته</label><select id="appTheme" class="field" onchange="applyAppSettings()"><option value="dark">تیره</option><option value="light">روشن</option></select>
+  <label>اندازه نوشته</label><input id="appFontSize" class="field" type="range" min="13" max="20" value="16" oninput="applyAppSettings()">
+  <label><input id="appSound" type="checkbox" checked onchange="saveAppSettings()"> صدای هشدارها فعال باشد</label>
+ </div>
+ <div class="panel">
+  <h3>🗂 پشتیبان‌گیری و حریم خصوصی</h3>
+  <button class="btn" onclick="exportAppData()">خروجی پشتیبان اطلاعات</button>
+  <label>بازیابی فایل پشتیبان</label><input id="importAppDataFile" class="field" type="file" accept="application/json,.json">
+  <button class="btn secondary" onclick="importAppData()">بازیابی اطلاعات</button>
+  <p class="small">اطلاعات روی همین دستگاه ذخیره می‌شوند. فایل پشتیبان را در جای امن نگه‌دار و با دیگران به اشتراک نگذار.</p>
+ </div>
+ <div class="panel">
+  <h3>ℹ️ درباره برنامه</h3>
+  <p>همراه‌یار — همراه تو، در تمام لحظه‌های زندگی</p>
+  <p class="small">نسخه وب/Capacitor. برخی قابلیت‌های پس‌زمینه، بلوتوث، Wi‑Fi Direct و اعلان پایدار به ماژول بومی اندروید نیاز دارند.</p>
+ </div>
  <div class="panel">
   <h3>🧹 مدیریت اطلاعات</h3>
   <button class="btn secondary" onclick="clearAppData()">پاک‌کردن همه اطلاعات برنامه</button>
@@ -522,7 +633,8 @@ function openPage(id,btn){
  if(id==='shopping')renderShop();
  if(id==='quran')loadQuran();
  if(id==='calendar')renderCalendar();
- if(id==='gold')renderGold();
+ if(id==='gold'){renderGold();loadGlobalMarkets()}
+ if(id==='prayer')loadCachedPrayerTimes();
  if(id==='cards')renderCards();
 }
 
@@ -609,32 +721,57 @@ function renderShop(){
  });
 }
 
-/* ماشین حساب */
+/* ماشین‌حساب مهندسی: parser امن، بدون eval یا Function */
 function addCalc(v){
- const d=$('display');if(d.value==='خطا')d.value='0';
- if(d.value==='0'&&'0123456789.'.includes(v))d.value=v;else d.value+=v;
+ const d=$('display');if(d.value==='خطا'||d.value==='0')d.value='';
+ d.value+=v;
 }
 function clearCalc(){$('display').value='0'}
 function delCalc(){const d=$('display');d.value=d.value.length>1?d.value.slice(0,-1):'0'}
-function resultCalc(){
- const d=$('display');
- try{
-  if(!/^[0-9+\-*/%.() ]+$/.test(d.value))throw Error();
-  const value=Function('"use strict";return ('+d.value+')')();
-  if(!Number.isFinite(value))throw Error();
-  d.value=String(Number(value.toFixed(8)));
- }catch(e){d.value='خطا'}
+function calculateExpression(source){
+ const tokens=source.match(/(?:\d+\.?\d*|\.\d+)|(?:[a-zA-Z]+)|[()+\-*/^%!]/g)||[];
+ if(tokens.join('')!==source.replace(/\s+/g,''))throw Error('عبارت نامعتبر');
+ let pos=0;const peek=()=>tokens[pos],take=()=>tokens[pos++];
+ const toRad=x=>$('angleMode').value==='DEG'?x*Math.PI/180:x;
+ const fromRad=x=>$('angleMode').value==='DEG'?x*180/Math.PI:x;
+ function expression(){let v=term();while(peek()==='+'||peek()==='-'){const op=take(),r=term();v=op==='+'?v+r:v-r}return v}
+ function term(){let v=power();while(peek()==='*'||peek()==='/'){const op=take(),r=power();v=op==='*'?v*r:v/r}return v}
+ function power(){let v=unary();if(peek()==='^'){take();v=Math.pow(v,power())}return v}
+ function unary(){if(peek()==='+'){take();return unary()}if(peek()==='-'){take();return -unary()}return postfix()}
+ function postfix(){let v=primary();while(peek()==='%'||peek()==='!'){const op=take();if(op==='%')v/=100;else{if(v<0||v>170||!Number.isInteger(v))throw Error('فاکتوریل نامعتبر');let f=1;for(let i=2;i<=v;i++)f*=i;v=f}}return v}
+ function primary(){
+  const t=take();if(t===undefined)throw Error('عبارت ناقص');
+  if(t==='('){const v=expression();if(take()!==')')throw Error('پرانتز بسته نشده');return v}
+  if(/^\d/.test(t)||/^\.\d/.test(t))return Number(t);
+  if(t==='pi')return Math.PI;if(t==='e')return Math.E;
+  if(/^[a-zA-Z]+$/.test(t)){
+   if(take()!=='(')throw Error('بعد از تابع پرانتز بگذار');const x=expression();if(take()!==')')throw Error('پرانتز بسته نشده');
+   const f={sin:x=>Math.sin(toRad(x)),cos:x=>Math.cos(toRad(x)),tan:x=>Math.tan(toRad(x)),asin:x=>fromRad(Math.asin(x)),acos:x=>fromRad(Math.acos(x)),atan:x=>fromRad(Math.atan(x)),sqrt:x=>Math.sqrt(x),log:x=>Math.log10(x),ln:x=>Math.log(x),abs:x=>Math.abs(x),exp:x=>Math.exp(x)}[t];
+   if(!f)throw Error('تابع ناشناخته');return f(x)
+  }
+  throw Error('ورودی نامعتبر')
+ }
+ const value=expression();if(pos!==tokens.length||!Number.isFinite(value))throw Error('محاسبه نامعتبر');return value;
 }
+function resultCalc(){const d=$('display');try{const value=calculateExpression(d.value.replace(/×/g,'*').replace(/÷/g,'/'));d.value=String(Number(value.toPrecision(12)))}catch(e){d.value='خطا'}}
 
-/* تایمر */
-let timer=null,left=0;
-function startTimer(){
- stopTimer();left=Number($('seconds').value);
- if(!Number.isInteger(left)||left<1)return alert('زمان را به ثانیه وارد کن.');
- $('timerDisplay').textContent=left.toLocaleString('fa-IR');
- timer=setInterval(()=>{left--;$('timerDisplay').textContent=Math.max(0,left).toLocaleString('fa-IR');if(left<=0){stopTimer();alert('زمان تمام شد.')}},1000);
+/* تایمر، کرنومتر و زنگ هشدار */
+let timer=null,left=0,timerEndAt=0,stopwatchInterval=null,stopwatchStart=0,stopwatchElapsed=0,alarmInterval=null,alarmTarget=null;
+function fmtClock(sec){sec=Math.max(0,Math.floor(sec));return String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec%3600/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function beepAlert(){
+ if($('appSound')&&!$('appSound').checked)return;
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();[0,0.35,0.7].forEach((delay)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+.22)});setTimeout(()=>ctx.close(),1300)}catch(e){}
 }
+function startTimer(){stopTimer();left=Number($('seconds').value);if(!Number.isFinite(left)||left<1)return alert('زمان معتبر وارد کن.');timerEndAt=Date.now()+left*1000;updateTimer();timer=setInterval(updateTimer,250)}
+function updateTimer(){left=Math.max(0,Math.ceil((timerEndAt-Date.now())/1000));$('timerDisplay').textContent=fmtClock(left);if(left<=0){stopTimer();beepAlert();$('timerDisplay').textContent='پایان زمان';alert('⏰ زمان تمام شد.')}}
 function stopTimer(){if(timer)clearInterval(timer);timer=null}
+function resetTimer(){stopTimer();left=0;$('timerDisplay').textContent='۰۰:۰۰:۰۰'}
+function startStopwatch(){if(stopwatchInterval)return;stopwatchStart=Date.now()-stopwatchElapsed;stopwatchInterval=setInterval(()=>{stopwatchElapsed=Date.now()-stopwatchStart;const t=stopwatchElapsed/1000;$('stopwatchDisplay').textContent=fmtClock(t)+'.'+Math.floor(stopwatchElapsed%1000/100)},100)}
+function pauseStopwatch(){if(stopwatchInterval)clearInterval(stopwatchInterval);stopwatchInterval=null}
+function resetStopwatch(){pauseStopwatch();stopwatchElapsed=0;$('stopwatchDisplay').textContent='۰۰:۰۰:۰۰.۰'}
+function setAlarm(){const value=$('alarmTime').value;if(!value)return alert('زمان زنگ را انتخاب کن.');const [h,m]=value.split(':').map(Number);alarmTarget=new Date();alarmTarget.setHours(h,m,0,0);if(alarmTarget<=new Date())alarmTarget.setDate(alarmTarget.getDate()+1);if(alarmInterval)clearInterval(alarmInterval);$('alarmStatus').textContent='زنگ برای '+value+' تنظیم شد.';alarmInterval=setInterval(()=>{if(alarmTarget&&Date.now()>=alarmTarget.getTime()){clearInterval(alarmInterval);alarmInterval=null;alarmTarget=null;beepAlert();$('alarmStatus').textContent='زنگ به صدا درآمد.';alert('🔔 زمان زنگ هشدار رسید.')}},500)}
+function cancelAlarm(){if(alarmInterval)clearInterval(alarmInterval);alarmInterval=null;alarmTarget=null;$('alarmStatus').textContent='زنگ لغو شد.'}
+async function enableTimerNotifications(){if(!('Notification'in window))return alert('اعلان در این محیط پشتیبانی نمی‌شود.');const p=await Notification.requestPermission();$('alarmStatus').textContent=p==='granted'?'اجازه اعلان داده شد.':'اجازه اعلان داده نشد.'}
 
 /* تقویم شمسی */
 const persianMonths=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
@@ -682,16 +819,35 @@ async function getWeather(){
  }catch(e){$('weatherResult').textContent='دریافت آب‌وهوا ناموفق بود: '+e.message}
 }
 
-/* طلا و ارز */
-function saveGold(){
- const name=$('goldName').value.trim(),price=Number($('goldPrice').value);
- if(!name||!Number.isFinite(price)||price<=0)return alert('عنوان و قیمت معتبر وارد کن.');
- const a=getData('gold');a.unshift({name,price});putData('gold',a);$('goldName').value='';$('goldPrice').value='';renderGold();
+/* قیمت مرجع جهانی طلا و ارز */
+async function loadGlobalMarkets(force=false){
+ const goldBox=$('globalGoldPrice'),fxBox=$('globalFxRates'),meta=$('globalGoldMeta'),status=$('globalMarketStatus');
+ if(!goldBox||!fxBox)return;
+ const cached=localStorage.getItem('hy_global_markets');
+ if(!force&&cached){try{const c=JSON.parse(cached);if(Date.now()-c.savedAt<300000)renderGlobalMarkets(c);else renderGlobalMarkets(c)}catch(e){}}
+ status.textContent='در حال دریافت نرخ‌های مرجع جهانی...';
+ try{
+  const [gr,fr]=await Promise.all([
+   fetch('https://xaus.com/api/v1/spot?currency=USD&unit=gram&compact=1'),
+   fetch('https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR,GBP,JPY,CHF,CAD')
+  ]);
+  if(!gr.ok)throw Error('قیمت طلا فعلاً دریافت نشد');if(!fr.ok)throw Error('نرخ ارز فعلاً دریافت نشد');
+  const gold=await gr.json(),fx=await fr.json();
+  const data={gold,fx,savedAt:Date.now()};localStorage.setItem('hy_global_markets',JSON.stringify(data));renderGlobalMarkets(data);
+ }catch(e){status.textContent='اتصال به منبع نرخ ناموفق بود. '+e.message+'؛ آخرین داده ذخیره‌شده در صورت وجود نمایش داده می‌شود.';if(!cached){goldBox.textContent='قیمت در دسترس نیست';fxBox.textContent='نرخ ارز در دسترس نیست'}}
 }
-function renderGold(){
- const box=$('goldList');box.innerHTML='';
- getData('gold').forEach((x,i)=>makeEntry(box,x.name+': '+Number(x.price).toLocaleString('fa-IR'),'',()=>{const a=getData('gold');a.splice(i,1);putData('gold',a);renderGold()}));
+function renderGlobalMarkets(data){
+ const g=data.gold||{},x=g.xau||{};const price=Number(x.price??g.per_gram_usd);const oz=Number(g.spot_usd_oz);
+ $('globalGoldPrice').textContent=Number.isFinite(price)?price.toLocaleString('en-US',{maximumFractionDigits:4})+' USD / گرم':'قیمت طلا در دسترس نیست';
+ const asof=g.price_as_of||g.updated_at||g.data_state?.as_of||'';const stale=!!g.stale||g.data_state?.status==='stale';
+ $('globalGoldMeta').textContent='هر اونس تروا: '+(Number.isFinite(oz)?oz.toLocaleString('en-US',{maximumFractionDigits:2})+' USD':'—')+' | '+(asof?'زمان داده: '+new Date(asof).toLocaleString('fa-IR'):'زمان داده نامشخص')+(stale?' | داده آخرین قیمت ذخیره‌شده است':' | '+(g.data_state?.status==='fresh'?'داده تازه':'قیمت مرجع'));
+ const rates=Array.isArray(data.fx)?data.fx:[];const labels={EUR:'یورو',GBP:'پوند',JPY:'ین',CHF:'فرانک سوئیس',CAD:'دلار کانادا'};
+ $('globalFxRates').innerHTML='';
+ rates.forEach(r=>{const d=document.createElement('div');d.className='prayer-time';const a=document.createElement('strong');a.textContent='۱ دلار آمریکا به '+(labels[r.quote]||r.quote);const b=document.createElement('span');b.textContent=Number(r.rate).toLocaleString('en-US',{maximumFractionDigits:5})+' '+r.quote;d.append(a,b);$('globalFxRates').append(d)});
+ const date=rates[0]?.date||'';$('globalMarketStatus').textContent='نرخ ارز مرجع منتشرشده در تاریخ '+(date||'نامشخص')+'؛ Frankfurter نرخ‌های مرجع بانک‌های مرکزی را تجمیع می‌کند. آخرین دریافت: '+new Date(data.savedAt||Date.now()).toLocaleString('fa-IR');
 }
+function saveGold(){const name=$('goldName').value.trim(),price=Number($('goldPrice').value);if(!name||!Number.isFinite(price)||price<=0)return alert('عنوان و قیمت معتبر وارد کن.');const a=getData('gold');a.unshift({name,price});putData('gold',a);$('goldName').value='';$('goldPrice').value='';renderGold()}
+function renderGold(){const box=$('goldList');box.innerHTML='';getData('gold').forEach((x,i)=>makeEntry(box,x.name+': '+Number(x.price).toLocaleString('fa-IR'),'یادداشت دستی',()=>{const a=getData('gold');a.splice(i,1);putData('gold',a);renderGold()}))}
 
 /* یادآور کارت */
 function saveCard(){
@@ -722,72 +878,27 @@ function selectedAdhanPrayers(){
  return [...document.querySelectorAll('.adhanPrayer:checked')].map(x=>x.value);
 }
 
-/* اوقات شرعی */
+/* اوقات شرعی: شهر ذخیره‌شده و کش آفلاین همان روز */
 let prayerTimesData=null,prayerTimer=null;
+function prayerCacheKey(dateStr){return 'hy_prayer_cache_'+$('prayerCity').value.trim().toLowerCase()+'_'+$('prayerCountry').value.trim().toLowerCase()+'_'+dateStr+'_'+$('prayerMethod').value}
+function savePrayerLocation(){const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();if(!city||!country)return alert('شهر و کشور را وارد کن.');localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',$('prayerMethod').value);$('prayerCityTitle').textContent=city;alert('شهر و روش محاسبه ذخیره شد.')}
+function renderPrayerTimes(timings,offline=false){
+ prayerTimesData=timings;const names={Fajr:'اذان صبح',Sunrise:'طلوع آفتاب',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};const box=$('prayerResult');box.innerHTML='';
+ Object.keys(names).forEach(key=>{const row=document.createElement('div');row.className='prayer-time';const title=document.createElement('strong');title.textContent=names[key];const time=document.createElement('span');time.textContent=String(timings[key]||'—').slice(0,5);row.append(title,time);box.append(row)});
+ $('prayerCityTitle').textContent=$('prayerCity').value.trim();$('prayerDate').textContent='تاریخ: '+new Date().toLocaleDateString('fa-IR');$('prayerCacheStatus').textContent=offline?'اوقات ذخیره‌شده برای امروز؛ نمایش آفلاین':'اوقات امروز دریافت و روی دستگاه ذخیره شد.';startPrayerCountdown();
+}
 async function getPrayerTimes(){
- const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
- if(!city||!country)return alert('شهر و کشور را وارد کن.');
+ const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();if(!city||!country)return alert('شهر و کشور را وارد کن.');
+ const now=new Date(),dateString=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');const key=prayerCacheKey(dateString);
  $('prayerResult').textContent='در حال دریافت اوقات شرعی...';
-
  try{
-  const date=new Date();
-  const dateString=[String(date.getDate()).padStart(2,'0'),String(date.getMonth()+1).padStart(2,'0'),date.getFullYear()].join('-');
-  const url='https://api.aladhan.com/v1/timingsByCity/'+dateString+
-   '?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+
-   '&method=7&school=0';
-  const response=await fetch(url);
-  const data=await response.json();
-  if(data.code!==200)throw Error('اطلاعات اوقات شرعی دریافت نشد.');
-
-  prayerTimesData=data.data.timings;
-  const names={Fajr:'اذان صبح',Sunrise:'طلوع آفتاب',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};
-  const box=$('prayerResult');box.innerHTML='';
-  Object.keys(names).forEach(key=>{
-   const row=document.createElement('div');row.className='prayer-time';
-   const title=document.createElement('strong');title.textContent=names[key];
-   const time=document.createElement('span');time.textContent=prayerTimesData[key];
-   row.append(title,time);box.append(row);
-  });
-  $('prayerCityTitle').textContent=city;
-  $('prayerDate').textContent='تاریخ: '+date.toLocaleDateString('fa-IR');
-  startPrayerCountdown();
- }catch(e){$('prayerResult').textContent='خطا در دریافت اطلاعات: '+e.message}
+  const method=$('prayerMethod').value;const url='https://api.aladhan.com/v1/timingsByCity/'+dateString+'?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method='+encodeURIComponent(method)+'&school=0';
+  const response=await fetch(url);if(!response.ok)throw Error('پاسخ سرویس معتبر نیست');const data=await response.json();if(data.code!==200)throw Error('اطلاعات اوقات شرعی دریافت نشد.');
+  const timings=data.data.timings;localStorage.setItem(key,JSON.stringify({timings,savedAt:Date.now(),date:dateString}));localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',method);renderPrayerTimes(timings,false);
+ }catch(e){const cached=localStorage.getItem(key);if(cached){try{renderPrayerTimes(JSON.parse(cached).timings,true)}catch(x){$('prayerResult').textContent='دریافت ناموفق بود و داده ذخیره‌شده قابل خواندن نیست.'}}else $('prayerResult').textContent='دریافت ناموفق بود و برای امروز داده آفلاین ذخیره‌شده‌ای وجود ندارد. '+e.message}
 }
-
-function startPrayerCountdown(){
- if(prayerTimer)clearInterval(prayerTimer);
- function update(){
-  if(!prayerTimesData)return;
-  const keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-  const labels={Fajr:'اذان صبح',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};
-  const now=new Date();let next=null;
-  for(const key of keys){
-   const parts=prayerTimesData[key].split(':');
-   const target=new Date();
-   target.setHours(Number(parts[0]),Number(parts[1]),0,0);
-   if(target>now){next={key,target};break}
-  }
-  if(!next){
-   $('nextPrayer').textContent='اوقات فردا را برای دیدن نماز بعدی دوباره دریافت کن.';
-   $('prayerCountdown').textContent='--:--:--';return;
-  }
-  const diff=Math.max(0,Math.floor((next.target-now)/1000));
-  const h=String(Math.floor(diff/3600)).padStart(2,'0');
-  const m=String(Math.floor((diff%3600)/60)).padStart(2,'0');
-  const s=String(diff%60).padStart(2,'0');
-  $('nextPrayer').textContent='زمان باقی‌مانده تا '+labels[next.key];
-  $('prayerCountdown').textContent=h+':'+m+':'+s;
-
-  const auto=$('adhanAuto').value==='on';
-  const enabled=selectedAdhanPrayers().includes(next.key);
-  const lastKey='hy_last_adhan_'+next.key;
-  if(auto&&enabled&&diff===0&&localStorage.getItem(lastKey)!==now.toDateString()){
-   $('adhanAudio').play().catch(()=>{});
-   localStorage.setItem(lastKey,now.toDateString());
-  }
- }
- update();prayerTimer=setInterval(update,1000);
-}
+function loadCachedPrayerTimes(){const now=new Date(),dateString=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');const key=prayerCacheKey(dateString),raw=localStorage.getItem(key);if(raw){try{renderPrayerTimes(JSON.parse(raw).timings,true)}catch(e){}}}
+function startPrayerCountdown(){if(prayerTimer)clearInterval(prayerTimer);function update(){if(!prayerTimesData)return;const keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'],labels={Fajr:'اذان صبح',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};const now=new Date();let next=null;for(const key of keys){const parts=String(prayerTimesData[key]||'').split(':');if(parts.length<2)continue;const target=new Date();target.setHours(Number(parts[0]),Number(parts[1]),0,0);if(target>now){next={key,target};break}}if(!next){$('nextPrayer').textContent='زمان‌های امروز تمام شده؛ برای فردا دوباره دریافت کن.';$('prayerCountdown').textContent='--:--:--';return}const diff=Math.max(0,Math.floor((next.target-now)/1000));$('nextPrayer').textContent='زمان باقی‌مانده تا '+labels[next.key];$('prayerCountdown').textContent=fmtClock(diff);const auto=$('adhanAuto').value==='on',enabled=selectedAdhanPrayers().includes(next.key),lastKey='hy_last_adhan_'+next.key;if(auto&&enabled&&diff===0&&localStorage.getItem(lastKey)!==now.toDateString()){$('adhanAudio').play().catch(()=>{});localStorage.setItem(lastKey,now.toDateString())}}update();prayerTimer=setInterval(update,1000)}
 
 /* قرآن */
 let quranData=null,quranReciters=null,quranFontSize=27,quranNight=false,quranLoading=false;
@@ -1046,18 +1157,45 @@ async function scanQR(){
   $('qrResult').textContent=results.length?results.map(x=>x.rawValue).join(' | '):'کدی پیدا نشد.';
  }catch(e){$('qrResult').textContent='اسکن انجام نشد.'}
 }
+let qrStream=null,qrScanActive=false;
+async function startLiveQR(){if(!('BarcodeDetector'in window))return $('qrResult').textContent='اسکن زنده در این مرورگر پشتیبانی نمی‌شود؛ تصویر را انتخاب کن.';if(!navigator.mediaDevices?.getUserMedia)return $('qrResult').textContent='دسترسی دوربین در این محیط پشتیبانی نمی‌شود.';try{qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$('qrLiveVideo');v.srcObject=qrStream;v.style.display='block';await v.play();qrScanActive=true;const detector=new BarcodeDetector({formats:['qr_code','code_128','ean_13','ean_8','upc_a','upc_e']});const scan=async()=>{if(!qrScanActive)return;try{const codes=await detector.detect(v);if(codes.length){$('qrResult').textContent=codes.map(c=>c.rawValue).join(' | ');stopLiveQR();return}}catch(e){}requestAnimationFrame(scan)};scan()}catch(e){$('qrResult').textContent='بازکردن دوربین ناموفق بود؛ اجازه دوربین را بررسی کن.'}}
+function stopLiveQR(){qrScanActive=false;if(qrStream)qrStream.getTracks().forEach(t=>t.stop());qrStream=null;const v=$('qrLiveVideo');if(v){v.pause();v.srcObject=null;v.style.display='none'}}
 
-/* عکس و فیلم */
-$('mediaInput').addEventListener('change',()=>{
- const box=$('mediaPreview');box.innerHTML='';
- [...$('mediaInput').files].forEach(f=>{
-  const url=URL.createObjectURL(f);let el;
-  if(f.type.startsWith('image/')){el=document.createElement('img');el.src=url;el.className='preview'}
-  else if(f.type.startsWith('video/')){el=document.createElement('video');el.src=url;el.controls=true}
-  else return;
-  el.style.display='block';el.style.margin='10px 0';box.append(el);
- });
-});
+/* عکس و فیلم + ویرایش تصویری با Canvas */
+let editorImage=null,editorRotation=0,editorObjectUrl=null;
+$('mediaInput').addEventListener('change',()=>{const box=$('mediaPreview');box.innerHTML='';[...$('mediaInput').files].forEach(f=>{const url=URL.createObjectURL(f);let el;if(f.type.startsWith('image/')){el=document.createElement('img');el.src=url;el.className='preview'}else if(f.type.startsWith('video/')){el=document.createElement('video');el.src=url;el.controls=true}else return;el.style.display='block';el.style.margin='10px 0';box.append(el)})});
+$('editImageInput').addEventListener('change',()=>{const f=$('editImageInput').files[0];if(!f)return;if(editorObjectUrl)URL.revokeObjectURL(editorObjectUrl);editorObjectUrl=URL.createObjectURL(f);editorImage=new Image();editorImage.onload=drawEditedImage;editorImage.src=editorObjectUrl;editorRotation=0});
+['editBrightness','editContrast','editSaturation'].forEach(id=>$(id).addEventListener('input',drawEditedImage));
+function drawEditedImage(){if(!editorImage)return;const c=$('imageEditorCanvas'),ctx=c.getContext('2d'),rot=editorRotation%180!==0;c.width=rot?editorImage.height:editorImage.width;c.height=rot?editorImage.width:editorImage.height;ctx.clearRect(0,0,c.width,c.height);ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(editorRotation*Math.PI/180);ctx.filter='brightness('+ $('editBrightness').value+'%) contrast('+ $('editContrast').value+'%) saturate('+ $('editSaturation').value+'%)';ctx.drawImage(editorImage,-editorImage.width/2,-editorImage.height/2);ctx.restore()}
+function rotateEditedImage(){if(!editorImage)return alert('ابتدا عکس انتخاب کن.');editorRotation=(editorRotation+90)%360;drawEditedImage()}
+function resetImageEditor(){if(!editorImage)return;$('editBrightness').value=100;$('editContrast').value=100;$('editSaturation').value=100;editorRotation=0;drawEditedImage()}
+function downloadEditedImage(){if(!editorImage)return alert('ابتدا عکس انتخاب کن.');const a=document.createElement('a');a.href=$('imageEditorCanvas').toDataURL('image/jpeg',.92);a.download='hamrah-yar-edited.jpg';a.click()}
+function getVideoTrimRange(){const v=$('videoTrimPreview');const start=Number($('videoTrimStart').value),end=Number($('videoTrimEnd').value);if(!v.src||!Number.isFinite(v.duration))throw Error('ابتدا یک ویدئو انتخاب کن.');if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start||end>v.duration+0.05)throw Error('زمان شروع و پایان معتبر نیست؛ پایان باید بیشتر از شروع و حداکثر برابر مدت ویدئو باشد.');return {v,start,end}}
+function previewVideoTrim(){try{const {v,start,end}=getVideoTrimRange();v.pause();v.currentTime=start;const playWhenReady=()=>{v.removeEventListener('seeked',playWhenReady);v.play().catch(()=>{});const stop=()=>{if(v.currentTime>=end){v.pause();v.removeEventListener('timeupdate',stop)}};v.addEventListener('timeupdate',stop)};v.addEventListener('seeked',playWhenReady,{once:true})}catch(e){alert(e.message)}}
+async function exportVideoTrim(){
+ const btn=$('exportVideoTrimBtn'),status=$('videoTrimStatus');let recorder=null,outputStream=null,sourceStream=null,raf=0;
+ try{
+  const {v,start,end}=getVideoTrimRange();
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw Error('این مرورگر خروجی‌گیری ویدئویی را پشتیبانی نمی‌کند؛ Chrome یا Edge به‌روز را امتحان کن.');
+  btn.disabled=true;btn.textContent='در حال تدوین…';status.textContent='آماده‌سازی خروجی…';
+  const speed=Number($('videoEditSpeed').value)||1,filter=$('videoEditFilter').value,text=$('videoEditText').value.trim(),position=$('videoEditTextPosition').value,mirror=$('videoEditMirror').checked,mute=$('videoEditMute').checked,aspect=$('videoEditAspect').value;
+  const vw=v.videoWidth||1280,vh=v.videoHeight||720;let cw=vw,ch=vh;
+  if(aspect==='16:9'){cw=1280;ch=720}else if(aspect==='9:16'){cw=720;ch=1280}else if(aspect==='1:1'){cw=900;ch=900}
+  const canvas=document.createElement('canvas');canvas.width=cw;canvas.height=ch;const ctx=canvas.getContext('2d');
+  const fit=()=>{const scale=Math.min(cw/vw,ch/vh),dw=vw*scale,dh=vh*scale;return {x:(cw-dw)/2,y:(ch-dh)/2,w:dw,h:dh}};
+  const draw=()=>{if(v.readyState>=2){ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);const d=fit();ctx.save();ctx.filter=filter==='none'?'none':filter;if(mirror){ctx.translate(cw,0);ctx.scale(-1,1)}ctx.drawImage(v,d.x,d.y,d.w,d.h);ctx.restore();ctx.filter='none';if(text){const fs=Math.max(24,Math.round(cw*.045));ctx.font='bold '+fs+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const y=position==='top'?fs*1.6:position==='center'?ch/2:ch-fs*1.8,maxWidth=cw*.88;let shown=text;while(ctx.measureText(shown).width>maxWidth&&shown.length>4)shown=shown.slice(0,-2)+'…';const tw=ctx.measureText(shown).width;ctx.fillStyle='rgba(0,0,0,.58)';ctx.fillRect((cw-tw)/2-18,y-fs*.72,tw+36,fs*1.45);ctx.fillStyle='#fff';ctx.fillText(shown,cw/2,y,maxWidth)}}if(!v.paused&&!v.ended)raf=requestAnimationFrame(draw)};
+  outputStream=canvas.captureStream(30);const cap=v.captureStream||v.mozCaptureStream;if(cap){sourceStream=cap.call(v);if(!mute)sourceStream.getAudioTracks().forEach(t=>outputStream.addTrack(t))}
+  const mimeTypes=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];const mimeType=mimeTypes.find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(outputStream,mimeType?{mimeType}:undefined);const chunks=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};const finished=new Promise((resolve,reject)=>{recorder.onerror=()=>reject(Error('هنگام ساخت فایل خروجی خطا رخ داد.'));recorder.onstop=resolve});
+  v.pause();v.playbackRate=speed;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('آماده‌سازی ویدئو بیش از حد طول کشید.')),10000);const done=()=>{clearTimeout(timer);resolve()};if(Math.abs(v.currentTime-start)<.05)done();else{v.addEventListener('seeked',done,{once:true});v.currentTime=start}});
+  recorder.start(250);status.textContent='در حال رندر و ضبط ویدئوی تدوین‌شده؛ تا پایان پردازش صفحه را باز نگه دار.';
+  const ended=new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('پردازش بیش از زمان مورد انتظار طول کشید؛ دوباره امتحان کن.')),Math.max(60000,(end-start)/speed*5000));const check=()=>{if(v.currentTime>=end-.04||v.ended){clearTimeout(timeout);resolve()}else requestAnimationFrame(check)};check()});
+  await v.play();draw();await ended;v.pause();cancelAnimationFrame(raf);draw();if(recorder.state!=='inactive')recorder.stop();await finished;
+  const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});if(!blob.size)throw Error('فایل خروجی ساخته نشد؛ ممکن است فرمت ویدئو پشتیبانی نشود.');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hamrah-yar-edited.webm';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='تدوین کامل شد؛ دانلود فایل WebM آغاز شد.';v.currentTime=start;
+ }catch(e){status.textContent=e.message||'ساخت خروجی ناموفق بود.';alert(status.textContent)}
+ finally{cancelAnimationFrame(raf);if(outputStream)outputStream.getTracks().forEach(t=>t.stop());if(sourceStream)sourceStream.getTracks().forEach(t=>t.stop());$('videoTrimPreview').playbackRate=1;btn.disabled=false;btn.textContent='ساخت و دانلود ویدئوی تدوین‌شده'}
+}
+const originalMediaHandler=$('mediaInput').onchange;
+$('mediaInput').addEventListener('change',()=>{const f=[...$('mediaInput').files].find(x=>x.type.startsWith('video/'));const v=$('videoTrimPreview');if(f){v.src=URL.createObjectURL(f);v.style.display='block';v.onloadedmetadata=()=>{$('videoTrimEnd').value=Math.floor(v.duration)}}else{v.removeAttribute('src');v.style.display='none'}});
 
 /* کتابخانه */
 $('bookInput').addEventListener('change',()=>{
@@ -1084,6 +1222,19 @@ function startSpeechRecognition(){
  r.onerror=()=>{$('speechResult').textContent='تشخیص گفتار ناموفق بود.'};r.start();
 }
 
+/* پیام‌رسان مستقیم WebRTC با جفت‌سازی دستی کدها */
+let peerConnection=null,peerChannel=null;
+function waitIceGathering(pc){return new Promise(resolve=>{if(pc.iceGatheringState==='complete')return resolve();const timer=setTimeout(resolve,10000);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(timer);resolve()}},{once:false})})}
+function setupPeer(pc){peerConnection=pc;pc.onconnectionstatechange=()=>{$('peerStatus').textContent='وضعیت اتصال: '+pc.connectionState};pc.ondatachannel=e=>{peerChannel=e.channel;setupPeerChannel(peerChannel)}}
+function setupPeerChannel(ch){peerChannel=ch;ch.onopen=()=>{$('peerStatus').textContent='✅ اتصال مستقیم برقرار شد.'};ch.onclose=()=>{$('peerStatus').textContent='اتصال بسته شد.'};ch.onmessage=e=>appendPeerMessage(String(e.data),false)}
+async function createPeerInvite(){try{closePeerConnection(false);const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});setupPeer(pc);setupPeerChannel(pc.createDataChannel('hamrah-yar-chat'));const offer=await pc.createOffer();await pc.setLocalDescription(offer);$('peerStatus').textContent='در حال آماده‌سازی کد دعوت...';await waitIceGathering(pc);$('peerOffer').value=JSON.stringify(pc.localDescription);$('peerStatus').textContent='کد دعوت آماده است؛ آن را برای دستگاه دوم بفرست.'}catch(e){$('peerStatus').textContent='ساخت دعوت انجام نشد: '+e.message}}
+async function acceptPeerInvite(){try{const raw=JSON.parse($('peerIncomingOffer').value.trim());closePeerConnection(false);const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});setupPeer(pc);await pc.setRemoteDescription(raw);const answer=await pc.createAnswer();await pc.setLocalDescription(answer);$('peerStatus').textContent='در حال ساخت پاسخ اتصال...';await waitIceGathering(pc);$('peerAnswer').value=JSON.stringify(pc.localDescription);$('peerStatus').textContent='پاسخ آماده است؛ آن را برای سازنده دعوت بفرست.'}catch(e){$('peerStatus').textContent='کد دعوت نامعتبر است یا اتصال برقرار نشد: '+e.message}}
+async function completePeerConnection(){try{if(!peerConnection)throw Error('ابتدا دعوت خودت را بساز');const answer=JSON.parse($('peerIncomingAnswer').value.trim());await peerConnection.setRemoteDescription(answer);$('peerStatus').textContent='پاسخ دریافت شد؛ در انتظار اتصال دستگاه دوم...'}catch(e){$('peerStatus').textContent='کد پاسخ نامعتبر است: '+e.message}}
+function appendPeerMessage(text,mine){const box=$('peerMessages');if(box.textContent.includes('پیام‌ها پس از اتصال'))box.textContent='';const d=document.createElement('div');d.className='peer-message'+(mine?' mine':'');d.textContent=(mine?'من: ':'طرف مقابل: ')+text;box.append(d);box.scrollTop=box.scrollHeight}
+function sendPeerMessage(){const text=$('peerMessageInput').value.trim();if(!text)return;if(!peerChannel||peerChannel.readyState!=='open')return alert('هنوز اتصال مستقیم برقرار نشده است.');peerChannel.send(text);appendPeerMessage(text,true);$('peerMessageInput').value=''}
+function closePeerConnection(update=true){if(peerChannel){try{peerChannel.close()}catch(e){}}if(peerConnection){try{peerConnection.close()}catch(e){}}peerChannel=null;peerConnection=null;if(update&&$('peerStatus'))$('peerStatus').textContent='اتصال قطع شد.'}
+async function copyField(id){const text=$(id).value;if(!text)return alert('هنوز کدی ساخته نشده است.');try{await navigator.clipboard.writeText(text);alert('کپی شد.')}catch(e){$(id).focus();$(id).select();alert('متن انتخاب شد؛ آن را کپی کن.')}}
+
 /* اشتراک‌گذاری */
 async function shareMessage(){
  const text=$('messageText').value.trim();if(!text)return alert('پیام را بنویس.');
@@ -1095,6 +1246,13 @@ async function copyMessage(){
  try{await navigator.clipboard.writeText(text);alert('پیام کپی شد.')}
  catch(e){alert('کپی خودکار پشتیبانی نشد.')}
 }
+
+/* تنظیمات ظاهر، اندازه متن، پشتیبان‌گیری */
+function applyAppSettings(){const theme=$('appTheme')?.value||'dark';document.body.classList.toggle('light-mode',theme==='light');const size=Number($('appFontSize')?.value||16);document.documentElement.style.fontSize=size+'px';saveAppSettings()}
+function saveAppSettings(){const data={theme:$('appTheme')?.value||'dark',fontSize:$('appFontSize')?.value||'16',sound:$('appSound')?.checked!==false};localStorage.setItem('hy_app_settings',JSON.stringify(data))}
+function loadAppSettings(){try{const x=JSON.parse(localStorage.getItem('hy_app_settings')||'{}');if($('appTheme'))$('appTheme').value=x.theme||'dark';if($('appFontSize'))$('appFontSize').value=x.fontSize||16;if($('appSound'))$('appSound').checked=x.sound!==false;applyAppSettings()}catch(e){}}
+function exportAppData(){const data={version:1,createdAt:new Date().toISOString(),items:{}};Object.keys(localStorage).filter(k=>k.startsWith('hy_')).forEach(k=>data.items[k]=localStorage.getItem(k));const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='hamrah-yar-backup.json';a.click();URL.revokeObjectURL(url)}
+function importAppData(){const f=$('importAppDataFile').files[0];if(!f)return alert('فایل پشتیبان را انتخاب کن.');const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data.items||typeof data.items!=='object')throw Error('ساختار فایل معتبر نیست');if(!confirm('اطلاعات پشتیبان به داده‌های فعلی اضافه شود؟'))return;Object.entries(data.items).forEach(([k,v])=>{if(k.startsWith('hy_'))localStorage.setItem(k,String(v))});alert('بازیابی انجام شد؛ برنامه دوباره بارگذاری می‌شود.');location.reload()}catch(e){alert('فایل پشتیبان معتبر نیست.')}};reader.readAsText(f)}
 
 /* پاک‌کردن داده‌ها */
 function clearAppData(){
@@ -1109,6 +1267,13 @@ $('adhanAuto').addEventListener('change',()=>localStorage.setItem('hy_adhan_auto
 $('adhanVolume').value=localStorage.getItem('hy_adhan_volume')||'80';
 $('adhanAudio').volume=Number($('adhanVolume').value)/100;
 $('adhanVolume').addEventListener('change',()=>localStorage.setItem('hy_adhan_volume',$('adhanVolume').value));
+
+/* بازیابی شهر و تنظیمات کاربر */
+(function initUserPreferences(){
+ const city=localStorage.getItem('hy_prayer_city')||'Tehran',country=localStorage.getItem('hy_prayer_country')||'Iran',method=localStorage.getItem('hy_prayer_method')||(city.toLowerCase()==='tehran'?'7':'3');
+ if($('prayerCity'))$('prayerCity').value=city;if($('prayerCountry'))$('prayerCountry').value=country;if($('prayerMethod'))$('prayerMethod').value=method;
+ loadAppSettings();
+})();
 
 /* سرویس آفلاین */
 if('serviceWorker' in navigator){
