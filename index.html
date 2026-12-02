@@ -160,13 +160,12 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  <div class="grid">
   <div class="item" data-key="قرآن کریم" onclick="openPage('quran')"><span class="emoji">📖</span><span>قرآن کریم</span></div>
   <div class="item" data-key="تلاوت قرآن" onclick="openPage('quran')"><span class="emoji">🎧</span><span>تلاوت قرآن</span></div>
-  <div class="item" data-key="اوقات شرعی" onclick="openPage('prayer')"><span class="emoji">🕌</span><span>اوقات شرعی</span></div>
+  <div class="item" data-key="مفاتیح" onclick="openPage('mafatih')"><span class="emoji">📿</span><span>مفاتیح</span></div>
  </div>
 
  <div id="allTools" class="section-head"><h3>ابزارهای روزمره</h3></div>
  <div class="grid">
   <div class="item" data-key="تقویم" onclick="openPage('calendar')"><span class="emoji">📅</span><span>تقویم</span></div>
-  <div class="item" data-key="اوقات شرعی" onclick="openPage('prayer')"><span class="emoji">🕌</span><span>اوقات شرعی</span></div>
   <div class="item" data-key="آب و هوا" onclick="openPage('weather')"><span class="emoji">🌤️</span><span>آب‌وهوا</span></div>
   <div class="item" data-key="ماشین حساب" onclick="openPage('calculator')"><span class="emoji">🧮</span><span>ماشین‌حساب</span></div>
   <div class="item" data-key="یادداشت" onclick="openPage('notes')"><span class="emoji">📝</span><span>یادداشت</span></div>
@@ -299,6 +298,30 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
   <hr><div id="calendarSelected" class="small"></div>
   <button class="btn" onclick="goToday()">رفتن به امروز</button>
  </div>
+ <div id="prayerSetupPanel" class="panel" style="display:none">
+  <h3>🕌 تنظیم اولیه اوقات شرعی</h3>
+  <p class="small">برای نمایش دقیق اوقات شرعی، شهر و روش محاسبه را یک‌بار انتخاب کن. هر زمان خواستی از تنظیمات قابل تغییر است.</p>
+  <label>شهر</label><input id="prayerSetupCity" class="field" placeholder="مثلاً Tehran یا Berlin">
+  <label>کشور</label><input id="prayerSetupCountry" class="field" placeholder="مثلاً Iran یا Germany">
+  <label>روش محاسبه</label>
+  <select id="prayerSetupMethod" class="field">
+   <option value="7">مؤسسه ژئوفیزیک دانشگاه تهران (۷)</option>
+   <option value="3">اتحادیه جهان اسلام (۳)</option>
+   <option value="2">ISNA (۲)</option>
+   <option value="1">کراچی (۱)</option>
+  </select>
+  <button class="btn" onclick="completePrayerSetup()">ذخیره و نمایش اوقات شرعی</button>
+ </div>
+ <div id="calendarPrayerPanel" class="panel">
+  <div class="row" style="justify-content:space-between;align-items:center">
+   <h3>🕌 اوقات شرعی امروز</h3><span id="prayerCityTitle" class="small">هنوز تنظیم نشده</span>
+  </div>
+  <div id="prayerDate" class="small"></div>
+  <div id="nextPrayer" style="font-size:16px;margin:12px 0;color:#d5baff">برای نمایش اوقات شرعی، شهر خود را تنظیم کن.</div>
+  <div id="prayerCountdown" style="font-size:20px;text-align:center;margin:8px 0">--:--:--</div>
+  <div id="prayerResult"></div>
+  <div id="prayerCacheStatus" class="small">اوقات شرعی هر روز به‌صورت خودکار به‌روزرسانی می‌شود.</div>
+ </div>
 </section>
 
 <section id="weather" class="page">
@@ -335,35 +358,19 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 
 
 
-<section id="prayer" class="page">
- <h3>🕌 اوقات شرعی</h3>
- <div class="panel" style="text-align:center;padding:22px">
-  <div class="small">اوقات شرعی شهر</div>
-  <div id="prayerCityTitle" style="font-size:25px;color:#d5baff;margin:12px">تهران</div>
-  <div id="prayerDate" class="small"></div>
-  <div id="nextPrayer" style="font-size:17px;margin-top:18px;color:#d5baff">برای دریافت زمان‌ها دکمه را بزن.</div>
-  <div id="prayerCountdown">--:--:--</div>
- </div>
+<section id="mafatih" class="page">
+ <h3>📿 مفاتیح‌الجنان</h3>
  <div class="panel">
-  <label>شهر</label>
-  <input id="prayerCity" class="field" value="Tehran" placeholder="نام شهر به انگلیسی">
-  <label>کشور</label>
-  <input id="prayerCountry" class="field" value="Iran" placeholder="نام کشور به انگلیسی">
-  <label>روش محاسبه</label>
-  <select id="prayerMethod" class="field"><option value="7">مؤسسه ژئوفیزیک دانشگاه تهران (۷)</option><option value="3">اتحادیه جهان اسلام (۳)</option><option value="2">ISNA (۲)</option><option value="1">کراچی (۱)</option></select>
-  <button class="btn" onclick="savePrayerLocation()">ذخیره شهر من</button>
-  <button class="btn" onclick="getPrayerTimes()">دریافت اوقات شرعی</button>
-  <div id="prayerCacheStatus" class="small">اوقات دریافت‌شده برای همان روز در دستگاه ذخیره می‌شوند.</div>
- </div>
- <div class="panel">
-  <h3>برنامه امروز</h3>
-  <div id="prayerResult"></div>
- </div>
- <div class="panel">
-  <div class="small">
-   روش پیش‌فرض تهران: مؤسسه ژئوفیزیک دانشگاه تهران (۷)<br>
-   روش عصر: استاندارد (شافعی)
+  <p>دسترسی موضوعی به دعاها، زیارت‌ها و اعمال عبادی</p>
+  <div class="grid">
+   <div class="item"><span class="emoji">🌅</span><span>اعمال روزانه</span></div>
+   <div class="item"><span class="emoji">🤲</span><span>دعاها</span></div>
+   <div class="item"><span class="emoji">🕌</span><span>زیارات</span></div>
+   <div class="item"><span class="emoji">🌙</span><span>اعمال ماه‌ها</span></div>
+   <div class="item"><span class="emoji">✨</span><span>تعقیبات نماز</span></div>
+   <div class="item"><span class="emoji">📖</span><span>مناجات</span></div>
   </div>
+  <p class="small">این صفحه جایگاه اختصاصی مفاتیح در همراه‌یار است؛ برای نمایش متن کامل هر دعا، محتوای معتبر مفاتیح باید به برنامه افزوده شود.</p>
  </div>
 </section>
 
@@ -489,6 +496,21 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 
 <section id="settings" class="page">
  <h3>⚙ تنظیمات همراه‌یار</h3>
+
+ <div class="panel">
+  <h3>🕌 تنظیمات اوقات شرعی</h3>
+  <label>شهر</label><input id="prayerCity" class="field" placeholder="مثلاً Tehran یا Berlin">
+  <label>کشور</label><input id="prayerCountry" class="field" placeholder="مثلاً Iran یا Germany">
+  <label>روش محاسبه</label>
+  <select id="prayerMethod" class="field">
+   <option value="7">مؤسسه ژئوفیزیک دانشگاه تهران (۷)</option>
+   <option value="3">اتحادیه جهان اسلام (۳)</option>
+   <option value="2">ISNA (۲)</option>
+   <option value="1">کراچی (۱)</option>
+  </select>
+  <button class="btn" onclick="savePrayerLocation()">ذخیره تغییرات و به‌روزرسانی</button>
+  <p class="small">انتخاب شهر و روش محاسبه ذخیره می‌شود و برای روزهای بعد به‌صورت خودکار استفاده خواهد شد.</p>
+ </div>
 
  <div class="panel">
   <h3>🔊 تنظیمات پخش اذان</h3>
@@ -874,7 +896,23 @@ function selectedAdhanPrayers(){
 /* اوقات شرعی: شهر ذخیره‌شده و کش آفلاین همان روز */
 let prayerTimesData=null,prayerTimer=null;
 function prayerCacheKey(dateStr){return 'hy_prayer_cache_'+$('prayerCity').value.trim().toLowerCase()+'_'+$('prayerCountry').value.trim().toLowerCase()+'_'+dateStr+'_'+$('prayerMethod').value}
-function savePrayerLocation(){const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();if(!city||!country)return alert('شهر و کشور را وارد کن.');localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',$('prayerMethod').value);$('prayerCityTitle').textContent=city;alert('شهر و روش محاسبه ذخیره شد.')}
+function savePrayerLocation(silent=false){
+ const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
+ if(!city||!country){if(!silent)alert('شهر و کشور را وارد کن.');return false}
+ localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',$('prayerMethod').value);
+ localStorage.setItem('hy_prayer_setup_done','1');
+ $('prayerCityTitle').textContent=city;
+ $('prayerSetupPanel').style.display='none';
+ getPrayerTimes();
+ if(!silent)alert('شهر و روش محاسبه ذخیره شد و اوقات شرعی به‌روزرسانی می‌شود.');
+ return true;
+}
+function completePrayerSetup(){
+ $('prayerCity').value=$('prayerSetupCity').value.trim();
+ $('prayerCountry').value=$('prayerSetupCountry').value.trim();
+ $('prayerMethod').value=$('prayerSetupMethod').value;
+ if(savePrayerLocation(true)){ $('prayerSetupPanel').style.display='none'; }
+}
 function renderPrayerTimes(timings,offline=false){
  prayerTimesData=timings;const names={Fajr:'اذان صبح',Sunrise:'طلوع آفتاب',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};const box=$('prayerResult');box.innerHTML='';
  Object.keys(names).forEach(key=>{const row=document.createElement('div');row.className='prayer-time';const title=document.createElement('strong');title.textContent=names[key];const time=document.createElement('span');time.textContent=String(timings[key]||'—').slice(0,5);row.append(title,time);box.append(row)});
@@ -1202,10 +1240,31 @@ $('adhanVolume').addEventListener('change',()=>localStorage.setItem('hy_adhan_vo
 
 /* بازیابی شهر و تنظیمات کاربر */
 (function initUserPreferences(){
- const city=localStorage.getItem('hy_prayer_city')||'Tehran',country=localStorage.getItem('hy_prayer_country')||'Iran',method=localStorage.getItem('hy_prayer_method')||(city.toLowerCase()==='tehran'?'7':'3');
- if($('prayerCity'))$('prayerCity').value=city;if($('prayerCountry'))$('prayerCountry').value=country;if($('prayerMethod'))$('prayerMethod').value=method;
+ const city=localStorage.getItem('hy_prayer_city')||'',country=localStorage.getItem('hy_prayer_country')||'',method=localStorage.getItem('hy_prayer_method')||'7';
+ if($('prayerCity'))$('prayerCity').value=city;
+ if($('prayerCountry'))$('prayerCountry').value=country;
+ if($('prayerMethod'))$('prayerMethod').value=method;
+ if(!$('hy_prayer_setup_done') && !localStorage.getItem('hy_prayer_setup_done')){
+  $('prayerSetupPanel').style.display='block';
+  $('prayerSetupCity').value=city;
+  $('prayerSetupCountry').value=country;
+  $('prayerSetupMethod').value=method;
+ }else if(city && country){
+  $('prayerCityTitle').textContent=city;
+  loadCachedPrayerTimes();
+  getPrayerTimes();
+ }
  loadAppSettings();
 })();
+
+let lastPrayerRefreshDate='';
+function refreshPrayerForNewDay(){
+ if(!localStorage.getItem('hy_prayer_setup_done'))return;
+ const today=new Date().toLocaleDateString('en-CA');
+ if(today!==lastPrayerRefreshDate){lastPrayerRefreshDate=today;getPrayerTimes();}
+}
+setInterval(refreshPrayerForNewDay,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPrayerForNewDay();});
 
 /* سرویس آفلاین */
 if('serviceWorker' in navigator){
