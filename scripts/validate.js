@@ -15,6 +15,7 @@ assert.ok(manifest.icons.some((icon) => icon.src === './icon.svg'));
 assert.ok(packageJson.scripts.build);
 assert.ok(Array.isArray(reciters.reciters) && reciters.reciters.length > 0);
 assert.ok(Array.isArray(translations.translations));
+
 const surahs = Array.isArray(surahData) ? surahData :
   Array.isArray(surahData.surahs) ? surahData.surahs :
   Array.isArray(surahData.data?.surahs) ? surahData.data.surahs :
@@ -22,11 +23,19 @@ const surahs = Array.isArray(surahData) ? surahData :
 assert.equal(surahs.length, 114, 'Quran data should contain 114 surahs');
 
 const html = read('index.html');
-const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
+const inlineScripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)];
 assert.ok(inlineScripts.length > 0, 'Expected inline application scripts');
 for (const [, source] of inlineScripts) new Function(source);
 
+assert.match(html, /async function resolvePrayerCountry/,
+  'Prayer setup should resolve country from city');
+assert.match(html, /async function completePrayerSetup/,
+  'City-only prayer setup should be available');
+assert.ok(!html.includes('id="prayerSetupCountry"'),
+  'Prayer setup must not ask for country');
+
 const sw = read('service-worker.js');
-assert.match(sw, /addEventListener\(['"]install['"]/);
-assert.match(sw, /addEventListener\(['"]fetch['"]/);\nassert.match(html, /async function resolvePrayerCountry\\(city\\)/, 'Prayer setup should resolve country from city');\nassert.match(html, /async function completePrayerSetup\\(\\)/, 'City-only prayer setup should be available');\nassert.ok(!html.includes('id=\\"prayerSetupCountry\\"'), 'Prayer setup must not ask for country');
-console.log('Validation passed: manifest, app scripts, Quran corpus (114 surahs), reciters, translations, and service worker.');
+assert.match(sw, /addEventListener\\(['"]install['"]/);
+assert.match(sw, /addEventListener\\(['"]fetch['"]/);
+
+console.log('Validation passed: manifest, app scripts, Quran corpus (114 surahs), reciters, translations, city-only prayer setup, and service worker.');
