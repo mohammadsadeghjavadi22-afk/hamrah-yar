@@ -386,7 +386,7 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
    <option value="abdulbasit">عبدالباسط عبدالصمد</option><option value="menshawi">محمد صدیق منشاوی</option><option value="husary">محمود خلیل حصری</option><option value="parhizgar">شهریار پرهیزگار</option><option value="mostafa-ismail">مصطفی اسماعیل</option>
   </select>
   <button class="btn" onclick="showSurah()">📖 ورود به صفحه سوره</button>
-  <div class="row"><button class="btn" onclick="playSurah()">▶ پخش سوره</button><button class="btn secondary" onclick="stopQuran()">توقف</button></div>
+  <div class="row"><button class="btn" onclick="playSurah()">▶ پخش سوره</button><button class="btn secondary" onclick="downloadSurah()">⬇ دانلود برای پخش آفلاین</button><button class="btn secondary" onclick="stopQuran()">توقف</button></div>
   <audio id="quranAudio" controls preload="none"></audio>
   <div id="quranAudioStatus" class="small">پخش صوت به‌صورت آنلاین انجام می‌شود و به اینترنت نیاز دارد.</div>
   <div class="ayah-source">منبع پخش صوت: <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener" style="color:#d5baff">Al Quran Cloud CDN</a>؛ نام قاری کنار انتخاب او نمایش داده می‌شود.</div>
@@ -1060,24 +1060,49 @@ function showBookmarks(){
   d.append(t,a,b);box.append(d);
  });
 }
-function playSurah(){
- const n=Number($('quranSurah').value);
- if(!n)return alert('ابتدا یک سوره انتخاب کن.');
- const id=$('quranReciter').value,edition=quranOnlineAudio[id];
- if(!edition){
-  $('quranAudioStatus').textContent='برای این قاری هنوز منبع صوت آنلاینِ تأییدشده‌ای در برنامه تنظیم نشده است.';
-  return alert('صوت آنلاین این قاری فعلاً در دسترس نیست.');
- }
- const audio=$('quranAudio');
- audio.pause();audio.removeAttribute('src');audio.load();
- audio.src='https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3';
- $('quranAudioStatus').textContent='در حال آماده‌سازی پخش آنلاین؛ برای دریافت صوت اینترنت لازم است.';
- audio.load();
- audio.play().then(()=>{
-  $('quranAudioStatus').textContent='در حال پخش آنلاین سوره با صدای '+$('quranReciter').selectedOptions[0].textContent+'؛ منبع: Al Quran Cloud CDN.';
- }).catch(()=>{
-  $('quranAudioStatus').textContent='پخش شروع نشد؛ اتصال اینترنت یا دسترسی به منبع صوت را بررسی کن.';
+const QURAN_AUDIO_DB='hamrah-yar-audio-v1';
+function openQuranAudioDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(QURAN_AUDIO_DB,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('tracks'))req.result.createObjectStore('tracks')};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
  });
+}
+async function getOfflineSurah(key){
+ const db=await openQuranAudioDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction('tracks','readonly'),req=tx.objectStore('tracks').get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});
+}
+async function saveOfflineSurah(key,blob){
+ const db=await openQuranAudioDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction('tracks','readwrite');tx.objectStore('tracks').put(blob,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)});
+}
+function currentQuranAudio(){
+ const n=Number($('quranSurah').value),id=$('quranReciter').value,edition=quranOnlineAudio[id];
+ if(!n||!edition)throw Error('ابتدا سوره و قاری پشتیبانی‌شده را انتخاب کن.');
+ return {n,id,edition,key:id+':'+n,url:'https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3'};
+}
+async function downloadSurah(){
+ let track;
+ try{track=currentQuranAudio()}catch(e){return alert(e.message)}
+ $('quranAudioStatus').textContent='در حال دانلود فایل صوتی؛ برنامه را تا پایان دانلود باز نگه دار...';
+ try{
+  const response=await fetch(track.url);if(!response.ok)throw Error('سرور فایل صوتی پاسخ معتبر نداد.');
+  const blob=await response.blob();if(!blob.size)throw Error('فایل صوتی خالی دریافت شد.');
+  await saveOfflineSurah(track.key,blob);
+  $('quranAudioStatus').textContent='دانلود کامل شد؛ این سوره برای پخش آفلاین روی همین دستگاه ذخیره شد ('+Math.round(blob.size/1024/1024*10)/10+' مگابایت).';
+ }catch(e){$('quranAudioStatus').textContent='ذخیرهٔ آفلاین ناموفق بود: '+e.message+'؛ ممکن است منبع صوت یا فضای ذخیره‌سازی در دسترس نباشد.'}
+}
+async function playSurah(){
+ let track;
+ try{track=currentQuranAudio()}catch(e){return alert(e.message)}
+ const audio=$('quranAudio');audio.pause();audio.removeAttribute('src');audio.load();
+ try{
+  const saved=await getOfflineSurah(track.key);
+  if(saved){audio.src=URL.createObjectURL(saved);$('quranAudioStatus').textContent='پخش نسخهٔ ذخیره‌شدهٔ آفلاین.'}
+  else{audio.src=track.url;$('quranAudioStatus').textContent='در حال پخش آنلاین؛ برای پخش بدون اینترنت از «دانلود برای پخش آفلاین» استفاده کن.'}
+  await audio.play();
+  if(!audio.src.startsWith('blob:'))$('quranAudioStatus').textContent='در حال پخش آنلاین سوره با صدای '+$('quranReciter').selectedOptions[0].textContent+'؛ منبع: Al Quran Cloud CDN.';
+ }catch(e){$('quranAudioStatus').textContent='پخش شروع نشد؛ اتصال اینترنت یا دسترسی به فایل ذخیره‌شده را بررسی کن.'}
 }
 $('quranAudio').addEventListener('ended',()=>{$('quranAudioStatus').textContent='پخش سوره به پایان رسید.'});
 $('quranAudio').addEventListener('error',()=>{$('quranAudioStatus').textContent='دریافت صوت ناموفق بود؛ ممکن است این فایل موقتاً در دسترس نباشد.'});
