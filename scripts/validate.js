@@ -28,5 +28,5 @@ for (const [, source] of inlineScripts) new Function(source);
 
 const sw = read('service-worker.js');
 assert.match(sw, /addEventListener\(['"]install['"]/);
-assert.match(sw, /addEventListener\(['"]fetch['"]/);
+assert.match(sw, /addEventListener\(['"]fetch['"]/);\nassert.match(html, /async function resolvePrayerCountry\\(city\\)/, 'Prayer setup should resolve country from city');\nassert.match(html, /async function completePrayerSetup\\(\\)/, 'City-only prayer setup should be available');\nassert.ok(!html.includes('id=\\"prayerSetupCountry\\"'), 'Prayer setup must not ask for country');
 console.log('Validation passed: manifest, app scripts, Quran corpus (114 surahs), reciters, translations, and service worker.');
