@@ -300,9 +300,8 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  </div>
  <div id="prayerSetupPanel" class="panel" style="display:none">
   <h3>🕌 تنظیم اولیه اوقات شرعی</h3>
-  <p class="small">برای نمایش دقیق اوقات شرعی، شهر و روش محاسبه را یک‌بار انتخاب کن. هر زمان خواستی از تنظیمات قابل تغییر است.</p>
+  <p class="small">فقط نام شهر را وارد کن؛ کشور به‌صورت خودکار شناسایی می‌شود. روش محاسبه را هم می‌توانی انتخاب کنی.</p>
   <label>شهر</label><input id="prayerSetupCity" class="field" placeholder="مثلاً Tehran یا Berlin">
-  <label>کشور</label><input id="prayerSetupCountry" class="field" placeholder="مثلاً Iran یا Germany">
   <label>روش محاسبه</label>
   <select id="prayerSetupMethod" class="field">
    <option value="7">مؤسسه ژئوفیزیک دانشگاه تهران (۷)</option>
@@ -361,16 +360,14 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 <section id="mafatih" class="page">
  <h3>📿 مفاتیح‌الجنان</h3>
  <div class="panel">
-  <p>دسترسی موضوعی به دعاها، زیارت‌ها و اعمال عبادی</p>
-  <div class="grid">
-   <div class="item"><span class="emoji">🌅</span><span>اعمال روزانه</span></div>
-   <div class="item"><span class="emoji">🤲</span><span>دعاها</span></div>
-   <div class="item"><span class="emoji">🕌</span><span>زیارات</span></div>
-   <div class="item"><span class="emoji">🌙</span><span>اعمال ماه‌ها</span></div>
-   <div class="item"><span class="emoji">✨</span><span>تعقیبات نماز</span></div>
-   <div class="item"><span class="emoji">📖</span><span>مناجات</span></div>
+  <p><strong>نسخهٔ مرجع برای مطالعه</strong></p>
+  <p class="small">کتابخانهٔ کنگرهٔ آمریکا یک نسخهٔ چاپ سنگی فارسی از مفاتیح‌الجنان، منتشرشده در تبریز در سال ۱۳۱۶ قمری / ۱۹۳۷ میلادی، با مشخصات ۶۰۱ صفحه ثبت کرده است. وضعیت حقوقی خود مدخل «در مالکیت عمومی یا فاقد محدودیت شناخته‌شده» اعلام شده است.</p>
+  <a class="btn" href="https://www.loc.gov/item/2017406013/" target="_blank" rel="noopener">مشاهدهٔ نسخهٔ دیجیتال در کتابخانهٔ کنگره</a>
+  <div class="entry">
+   <strong>وضعیت نسخهٔ آفلاین در همراه‌یار</strong>
+   <p class="small">این نسخه اسکن تصویری است و متن OCR/قابل‌جست‌وجوی تأییدشده در مخزن برنامه موجود نیست. برای جلوگیری از نسبت‌دادن متن ناقص یا خطادار به کتاب، فعلاً آن را نسخهٔ کاملِ آفلاین معرفی نمی‌کنیم. پیوند بالا به منبع اصلی و اطلاعات حقوقی آن می‌رسد.</p>
   </div>
-  <p class="small">این صفحه جایگاه اختصاصی مفاتیح در همراه‌یار است؛ برای نمایش متن کامل هر دعا، محتوای معتبر مفاتیح باید به برنامه افزوده شود.</p>
+  <p class="small">ارجاع: Qummī, ʿAbbās ibn Muḥammad Riḍā. Mafātīḥ al-jinān. Tabrīz, 1937. Library of Congress, LCCN 2017406013.</p>
  </div>
 </section>
 
@@ -388,7 +385,7 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
    <option value="abdulbasit">عبدالباسط عبدالصمد</option><option value="menshawi">محمد صدیق منشاوی</option><option value="husary">محمود خلیل حصری</option><option value="parhizgar">شهریار پرهیزگار</option><option value="mostafa-ismail">مصطفی اسماعیل</option>
   </select>
   <button class="btn" onclick="showSurah()">📖 ورود به صفحه سوره</button>
-  <div class="row"><button class="btn" onclick="playSurah()">▶ پخش سوره</button><button class="btn secondary" onclick="stopQuran()">توقف</button></div>
+  <div class="row"><button class="btn" onclick="playSurah()">▶ پخش سوره</button><button class="btn secondary" onclick="downloadSurah()">⬇ دانلود برای پخش آفلاین</button><button class="btn secondary" onclick="stopQuran()">توقف</button></div>
   <audio id="quranAudio" controls preload="none"></audio>
   <div id="quranAudioStatus" class="small">پخش صوت به‌صورت آنلاین انجام می‌شود و به اینترنت نیاز دارد.</div>
   <div class="ayah-source">منبع پخش صوت: <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener" style="color:#d5baff">Al Quran Cloud CDN</a>؛ نام قاری کنار انتخاب او نمایش داده می‌شود.</div>
@@ -500,7 +497,7 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  <div class="panel">
   <h3>🕌 تنظیمات اوقات شرعی</h3>
   <label>شهر</label><input id="prayerCity" class="field" placeholder="مثلاً Tehran یا Berlin">
-  <label>کشور</label><input id="prayerCountry" class="field" placeholder="مثلاً Iran یا Germany">
+  <input type="hidden" id="prayerCountry">
   <label>روش محاسبه</label>
   <select id="prayerMethod" class="field">
    <option value="7">مؤسسه ژئوفیزیک دانشگاه تهران (۷)</option>
@@ -509,7 +506,7 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
    <option value="1">کراچی (۱)</option>
   </select>
   <button class="btn" onclick="savePrayerLocation()">ذخیره تغییرات و به‌روزرسانی</button>
-  <p class="small">انتخاب شهر و روش محاسبه ذخیره می‌شود و برای روزهای بعد به‌صورت خودکار استفاده خواهد شد.</p>
+  <p class="small">فقط نام شهر لازم است؛ کشور با کمک سرویس مکان‌یابی شهر تشخیص داده می‌شود. انتخاب شهر و روش محاسبه ذخیره خواهد شد.</p>
  </div>
 
  <div class="panel">
@@ -896,22 +893,41 @@ function selectedAdhanPrayers(){
 /* اوقات شرعی: شهر ذخیره‌شده و کش آفلاین همان روز */
 let prayerTimesData=null,prayerTimer=null;
 function prayerCacheKey(dateStr){return 'hy_prayer_cache_'+$('prayerCity').value.trim().toLowerCase()+'_'+$('prayerCountry').value.trim().toLowerCase()+'_'+dateStr+'_'+$('prayerMethod').value}
-function savePrayerLocation(silent=false){
- const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
- if(!city||!country){if(!silent)alert('شهر و کشور را وارد کن.');return false}
- localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',$('prayerMethod').value);
- localStorage.setItem('hy_prayer_setup_done','1');
- $('prayerCityTitle').textContent=city;
- $('prayerSetupPanel').style.display='none';
- getPrayerTimes();
- if(!silent)alert('شهر و روش محاسبه ذخیره شد و اوقات شرعی به‌روزرسانی می‌شود.');
- return true;
+async function resolvePrayerCountry(city){
+ const languages=['fa','en'];let results=[];
+ for(const language of languages){
+  const response=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=10&language='+language+'&format=json');
+  if(!response.ok)continue;
+  const data=await response.json();results=data.results||[];
+  if(results.length)break;
+ }
+ if(!results.length)throw Error('شهری با این نام پیدا نشد؛ املای نام شهر را بررسی کن.');
+ const normalize=value=>String(value||'').trim().toLocaleLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک');
+ const normalized=normalize(city);
+ const match=results.find(x=>normalize(x.name)===normalized)||results[0];
+ if(!match.country)throw Error('کشور شهر شناسایی نشد.');
+ return match.country;
 }
-function completePrayerSetup(){
+async function savePrayerLocation(silent=false){
+ const city=$('prayerCity').value.trim();
+ if(!city){if(!silent)alert('فقط نام شهر را وارد کن.');return false}
+ $('prayerResult').textContent='در حال شناسایی کشور شهر...';
+ try{
+  const country=await resolvePrayerCountry(city);
+  $('prayerCountry').value=country;
+  localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',$('prayerMethod').value);
+  localStorage.setItem('hy_prayer_setup_done','1');
+  $('prayerCityTitle').textContent=city+'، '+country;
+  $('prayerSetupPanel').style.display='none';
+  await getPrayerTimes();
+  if(!silent)alert('شهر ذخیره شد و اوقات شرعی به‌روزرسانی شد.');
+  return true;
+ }catch(error){$('prayerResult').textContent=error.message;if(!silent)alert(error.message);return false}
+}
+async function completePrayerSetup(){
  $('prayerCity').value=$('prayerSetupCity').value.trim();
- $('prayerCountry').value=$('prayerSetupCountry').value.trim();
  $('prayerMethod').value=$('prayerSetupMethod').value;
- if(savePrayerLocation(true)){ $('prayerSetupPanel').style.display='none'; }
+ await savePrayerLocation(true);
 }
 function renderPrayerTimes(timings,offline=false){
  prayerTimesData=timings;const names={Fajr:'اذان صبح',Sunrise:'طلوع آفتاب',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};const box=$('prayerResult');box.innerHTML='';
@@ -919,7 +935,8 @@ function renderPrayerTimes(timings,offline=false){
  $('prayerCityTitle').textContent=$('prayerCity').value.trim();$('prayerDate').textContent='تاریخ: '+new Date().toLocaleDateString('fa-IR');$('prayerCacheStatus').textContent=offline?'اوقات ذخیره‌شده برای امروز؛ نمایش آفلاین':'اوقات امروز دریافت و روی دستگاه ذخیره شد.';startPrayerCountdown();
 }
 async function getPrayerTimes(){
- const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();if(!city||!country)return alert('شهر و کشور را وارد کن.');
+ const city=$('prayerCity').value.trim();let country=$('prayerCountry').value.trim();if(!city)return alert('نام شهر را وارد کن.');
+ if(!country){try{country=await resolvePrayerCountry(city);$('prayerCountry').value=country;localStorage.setItem('hy_prayer_country',country)}catch(error){$('prayerResult').textContent=error.message;return}}
  const now=new Date(),dateString=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');const key=prayerCacheKey(dateString);
  $('prayerResult').textContent='در حال دریافت اوقات شرعی...';
  try{
@@ -1062,24 +1079,49 @@ function showBookmarks(){
   d.append(t,a,b);box.append(d);
  });
 }
-function playSurah(){
- const n=Number($('quranSurah').value);
- if(!n)return alert('ابتدا یک سوره انتخاب کن.');
- const id=$('quranReciter').value,edition=quranOnlineAudio[id];
- if(!edition){
-  $('quranAudioStatus').textContent='برای این قاری هنوز منبع صوت آنلاینِ تأییدشده‌ای در برنامه تنظیم نشده است.';
-  return alert('صوت آنلاین این قاری فعلاً در دسترس نیست.');
- }
- const audio=$('quranAudio');
- audio.pause();audio.removeAttribute('src');audio.load();
- audio.src='https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3';
- $('quranAudioStatus').textContent='در حال آماده‌سازی پخش آنلاین؛ برای دریافت صوت اینترنت لازم است.';
- audio.load();
- audio.play().then(()=>{
-  $('quranAudioStatus').textContent='در حال پخش آنلاین سوره با صدای '+$('quranReciter').selectedOptions[0].textContent+'؛ منبع: Al Quran Cloud CDN.';
- }).catch(()=>{
-  $('quranAudioStatus').textContent='پخش شروع نشد؛ اتصال اینترنت یا دسترسی به منبع صوت را بررسی کن.';
+const QURAN_AUDIO_DB='hamrah-yar-audio-v1';
+function openQuranAudioDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(QURAN_AUDIO_DB,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('tracks'))req.result.createObjectStore('tracks')};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
  });
+}
+async function getOfflineSurah(key){
+ const db=await openQuranAudioDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction('tracks','readonly'),req=tx.objectStore('tracks').get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});
+}
+async function saveOfflineSurah(key,blob){
+ const db=await openQuranAudioDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction('tracks','readwrite');tx.objectStore('tracks').put(blob,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)});
+}
+function currentQuranAudio(){
+ const n=Number($('quranSurah').value),id=$('quranReciter').value,edition=quranOnlineAudio[id];
+ if(!n||!edition)throw Error('ابتدا سوره و قاری پشتیبانی‌شده را انتخاب کن.');
+ return {n,id,edition,key:id+':'+n,url:'https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3'};
+}
+async function downloadSurah(){
+ let track;
+ try{track=currentQuranAudio()}catch(e){return alert(e.message)}
+ $('quranAudioStatus').textContent='در حال دانلود فایل صوتی؛ برنامه را تا پایان دانلود باز نگه دار...';
+ try{
+  const response=await fetch(track.url);if(!response.ok)throw Error('سرور فایل صوتی پاسخ معتبر نداد.');
+  const blob=await response.blob();if(!blob.size)throw Error('فایل صوتی خالی دریافت شد.');
+  await saveOfflineSurah(track.key,blob);
+  $('quranAudioStatus').textContent='دانلود کامل شد؛ این سوره برای پخش آفلاین روی همین دستگاه ذخیره شد ('+Math.round(blob.size/1024/1024*10)/10+' مگابایت).';
+ }catch(e){$('quranAudioStatus').textContent='ذخیرهٔ آفلاین ناموفق بود: '+e.message+'؛ ممکن است منبع صوت یا فضای ذخیره‌سازی در دسترس نباشد.'}
+}
+async function playSurah(){
+ let track;
+ try{track=currentQuranAudio()}catch(e){return alert(e.message)}
+ const audio=$('quranAudio');audio.pause();audio.removeAttribute('src');audio.load();
+ try{
+  const saved=await getOfflineSurah(track.key);
+  if(saved){audio.src=URL.createObjectURL(saved);$('quranAudioStatus').textContent='پخش نسخهٔ ذخیره‌شدهٔ آفلاین.'}
+  else{audio.src=track.url;$('quranAudioStatus').textContent='در حال پخش آنلاین؛ برای پخش بدون اینترنت از «دانلود برای پخش آفلاین» استفاده کن.'}
+  await audio.play();
+  if(!audio.src.startsWith('blob:'))$('quranAudioStatus').textContent='در حال پخش آنلاین سوره با صدای '+$('quranReciter').selectedOptions[0].textContent+'؛ منبع: Al Quran Cloud CDN.';
+ }catch(e){$('quranAudioStatus').textContent='پخش شروع نشد؛ اتصال اینترنت یا دسترسی به فایل ذخیره‌شده را بررسی کن.'}
 }
 $('quranAudio').addEventListener('ended',()=>{$('quranAudioStatus').textContent='پخش سوره به پایان رسید.'});
 $('quranAudio').addEventListener('error',()=>{$('quranAudioStatus').textContent='دریافت صوت ناموفق بود؛ ممکن است این فایل موقتاً در دسترس نباشد.'});
@@ -1247,9 +1289,8 @@ $('adhanVolume').addEventListener('change',()=>localStorage.setItem('hy_adhan_vo
  if(!$('hy_prayer_setup_done') && !localStorage.getItem('hy_prayer_setup_done')){
   $('prayerSetupPanel').style.display='block';
   $('prayerSetupCity').value=city;
-  $('prayerSetupCountry').value=country;
   $('prayerSetupMethod').value=method;
- }else if(city && country){
+ }else if(city){
   $('prayerCityTitle').textContent=city;
   loadCachedPrayerTimes();
   getPrayerTimes();
