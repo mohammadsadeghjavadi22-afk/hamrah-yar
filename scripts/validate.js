@@ -22,11 +22,11 @@ const surahs = Array.isArray(surahData) ? surahData :
 assert.equal(surahs.length, 114, 'Quran data should contain 114 surahs');
 
 const html = read('index.html');
-const inlineScripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
 assert.ok(inlineScripts.length > 0, 'Expected inline application scripts');
 for (const [, source] of inlineScripts) new Function(source);
 
 const sw = read('service-worker.js');
-assert.match(sw, /addEventListener\\(['"]install['"]/);
-assert.match(sw, /addEventListener\\(['"]fetch['"]/);
+assert.match(sw, /addEventListener\(['"]install['"]/);
+assert.match(sw, /addEventListener\(['"]fetch['"]/);
 console.log('Validation passed: manifest, app scripts, Quran corpus (114 surahs), reciters, translations, and service worker.');
