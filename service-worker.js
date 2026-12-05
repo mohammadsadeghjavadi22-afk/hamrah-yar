@@ -4,7 +4,6 @@ const APP_SHELL = [
   "./index.html",
   "./manifest.json",
   "./icon.svg",
-  "./quran/surahs.json",
   "./quran/reciters.json",
   "./quran/translations.json"
 ];
