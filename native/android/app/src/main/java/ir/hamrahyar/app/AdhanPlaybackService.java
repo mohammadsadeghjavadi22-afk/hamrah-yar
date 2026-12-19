@@ -45,6 +45,9 @@ public class AdhanPlaybackService extends Service {
                     .setUsage(AudioAttributes.USAGE_ALARM)
                     .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
             player.setDataSource(audio.getAbsolutePath());
+            int volume = getSharedPreferences("hamrah_yar_adhan", MODE_PRIVATE).getInt("volume", 80);
+            float level = Math.max(0, Math.min(100, volume)) / 100f;
+            player.setVolume(level, level);
             player.setOnCompletionListener(mp -> stopSelf());
             player.setOnErrorListener((mp, what, extra) -> { stopSelf(); return true; });
             player.prepare();
