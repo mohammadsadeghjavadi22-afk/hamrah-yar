@@ -297,6 +297,9 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
   <div id="calendarGrid" class="calendar-grid"></div>
   <hr><div id="calendarSelected" class="small"></div>
   <button class="btn" onclick="goToday()">رفتن به امروز</button>
+  <div class="panel" style="margin-top:14px">
+   <h3>مناسبت‌های این روز</h3><div id="calendarOccasions" class="small">با دریافت اطلاعات تاریخ نمایش داده می‌شود.</div>
+  </div>
  </div>
  <div id="prayerSetupPanel" class="panel" style="display:none">
   <h3>🕌 تنظیم اولیه اوقات شرعی</h3>
@@ -314,7 +317,7 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  </div>
  <div id="calendarPrayerPanel" class="panel">
   <div class="row" style="justify-content:space-between;align-items:center">
-   <h3>🕌 اوقات شرعی امروز</h3><span id="prayerCityTitle" class="small">هنوز تنظیم نشده</span>
+   <h3>🕌 اوقات شرعی روز انتخاب‌شده</h3><span id="prayerCityTitle" class="small">هنوز تنظیم نشده</span>
   </div>
   <div id="prayerDate" class="small"></div>
   <div id="nextPrayer" style="font-size:16px;margin:12px 0;color:#d5baff">برای نمایش اوقات شرعی، شهر خود را تنظیم کن.</div>
@@ -388,9 +391,9 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
    <option value="abdulbasit">عبدالباسط عبدالصمد</option><option value="menshawi">محمد صدیق منشاوی</option><option value="husary">محمود خلیل حصری</option><option value="parhizgar">شهریار پرهیزگار</option><option value="mostafa-ismail">مصطفی اسماعیل</option>
   </select>
   <button class="btn" onclick="showSurah()">📖 ورود به صفحه سوره</button>
-  <div class="row"><button class="btn" onclick="playSurah()">▶ پخش سوره</button><button class="btn secondary" onclick="stopQuran()">توقف</button></div>
+  <div class="row"><button class="btn" onclick="playSurah()">▶ پخش سوره</button><button class="btn secondary" onclick="downloadQuranAudio()">⬇ دانلود صوت همین سوره</button><button class="btn secondary" onclick="downloadQuranTranslation()">⬇ دانلود ترجمه همین سوره</button><button class="btn secondary" onclick="stopQuran()">توقف</button></div>
   <audio id="quranAudio" controls preload="none"></audio>
-  <div id="quranAudioStatus" class="small">پخش صوت به‌صورت آنلاین انجام می‌شود و به اینترنت نیاز دارد.</div>
+  <div id="quranAudioStatus" class="small">برای پخش آفلاین، صوت یا ترجمه سوره انتخاب‌شده را دانلود کن.</div>
   <div class="ayah-source">منبع پخش صوت: <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener" style="color:#d5baff">Al Quran Cloud CDN</a>؛ نام قاری کنار انتخاب او نمایش داده می‌شود.</div>
   <div class="row">
    <button class="btn secondary" onclick="changeQuranFont(-2)">A−</button><button class="btn secondary" onclick="changeQuranFont(2)">A+</button>
@@ -658,7 +661,7 @@ function openPage(id,btn){
  if(id==='finance')renderMoney();
  if(id==='shopping')renderShop();
  if(id==='quran')loadQuran();
- if(id==='calendar')renderCalendar();
+ if(id==='calendar'){renderCalendar();getPrayerTimesForDate(selectedCalendarDate)}
  if(id==='gold'){renderGold();loadGlobalMarkets()}
  if(id==='prayer')loadCachedPrayerTimes();
 }
@@ -829,14 +832,14 @@ function renderCalendar(){
   const sel=jalaliParts(selectedCalendarDate);
   if(j.year===sel.year&&j.month===sel.month&&j.day===sel.day)cell.classList.add('selected');
   if(j.month!==p.month)cell.style.opacity='.35';
-  cell.onclick=()=>{selectedCalendarDate=d;calendarDate=d;renderCalendar()};
+  cell.onclick=()=>{selectedCalendarDate=d;calendarDate=d;renderCalendar();getPrayerTimesForDate(selectedCalendarDate)};
   grid.append(cell);
  }
  const s=jalaliParts(selectedCalendarDate);
  $('calendarSelected').textContent='تاریخ انتخاب‌شده: '+s.day+' '+persianMonths[s.month-1]+' '+s.year;
 }
 function changeMonth(n){calendarDate.setMonth(calendarDate.getMonth()+n);renderCalendar()}
-function goToday(){calendarDate=new Date();selectedCalendarDate=new Date();renderCalendar()}
+function goToday(){calendarDate=new Date();selectedCalendarDate=new Date();renderCalendar();getPrayerTimesForDate(selectedCalendarDate)}
 
 /* آب و هوا */
 async function getWeather(){
@@ -976,23 +979,75 @@ function completePrayerSetup(){
  $('prayerMethod').value=$('prayerSetupMethod').value;
  if(savePrayerLocation(true)){ $('prayerSetupPanel').style.display='none'; }
 }
-function renderPrayerTimes(timings,offline=false){
- prayerTimesData=timings;const names={Fajr:'اذان صبح',Sunrise:'طلوع آفتاب',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};const box=$('prayerResult');box.innerHTML='';
- Object.keys(names).forEach(key=>{const row=document.createElement('div');row.className='prayer-time';const title=document.createElement('strong');title.textContent=names[key];const time=document.createElement('span');time.textContent=String(timings[key]||'—').slice(0,5);row.append(title,time);box.append(row)});
- $('prayerCityTitle').textContent=$('prayerCity').value.trim();$('prayerDate').textContent='تاریخ: '+new Date().toLocaleDateString('fa-IR');$('prayerCacheStatus').textContent=offline?'اوقات ذخیره‌شده برای امروز؛ نمایش آفلاین':'اوقات امروز دریافت و روی دستگاه ذخیره شد.';startPrayerCountdown();
+function formatPrayerDate(date){
+ const d=String(date.getDate()).padStart(2,'0'),m=String(date.getMonth()+1).padStart(2,'0'),y=date.getFullYear();
+ return d+'-'+m+'-'+y;
 }
-async function getPrayerTimes(){
- const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();if(!city||!country)return alert('شهر و کشور را وارد کن.');
- const now=new Date(),dateString=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');const key=prayerCacheKey(dateString);
- $('prayerResult').textContent='در حال دریافت اوقات شرعی...';
+function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
+ prayerTimesData=timings;
+ const names={Fajr:'اذان صبح',Sunrise:'طلوع آفتاب',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};
+ const box=$('prayerResult');box.innerHTML='';
+ Object.keys(names).forEach(key=>{
+  const row=document.createElement('div');row.className='prayer-time';
+  const title=document.createElement('strong');title.textContent=names[key];
+  const time=document.createElement('span');time.textContent=String(timings[key]||'—').slice(0,5);
+  row.append(title,time);box.append(row);
+ });
+ $('prayerCityTitle').textContent=$('prayerCity').value.trim();
+ $('prayerDate').textContent='تاریخ انتخاب‌شده: '+date.toLocaleDateString('fa-IR');
+ $('prayerCacheStatus').textContent=offline?'اوقات ذخیره‌شده آفلاین':'اوقات شرعی دریافت و روی دستگاه ذخیره شد.';
+ const occasionBox=$('calendarOccasions');
+ if(occasionBox){
+  occasionBox.innerHTML='';
+  if(holidays&&holidays.length){
+   holidays.forEach(name=>{const row=document.createElement('div');row.className='entry';row.textContent='📌 '+name;occasionBox.append(row)});
+  }else occasionBox.textContent='برای این تاریخ، مناسبتی از سرویس تقویم دریافت نشد.';
+ }
+ if(date.toDateString()===new Date().toDateString())startPrayerCountdown();
+}
+async function getPrayerTimesForDate(date,options={}){
+ const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
+ if(!city||!country){$('prayerResult').textContent='برای نمایش اوقات شرعی، ابتدا شهر و کشور را در تنظیمات ثبت کن.';return}
+ const dateString=formatPrayerDate(date),key=prayerCacheKey(dateString),force=!!options.force;
+ if(!force){
+  const cached=localStorage.getItem(key);
+  if(cached){
+   try{const item=JSON.parse(cached);renderPrayerTimes(item.timings,true,date,item.holidays||[]);return}catch(e){}
+  }
+ }
+ $('prayerResult').textContent='در حال دریافت اوقات شرعی تاریخ انتخاب‌شده...';
  try{
-  const method=$('prayerMethod').value;const url='https://api.aladhan.com/v1/timingsByCity/'+dateString+'?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method='+encodeURIComponent(method)+'&school=0';
-  const response=await fetch(url);if(!response.ok)throw Error('پاسخ سرویس معتبر نیست');const data=await response.json();if(data.code!==200)throw Error('اطلاعات اوقات شرعی دریافت نشد.');
-  const timings=data.data.timings;localStorage.setItem(key,JSON.stringify({timings,savedAt:Date.now(),date:dateString}));localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',method);renderPrayerTimes(timings,false);
- }catch(e){const cached=localStorage.getItem(key);if(cached){try{renderPrayerTimes(JSON.parse(cached).timings,true)}catch(x){$('prayerResult').textContent='دریافت ناموفق بود و داده ذخیره‌شده قابل خواندن نیست.'}}else $('prayerResult').textContent='دریافت ناموفق بود و برای امروز داده آفلاین ذخیره‌شده‌ای وجود ندارد. '+e.message}
+  const method=$('prayerMethod').value;
+  const url='https://api.aladhan.com/v1/timingsByCity/'+dateString+'?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method='+encodeURIComponent(method)+'&school=0';
+  const response=await fetch(url);if(!response.ok)throw Error('پاسخ سرویس معتبر نیست');
+  const data=await response.json();if(data.code!==200)throw Error('اطلاعات اوقات شرعی دریافت نشد.');
+  const timings=data.data.timings,holidays=data.data.date?.hijri?.holidays||[];
+  localStorage.setItem(key,JSON.stringify({timings,holidays,savedAt:Date.now(),date:dateString,year:new Date().getFullYear()}));
+  localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',method);
+  renderPrayerTimes(timings,false,date,holidays);
+ }catch(e){
+  const cached=localStorage.getItem(key);
+  if(cached){try{const item=JSON.parse(cached);renderPrayerTimes(item.timings,true,date,item.holidays||[])}catch(x){$('prayerResult').textContent='داده آفلاین قابل خواندن نیست.'}}
+  else {$('prayerResult').textContent='دریافت ناموفق بود و داده آفلاین این تاریخ وجود ندارد. '+e.message;if($('calendarOccasions'))$('calendarOccasions').textContent='مناسبت‌ها برای این تاریخ در حالت آفلاین ذخیره نشده‌اند.'}
+ }
 }
-function loadCachedPrayerTimes(){const now=new Date(),dateString=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');const key=prayerCacheKey(dateString),raw=localStorage.getItem(key);if(raw){try{renderPrayerTimes(JSON.parse(raw).timings,true)}catch(e){}}}
-function startPrayerCountdown(){if(prayerTimer)clearInterval(prayerTimer);function update(){if(!prayerTimesData)return;const keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'],labels={Fajr:'اذان صبح',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};const now=new Date();let next=null;for(const key of keys){const parts=String(prayerTimesData[key]||'').split(':');if(parts.length<2)continue;const target=new Date();target.setHours(Number(parts[0]),Number(parts[1]),0,0);if(target>now){next={key,target};break}}if(!next){$('nextPrayer').textContent='زمان‌های امروز تمام شده؛ برای فردا دوباره دریافت کن.';$('prayerCountdown').textContent='--:--:--';return}const diff=Math.max(0,Math.floor((next.target-now)/1000));$('nextPrayer').textContent='زمان باقی‌مانده تا '+labels[next.key];$('prayerCountdown').textContent=fmtClock(diff);const auto=$('adhanAuto').value==='on',enabled=selectedAdhanPrayers().includes(next.key),lastKey='hy_last_adhan_'+next.key;if(auto&&enabled&&diff===0&&localStorage.getItem(lastKey)!==now.toDateString()){$('adhanAudio').play().catch(()=>{});localStorage.setItem(lastKey,now.toDateString())}}update();prayerTimer=setInterval(update,1000)}
+async function getPrayerTimes(){return getPrayerTimesForDate(new Date(),{force:true})}
+function loadCachedPrayerTimes(){return getPrayerTimesForDate(selectedCalendarDate)}
+function startPrayerCountdown(){
+ if(prayerTimer)clearInterval(prayerTimer);
+ function update(){
+  if(!prayerTimesData)return;
+  const keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'],labels={Fajr:'اذان صبح',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};
+  const now=new Date();let next=null;
+  for(const key of keys){const parts=String(prayerTimesData[key]||'').split(':');if(parts.length<2)continue;const target=new Date();target.setHours(Number(parts[0]),Number(parts[1]),0,0);if(target>now){next={key,target};break}}
+  if(!next){$('nextPrayer').textContent='زمان‌های امروز تمام شده‌اند.';$('prayerCountdown').textContent='--:--:--';return}
+  const diff=Math.max(0,Math.floor((next.target-now)/1000));
+  $('nextPrayer').textContent='زمان باقی‌مانده تا '+labels[next.key];$('prayerCountdown').textContent=fmtClock(diff);
+  const auto=$('adhanAuto').value==='on',enabled=selectedAdhanPrayers().includes(next.key),lastKey='hy_last_adhan_'+next.key;
+  if(auto&&enabled&&diff===0&&localStorage.getItem(lastKey)!==now.toDateString()){$('adhanAudio').play().catch(()=>{});localStorage.setItem(lastKey,now.toDateString())}
+ }
+ update();prayerTimer=setInterval(update,1000);
+}
 
 /* قرآن */
 let quranData=null,quranReciters=null,quranFontSize=27,quranNight=false,quranLoading=false;
@@ -1003,6 +1058,30 @@ const translationNames={
  ghomshei:'ترجمه: مهدی الهی قمشه‌ای'
 };
 const translationCache={};
+const QURAN_DB_NAME='HamrahYarQuran',QURAN_STORE='downloads';
+function openQuranDatabase(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(QURAN_DB_NAME,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(QURAN_STORE))req.result.createObjectStore(QURAN_STORE)};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function saveQuranDownload(key,value){
+ const db=await openQuranDatabase();
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction(QURAN_STORE,'readwrite');tx.objectStore(QURAN_STORE).put(value,key);
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+ });
+ db.close();
+}
+async function getQuranDownload(key){
+ const db=await openQuranDatabase();
+ const value=await new Promise((resolve,reject)=>{
+  const req=db.transaction(QURAN_STORE,'readonly').objectStore(QURAN_STORE).get(key);
+  req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
+ });
+ db.close();return value;
+}
 
 async function fetchJson(path){
  const r=await fetch(new URL(path,document.baseURI).toString());
@@ -1057,9 +1136,23 @@ function restoreLastSurah(){
 async function getTranslation(surah,id){
  const edition=translationEditions[id];if(!edition)return null;
  const key=edition+'_'+surah;if(translationCache[key])return translationCache[key];
+ const saved=await getQuranDownload('translation_'+key);
+ if(saved){translationCache[key]=saved;return saved}
  const r=await fetch('https://api.alquran.cloud/v1/surah/'+surah+'/'+edition);
+ if(!r.ok)throw Error('ترجمه دریافت نشد.');
  const j=await r.json();if(j.code!==200)throw Error('ترجمه دریافت نشد.');
- translationCache[key]=j.data.ayahs;return translationCache[key];
+ translationCache[key]=j.data.ayahs;
+ return translationCache[key];
+}
+async function downloadQuranTranslation(){
+ const surah=Number($('quranSurah').value),id=$('quranTranslation').value;
+ if(!surah||!id)return alert('ابتدا سوره و ترجمه را انتخاب کن.');
+ $('quranAudioStatus').textContent='در حال دریافت و ذخیره ترجمه...';
+ try{
+  const verses=await getTranslation(surah,id);
+  await saveQuranDownload('translation_'+translationEditions[id]+'_'+surah,verses);
+  $('quranAudioStatus').textContent='ترجمه این سوره روی دستگاه ذخیره شد و آفلاین قابل استفاده است.';
+ }catch(e){$('quranAudioStatus').textContent='دانلود ترجمه ناموفق بود: '+e.message}
 }
 async function showSurah(){
  if(!quranData)return;
@@ -1125,25 +1218,38 @@ function showBookmarks(){
   d.append(t,a,b);box.append(d);
  });
 }
-function playSurah(){
+async function downloadQuranAudio(){
+ const n=Number($('quranSurah').value),id=$('quranReciter').value,edition=quranOnlineAudio[id];
+ if(!n||!edition)return alert('برای این قاری و سوره منبع صوتی فعال نیست.');
+ $('quranAudioStatus').textContent='در حال دانلود فایل صوتی کامل سوره...';
+ try{
+  const url='https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3';
+  const response=await fetch(url);if(!response.ok)throw Error('فایل صوتی دریافت نشد.');
+  const blob=await response.blob();if(!blob.size)throw Error('فایل صوتی خالی است.');
+  await saveQuranDownload('audio_'+id+'_'+n,blob);
+  $('quranAudioStatus').textContent='فایل صوتی کامل سوره روی دستگاه ذخیره شد؛ پخش آفلاین آماده است.';
+ }catch(e){$('quranAudioStatus').textContent='دانلود صوت ناموفق بود: '+e.message}
+}
+async function playSurah(){
  const n=Number($('quranSurah').value);
  if(!n)return alert('ابتدا یک سوره انتخاب کن.');
  const id=$('quranReciter').value,edition=quranOnlineAudio[id];
- if(!edition){
-  $('quranAudioStatus').textContent='برای این قاری هنوز منبع صوت آنلاینِ تأییدشده‌ای در برنامه تنظیم نشده است.';
-  return alert('صوت آنلاین این قاری فعلاً در دسترس نیست.');
- }
- const audio=$('quranAudio');
- audio.pause();audio.removeAttribute('src');audio.load();
- audio.src='https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3';
- $('quranAudioStatus').textContent='در حال آماده‌سازی پخش آنلاین؛ برای دریافت صوت اینترنت لازم است.';
- audio.load();
- audio.play().then(()=>{
-  $('quranAudioStatus').textContent='در حال پخش آنلاین سوره با صدای '+$('quranReciter').selectedOptions[0].textContent+'؛ منبع: Al Quran Cloud CDN.';
- }).catch(()=>{
-  $('quranAudioStatus').textContent='پخش شروع نشد؛ اتصال اینترنت یا دسترسی به منبع صوت را بررسی کن.';
- });
+ if(!edition){$('quranAudioStatus').textContent='برای این قاری منبع صوت آنلاین تأییدشده‌ای تنظیم نشده است.';return}
+ const audio=$('quranAudio');audio.pause();audio.removeAttribute('src');audio.load();
+ try{
+  const saved=await getQuranDownload('audio_'+id+'_'+n);
+  if(saved){
+   if(currentQuranAudioUrl)URL.revokeObjectURL(currentQuranAudioUrl);
+   currentQuranAudioUrl=URL.createObjectURL(saved);audio.src=currentQuranAudioUrl;
+   $('quranAudioStatus').textContent='در حال پخش فایل ذخیره‌شده آفلاین.';
+  }else{
+   audio.src='https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3';
+   $('quranAudioStatus').textContent='در حال پخش آنلاین؛ برای پخش آفلاین دکمه دانلود را بزن.';
+  }
+  audio.load();await audio.play();
+ }catch(e){$('quranAudioStatus').textContent='پخش شروع نشد؛ اتصال اینترنت یا فایل دانلودشده را بررسی کن.'}
 }
+let currentQuranAudioUrl=null;
 $('quranAudio').addEventListener('ended',()=>{$('quranAudioStatus').textContent='پخش سوره به پایان رسید.'});
 $('quranAudio').addEventListener('error',()=>{$('quranAudioStatus').textContent='دریافت صوت ناموفق بود؛ ممکن است این فایل موقتاً در دسترس نباشد.'});
 function stopQuran(){const audio=$('quranAudio');audio.pause();audio.currentTime=0;$('quranAudioStatus').textContent='پخش متوقف شد.'}
