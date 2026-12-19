@@ -286,6 +286,27 @@ body.light-mode nav button.active{background:#eceaff;color:#493b92}
 body.light-mode .btn.secondary{background:#eeedfb;border-color:#d7d3f0;color:#4b4282}
 body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7ff);border-color:#d4cff6}
 
+
+/* Home and settings visual refinement */
+#home .home-intro{font-size:clamp(20px,5vw,25px);letter-spacing:-.3px;margin:10px 2px 5px}
+#home .home-subtitle{font-size:12px;margin:0 2px 16px}
+#homePrayerPanel{border-color:#5a4378;background:linear-gradient(145deg,#241a35,#15121f);box-shadow:0 14px 34px #0005}
+#homePrayerPanel h3{margin:0;color:#eadbff}
+#homePrayerTimes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#homePrayerTimes .prayer-time{margin:0;padding:11px 12px;background:#ffffff08;border-color:#ffffff12;min-width:0}
+#homePrayerTimes .prayer-time strong{font-size:11px}
+#homePrayerTimes .prayer-time span{font-size:13px;font-weight:700;direction:ltr}
+#homeOccasion{border-top:1px solid #ffffff18;padding-top:10px;margin-top:12px!important}
+#settings .panel{border-color:#3a304a;box-shadow:0 10px 26px #0002}
+#settings .panel h3{margin-top:2px}
+#settings .panel .btn{min-height:42px}
+#settings .entry{background:#211b2e}
+.light-mode #homePrayerPanel{background:linear-gradient(145deg,#fff,#f1e9fa);border-color:#c8b3df}
+.light-mode #homePrayerPanel h3{color:#63379a}
+.light-mode #homePrayerTimes .prayer-time{background:#f8f4fc;border-color:#e3d8ef}
+.light-mode #settings .entry{background:#f8f4fc}
+@media(max-width:390px){#homePrayerTimes{grid-template-columns:1fr}#homePrayerPanel>.row{align-items:flex-start}}
+
 </style>
 </head>
 
@@ -1128,6 +1149,8 @@ $('adhanAuto').addEventListener('change',()=>{if(prayerTimesData)scheduleBackgro
 document.querySelectorAll('.adhanPrayer').forEach(el=>el.addEventListener('change',()=>{if(prayerTimesData)scheduleBackgroundAdhan(prayerTimesData)}));
 $('adhanVolume').addEventListener('input',()=>{
  $('adhanAudio').volume=Number($('adhanVolume').value)/100;
+ localStorage.setItem('hy_adhan_volume',$('adhanVolume').value);
+ if(prayerTimesData)scheduleBackgroundAdhan(prayerTimesData);
 });
 function testAdhan(){
  if(!$('adhanAudio').src)return alert('ابتدا فایل صوتی اذان را انتخاب کن.');
@@ -1137,6 +1160,16 @@ function stopAdhan(){$('adhanAudio').pause();$('adhanAudio').currentTime=0}
 function selectedAdhanPrayers(){
  return [...document.querySelectorAll('.adhanPrayer:checked')].map(x=>x.value);
 }
+(function restoreAdhanPrayerSelection(){
+ const defaults=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+ let saved=null;
+ try{saved=JSON.parse(localStorage.getItem('hy_adhan_prayers')||'null')}catch(e){}
+ if(Array.isArray(saved))document.querySelectorAll('.adhanPrayer').forEach(el=>{el.checked=saved.includes(el.value)});
+ document.querySelectorAll('.adhanPrayer').forEach(el=>el.addEventListener('change',()=>{
+  localStorage.setItem('hy_adhan_prayers',JSON.stringify(selectedAdhanPrayers()));
+  if(prayerTimesData)scheduleBackgroundAdhan(prayerTimesData);
+ }));
+})();
 
 /* اوقات شرعی: شهر ذخیره‌شده و کش آفلاین همان روز */
 let prayerTimesData=null,prayerTimer=null;
@@ -1190,7 +1223,8 @@ function formatPrayerDate(date){
  return d+'-'+m+'-'+y;
 }
 function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
- prayerTimesData=timings;
+ const isToday=date.toDateString()===new Date().toDateString();
+ if(isToday)prayerTimesData=timings;
  const names={Fajr:'اذان صبح',Sunrise:'طلوع آفتاب',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};
  const box=$('prayerResult');box.innerHTML='';
  Object.keys(names).forEach(key=>{
@@ -1203,7 +1237,7 @@ function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
  $('prayerDate').textContent='تاریخ انتخاب‌شده: '+date.toLocaleDateString('fa-IR');
  $('prayerCacheStatus').textContent=offline?'اوقات ذخیره‌شده آفلاین':'اوقات شرعی دریافت و روی دستگاه ذخیره شد.';
  const homePrayer=$('homePrayerTimes'),homeOccasion=$('homeOccasion');
- if(date.toDateString()===new Date().toDateString()){
+ if(isToday){
   if(homePrayer){
    homePrayer.innerHTML='';
    Object.keys(names).forEach(key=>{
@@ -1222,7 +1256,7 @@ function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
    holidays.forEach(name=>{const row=document.createElement('div');row.className='entry';row.textContent='📌 '+name;occasionBox.append(row)});
   }else occasionBox.textContent='برای این تاریخ، مناسبتی از سرویس تقویم دریافت نشد.';
  }
- if(date.toDateString()===new Date().toDateString()){startPrayerCountdown();scheduleBackgroundAdhan(timings);}
+ if(isToday){startPrayerCountdown();scheduleBackgroundAdhan(timings);}
 }
 async function getPrayerTimesForDate(date,options={}){
  const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
