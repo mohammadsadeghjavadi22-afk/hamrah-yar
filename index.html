@@ -926,7 +926,7 @@ async function scheduleBackgroundAdhan(timings){
  const times={};
  ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(key=>{times[key]=String(timings[key]||'').slice(0,5)});
  try{
-  await plugin.scheduleAlarms({enabled,times,selected});
+  await plugin.scheduleAlarms({enabled,times,selected,volume:Number($('adhanVolume')?.value||80)});
   if($('adhanAudioStatus'))$('adhanAudioStatus').textContent=enabled?'زمان‌بندی اذان در اندروید ثبت شد.':'پخش خودکار اذان خاموش است.';
  }catch(error){
   if($('adhanAudioStatus'))$('adhanAudioStatus').textContent='برای زمان‌بندی دقیق، مجوز Alarm & reminders را فعال کن؛ سپس زمان‌ها دوباره ثبت می‌شوند.';
