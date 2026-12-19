@@ -40,7 +40,7 @@ jobs:
           const fs = require('fs');
           const html = fs.readFileSync('www/index.html', 'utf8');
           const scripts = html.split('<script>').slice(1).map(block => block.split('</script>')[0]);
-          fs.writeFileSync('/tmp/hamrah-yar-inline.js', scripts.join('\n'));
+          fs.writeFileSync('/tmp/hamrah-yar-inline.js', scripts.join(''));
           NODE
           node --check /tmp/hamrah-yar-inline.js
 
