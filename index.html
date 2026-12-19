@@ -148,6 +148,14 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 <section id="home" class="page active">
  <div class="home-intro">امروزت روشن و پربرکت 🌙</div>
  <div class="home-subtitle">همراه همیشگی شما برای کارهای روزمره</div>
+ <div class="panel" id="homePrayerPanel">
+  <div class="row" style="justify-content:space-between;align-items:center">
+   <h3 style="margin:0">🕌 اوقات شرعی امروز</h3>
+   <button class="btn secondary" onclick="openPage('calendar')">تقویم و روزهای دیگر</button>
+  </div>
+  <div id="homePrayerTimes" class="small" style="margin-top:12px">برای نمایش اوقات امروز، مکان را در تنظیمات ثبت کن.</div>
+  <div id="homeOccasion" class="small" style="margin-top:8px">مناسبت امروز پس از دریافت تاریخ نمایش داده می‌شود.</div>
+ </div>
 
  <div class="section-head"><h3>ابزارهای پرکاربرد</h3><button class="section-link" onclick="document.getElementById('allTools').scrollIntoView({behavior:'smooth'})">مشاهده همه</button></div>
  <div class="grid">
@@ -996,6 +1004,19 @@ function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
  $('prayerCityTitle').textContent=$('prayerCity').value.trim();
  $('prayerDate').textContent='تاریخ انتخاب‌شده: '+date.toLocaleDateString('fa-IR');
  $('prayerCacheStatus').textContent=offline?'اوقات ذخیره‌شده آفلاین':'اوقات شرعی دریافت و روی دستگاه ذخیره شد.';
+ const homePrayer=$('homePrayerTimes'),homeOccasion=$('homeOccasion');
+ if(date.toDateString()===new Date().toDateString()){
+  if(homePrayer){
+   homePrayer.innerHTML='';
+   Object.keys(names).forEach(key=>{
+    const row=document.createElement('div');row.className='prayer-time';
+    const a=document.createElement('strong');a.textContent=names[key];
+    const b=document.createElement('span');b.textContent=String(timings[key]||'—').slice(0,5);
+    row.append(a,b);homePrayer.append(row);
+   });
+  }
+  if(homeOccasion)homeOccasion.textContent=holidays&&holidays.length?'مناسبت امروز: '+holidays.join('، '):'مناسبت ویژه‌ای برای امروز در دادهٔ تقویم ثبت نشده است.';
+ }
  const occasionBox=$('calendarOccasions');
  if(occasionBox){
   occasionBox.innerHTML='';
@@ -1012,7 +1033,10 @@ async function getPrayerTimesForDate(date,options={}){
  if(!force){
   const cached=localStorage.getItem(key);
   if(cached){
-   try{const item=JSON.parse(cached);renderPrayerTimes(item.timings,true,date,item.holidays||[]);return}catch(e){}
+   try{
+    const item=JSON.parse(cached);
+    if(Date.now()-(item.savedAt||0)<365*24*60*60*1000){renderPrayerTimes(item.timings,true,date,item.holidays||[]);return}
+   }catch(e){}
   }
  }
  $('prayerResult').textContent='در حال دریافت اوقات شرعی تاریخ انتخاب‌شده...';
