@@ -500,7 +500,10 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  <div class="panel">
   <h3>🕌 تنظیمات اوقات شرعی</h3>
   <p class="small">روش مکان‌یابی: تشخیص خودکار GPS؛ در صورت ندادن دسترسی یا خطا، شهر و کشور را دستی وارد کن.</p>
-  <button class="btn" type="button" onclick="detectPrayerLocation()">📍 تشخیص خودکار مکان با GPS</button>
+  <div class="row">
+   <button class="btn" type="button" onclick="detectPrayerLocation()">📍 تشخیص خودکار مکان با GPS</button>
+   <button class="btn secondary" type="button" onclick="useManualPrayerLocation()">انتخاب دستی شهر</button>
+  </div>
   <div id="prayerLocationStatus" class="small" aria-live="polite">برای شروع، مکان را با GPS تشخیص بده یا شهر را دستی وارد کن.</div>
   <label>شهر (قابل ویرایش دستی)</label><input id="prayerCity" class="field" placeholder="مثلاً Hamburg یا Tehran">
   <label>کشور</label><input id="prayerCountry" class="field" placeholder="مثلاً Germany یا Iran">
@@ -1316,7 +1319,7 @@ restoreAdhanFile();
   getPrayerTimes();
  }
  loadAppSettings();
- restoreAdhanFile();
+
 })();
 
 let lastPrayerRefreshDate='';
