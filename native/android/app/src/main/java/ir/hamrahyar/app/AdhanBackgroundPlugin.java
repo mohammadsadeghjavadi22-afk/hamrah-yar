@@ -47,6 +47,8 @@ public class AdhanBackgroundPlugin extends Plugin {
             JSONArray selected = call.getArray("selected");
             if (!enabled) {
                 AdhanAlarmScheduler.cancelAll(getContext());
+                getContext().getSharedPreferences("hamrah_yar_adhan", android.content.Context.MODE_PRIVATE)
+                        .edit().putBoolean("enabled", false).apply();
                 call.resolve();
                 return;
             }
