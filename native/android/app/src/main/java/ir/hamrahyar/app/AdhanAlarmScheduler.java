@@ -14,9 +14,9 @@ public final class AdhanAlarmScheduler {
     private static final String[] KEYS = {"Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"};
     private AdhanAlarmScheduler() {}
 
-    public static void saveAndSchedule(Context context, JSONObject times, JSONArray selected) throws Exception {
+    public static void saveAndSchedule(Context context, JSONObject times, JSONArray selected, int volume) throws Exception {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                .putString("times", times.toString()).putString("selected", selected.toString()).putBoolean("enabled", true).apply();
+                 .putString("times", times.toString()).putString("selected", selected.toString()).putInt("volume", Math.max(0, Math.min(100, volume))).putBoolean("enabled", true).apply();
         cancelAll(context);
         for (int i = 0; i < selected.length(); i++) {
             String key = selected.getString(i);
