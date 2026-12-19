@@ -1,0 +1,78 @@
+package ir.hamrahyar.app;
+
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.Settings;
+import android.util.Base64;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.json.JSONObject;
+import org.json.JSONArray;
+import android.app.AlarmManager;
+
+@CapacitorPlugin(name = "AdhanBackground")
+public class AdhanBackgroundPlugin extends Plugin {
+    @PluginMethod
+    public void saveAudio(PluginCall call) {
+        String data = call.getString("base64");
+        if (data == null || data.isEmpty()) {
+            call.reject("محتوای فایل اذان ارسال نشده است.");
+            return;
+        }
+        try {
+            byte[] bytes = Base64.decode(data, Base64.DEFAULT);
+            File file = new File(getContext().getFilesDir(), "selected-adhan-audio");
+            try (FileOutputStream stream = new FileOutputStream(file)) {
+                stream.write(bytes);
+                stream.flush();
+            }
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("ذخیره فایل اذان ناموفق بود.", e);
+        }
+    }
+
+    @PluginMethod
+    public void scheduleAlarms(PluginCall call) {
+        try {
+            boolean enabled = call.getBoolean("enabled", false);
+            JSONObject times = call.getObject("times");
+            JSONArray selected = call.getArray("selected");
+            if (!enabled) {
+                AdhanAlarmScheduler.cancelAll(getContext());
+                call.resolve();
+                return;
+            }
+            if (times == null || selected == null) {
+                call.reject("زمان‌ها یا انتخاب اذان‌ها ارسال نشده‌اند.");
+                return;
+            }
+            AlarmManager manager = (AlarmManager) getContext().getSystemService(android.content.Context.ALARM_SERVICE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !manager.canScheduleExactAlarms()) {
+                call.reject("برای زمان‌بندی دقیق اذان، اجازهٔ Alarm & reminders را فعال کن.");
+                return;
+            }
+            AdhanAlarmScheduler.saveAndSchedule(getContext(), times, selected);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("زمان‌بندی اذان ناموفق بود.", e);
+        }
+    }
+
+    @PluginMethod
+    public void openExactAlarmSettings(PluginCall call) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                    Uri.parse("package:" + getContext().getPackageName()));
+            getContext().startActivity(intent);
+        }
+        call.resolve();
+    }
+}
