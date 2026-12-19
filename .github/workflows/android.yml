@@ -75,7 +75,7 @@ jobs:
                       </intent-filter>
                   </receiver>
           """
-          s = s.replace("</application>", additions + "\\n    </application>", 1)
+          s = s.replace("</application>", additions + "\n    </application>", 1)
           p.write_text(s)
           PY
 
