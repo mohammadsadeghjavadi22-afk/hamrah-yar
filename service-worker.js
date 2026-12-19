@@ -26,7 +26,7 @@ self.addEventListener("fetch", event => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
     if (cached) {
-      if (isSameOrigin && /\\/(quran|assets)\\//.test(url.pathname)) {
+      if (isSameOrigin && (url.pathname.includes('/quran/') || url.pathname.includes('/assets/'))) {
         event.waitUntil(fetch(request).then(response => {
           if (response.ok) return cache.put(request, response.clone());
         }).catch(() => {}));
@@ -35,7 +35,7 @@ self.addEventListener("fetch", event => {
     }
     try {
       const response = await fetch(request);
-      if (response.ok && isSameOrigin && (request.mode === "navigate" || /\\/(quran|assets)\\//.test(url.pathname))) {
+      if (response.ok && isSameOrigin && (request.mode === "navigate" || (url.pathname.includes('/quran/') || url.pathname.includes('/assets/')))) {
         await cache.put(request, response.clone());
       }
       return response;
