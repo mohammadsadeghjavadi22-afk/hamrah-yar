@@ -61,7 +61,8 @@ public class AdhanBackgroundPlugin extends Plugin {
                 call.reject("برای زمان‌بندی دقیق اذان، اجازهٔ Alarm & reminders را فعال کن.");
                 return;
             }
-            AdhanAlarmScheduler.saveAndSchedule(getContext(), times, selected);
+            int volume = call.getInt("volume", 80);
+            AdhanAlarmScheduler.saveAndSchedule(getContext(), times, selected, volume);
             call.resolve();
         } catch (Exception e) {
             call.reject("زمان‌بندی اذان ناموفق بود.", e);
