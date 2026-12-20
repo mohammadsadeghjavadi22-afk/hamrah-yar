@@ -54,6 +54,7 @@ object AdhanScheduler {
     }
 
     fun restore(context: Context) {
+        cancelAll(context)
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val times = prefs.getString("times", "").orEmpty().split(";").mapNotNull {
             val p = it.split("=", limit = 2); if (p.size == 2) p[0] to p[1] else null
