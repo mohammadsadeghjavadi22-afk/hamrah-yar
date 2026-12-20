@@ -10,6 +10,7 @@ public class AdhanBootReceiver extends BroadcastReceiver {
         if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction()) ||
             "android.intent.action.MY_PACKAGE_REPLACED".equals(intent.getAction())) {
             AdhanAlarmScheduler.restore(context);
+            CalendarReminderScheduler.restore(context);
         }
     }
 }
