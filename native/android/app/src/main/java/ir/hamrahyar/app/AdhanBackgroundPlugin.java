@@ -41,6 +41,14 @@ public class AdhanBackgroundPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void hasSavedAudio(PluginCall call) {
+        File file = new File(getContext().getFilesDir(), "selected-adhan-audio");
+        JSObject result = new JSObject();
+        result.put("available", file.exists() && file.length() > 0);
+        call.resolve(result);
+    }
+
+    @PluginMethod
     public void stopAdhanPlayback(PluginCall call) {
         try {
             Intent service = new Intent(getContext(), AdhanPlaybackService.class);
