@@ -70,6 +70,21 @@ public class AdhanBackgroundPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void scheduleCalendarReminders(PluginCall call) {
+        try {
+            JSONArray reminders = call.getArray("reminders");
+            if (reminders == null) {
+                call.reject("فهرست یادآوری‌ها ارسال نشده است.");
+                return;
+            }
+            CalendarReminderScheduler.saveAndSchedule(getContext(), reminders);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("ثبت یادآوری‌های تقویم ناموفق بود.", e);
+        }
+    }
+
+    @PluginMethod
     public void openExactAlarmSettings(PluginCall call) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
