@@ -4,7 +4,7 @@
   "private": true,
   "description": "همراه‌یار؛ راهی آسان برای انجام کارها",
   "scripts": {
-    "build": "rm -rf www && mkdir -p www && cp index.html www/index.html && cp manifest.json www/manifest.json && cp service-worker.js www/service-worker.js && cp -R quran www/quran"
+    "build": "rm -rf www && mkdir -p www && cp index.html www/index.html && cp manifest.json www/manifest.json && cp service-worker.js www/service-worker.js && cp -R quran www/quran && mkdir -p www/assets && cp -R assets/. www/assets/"
   },
   "dependencies": {
     "@capacitor/core": "^7.4.3",
