@@ -17,7 +17,7 @@ import org.json.JSONObject;
 import org.json.JSONArray;
 import android.app.AlarmManager;
 
-@CapacitorPlugin(name = "AdhanBackground")
+@CapacitorPlugin(name = "AdhanBackground", permissions = { @com.getcapacitor.annotation.Permission(alias = "notifications", strings = { android.Manifest.permission.POST_NOTIFICATIONS }) })
 public class AdhanBackgroundPlugin extends Plugin {
     @PluginMethod
     public void saveAudio(PluginCall call) {
@@ -67,6 +67,21 @@ public class AdhanBackgroundPlugin extends Plugin {
         } catch (Exception e) {
             call.reject("زمان‌بندی اذان ناموفق بود.", e);
         }
+    }
+
+    @PluginMethod
+    public void requestCalendarNotificationPermission(PluginCall call) {
+        if (Build.VERSION.SDK_INT >= 33 && !hasPermission("notifications")) {
+            requestPermissionForAlias("notifications", call, "calendarNotificationPermissionCallback");
+        } else {
+            call.resolve();
+        }
+    }
+
+    @com.getcapacitor.annotation.PermissionCallback
+    private void calendarNotificationPermissionCallback(PluginCall call) {
+        if (Build.VERSION.SDK_INT < 33 || hasPermission("notifications")) call.resolve();
+        else call.reject("اجازهٔ اعلان‌ها داده نشد.");
     }
 
     @PluginMethod
