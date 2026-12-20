@@ -1,97 +1,37 @@
-name: Build HamrahYar Android
+name: Build HamrahYar Native Android
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - main
-      - 'feature/**'
+      - 'rewrite/**'
   pull_request:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Get source
+      - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Setup Java
+      - name: Setup JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
-
-      - name: Install packages
-        run: npm install
-
-      - name: Build web app
-        run: npm run build
-
-      - name: Check embedded JavaScript syntax
-        run: |
-          node - <<'NODE'
-          const fs = require('fs');
-          const html = fs.readFileSync('www/index.html', 'utf8');
-          const scripts = html.split('<script>').slice(1).map(block => block.split('</script>')[0]);
-          fs.writeFileSync('/tmp/hamrah-yar-inline.js', scripts.join(''));
-          NODE
-          node --check /tmp/hamrah-yar-inline.js
-
-      - name: Create Android project
-        run: npx cap add android
-
-      - name: Sync Android
-        run: npx cap sync android
-
-      - name: Install native Android adhan service
-        run: |
-          mkdir -p android/app/src/main/java/ir/hamrahyar/app
-          cp native/android/app/src/main/java/ir/hamrahyar/app/*.java android/app/src/main/java/ir/hamrahyar/app/
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("android/app/src/main/AndroidManifest.xml")
-          s = p.read_text()
-          permissions = """<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-              <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-              <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-              <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-          <uses-permission android:name="android.permission.WAKE_LOCK" />
-              """
-          s = s.replace("<application", permissions + "<application", 1)
-          additions = """
-                  <service android:name=".AdhanPlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
-                  <receiver android:name=".AdhanAlarmReceiver" android:exported="false" />
-                  <receiver android:name=".CalendarReminderReceiver" android:exported="false" />
-                  <receiver android:name=".AdhanBootReceiver" android:enabled="true" android:exported="true">
-                      <intent-filter>
-                          <action android:name="android.intent.action.BOOT_COMPLETED" />
-                          <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                      </intent-filter>
-                  </receiver>
-          """
-          s = s.replace("</application>", additions + "\n    </application>", 1)
-          p.write_text(s)
-          PY
-
-      - name: Build APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Save APK
+          java-version: '21'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build native Kotlin Android APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: HamrahYar-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: HamrahYar-Kotlin-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
