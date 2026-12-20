@@ -1,4 +1,4 @@
-const CACHE_NAME = "hamrah-yar-v3";
+const CACHE_NAME = "hamrah-yar-v4";
 const CORE_FILES = ["./", "./index.html", "./manifest.json", "./quran/surahs.json", "./quran/translations.json", "./quran/reciters.json"];
 
 self.addEventListener("install", event => {
