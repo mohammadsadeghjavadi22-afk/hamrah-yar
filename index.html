@@ -745,7 +745,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
    <label><input type="checkbox" class="adhanPrayer" value="Isha" checked> اذان عشا</label>
   </div>
   <button class="btn secondary" type="button" onclick="requestAdhanExactAlarmPermission()">فعال‌سازی مجوز زمان‌بندی دقیق اندروید</button>
-  <p class="small">برای پخش کامل پس از بسته‌شدن برنامه، نسخهٔ اندروید به مجوز Alarm & reminders نیاز دارد. بعضی سازندگان گوشی ممکن است محدودیت باتری جداگانه داشته باشند.</p>
+  <p class="small">برای پخش اذان با صفحهٔ خاموش، فایل صوتی باید روی دستگاه ذخیره شده باشد و اجازهٔ «اعلان‌ها» و «هشدارها و یادآورها» فعال باشد. این مجوزها برای نمایش وضعیت پخش و اجرای اذان در ساعت تعیین‌شده استفاده می‌شوند. هنگام خاموشی کامل گوشی، پخش ممکن نیست؛ پس از روشن‌شدن، زمان‌بندی بازیابی می‌شود.</p>
  </div>
 
  <div class="panel">
@@ -1210,10 +1210,20 @@ async function scheduleBackgroundAdhan(timings){
   console.warn('Native adhan schedule failed',error);
  }
 }
-function requestAdhanExactAlarmPermission(){
+async function requestAdhanExactAlarmPermission(){
  const plugin=window.Capacitor?.Plugins?.AdhanBackground;
- if(plugin)plugin.openExactAlarmSettings();
- else alert('این گزینه فقط در نسخهٔ اندروید در دسترس است.');
+ if(!plugin){alert('این گزینه فقط در نسخهٔ اندروید در دسترس است.');return}
+ try{
+  await plugin.requestCalendarNotificationPermission();
+  const state=await plugin.canScheduleExactAlarms();
+  if(!state?.allowed){
+   $('adhanAudioStatus').textContent='در صفحه تنظیمات اندروید، اجازه «هشدارها و یادآورها» را فعال کن؛ سپس به همراه‌یار برگرد.';
+   await plugin.openExactAlarmSettings();
+   return;
+  }
+  if(prayerTimesData)await scheduleBackgroundAdhan(prayerTimesData);
+  $('adhanAudioStatus').textContent='اجازه اعلان و زمان‌بندی دقیق بررسی شد. پخش پس‌زمینه آمادهٔ زمان‌بندی است.';
+ }catch(error){$('adhanAudioStatus').textContent='فعال‌سازی کامل نشد: '+(error?.message||error)}
 }
 async function saveAdhanFile(file){
  const db=await openAdhanDatabase();
