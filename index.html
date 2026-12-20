@@ -728,7 +728,6 @@ body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3f
  <h3>⚙ تنظیمات همراه‌یار</h3>
 
  <details class="settings-group"><summary>🕌 تنظیمات اوقات شرعی</summary><div class="panel">
-  <h3>🕌 تنظیمات اوقات شرعی</h3>
   <p class="small">روش مکان‌یابی: تشخیص خودکار GPS؛ در صورت ندادن دسترسی یا خطا، شهر و کشور را دستی وارد کن.</p>
   <div class="row">
    <button class="btn" type="button" onclick="detectPrayerLocation()">📍 تشخیص خودکار مکان با GPS</button>
@@ -748,7 +747,6 @@ body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3f
  </div></details>
 
  <details class="settings-group"><summary>🔊 تنظیمات پخش اذان</summary><div class="panel">
-  <h3>🔊 تنظیمات پخش اذان</h3>
   <label>پخش خودکار هنگام باز بودن برنامه</label>
   <select id="adhanAuto" class="field">
    <option value="off">خاموش</option>
@@ -782,26 +780,22 @@ body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3f
  </div></details>
 
  <details class="settings-group"><summary>🎨 ظاهر برنامه</summary><div class="panel">
-  <h3>🎨 ظاهر برنامه</h3>
   <p>پوسته تیره و طراحی یکپارچه همراه‌یار فعال است.</p>
   <p class="small">نام برنامه: همراه‌یار | زبان: فارسی</p>
  </div></details>
 
  <details class="settings-group"><summary>🎨 ظاهر و دسترس‌پذیری</summary><div class="panel">
-  <h3>🎨 ظاهر و دسترس‌پذیری</h3>
   <label>پوسته</label><select id="appTheme" class="field" onchange="applyAppSettings()"><option value="dark">تیره</option><option value="light">روشن</option></select>
   <label>اندازه نوشته</label><input id="appFontSize" class="field" type="range" min="13" max="20" value="16" oninput="applyAppSettings()">
   <label><input id="appSound" type="checkbox" checked onchange="saveAppSettings()"> صدای هشدارها فعال باشد</label>
  </div></details>
  <details class="settings-group"><summary>🗂 پشتیبان‌گیری و حریم خصوصی</summary><div class="panel">
-  <h3>🗂 پشتیبان‌گیری و حریم خصوصی</h3>
   <button class="btn" onclick="exportAppData()">خروجی پشتیبان اطلاعات</button>
   <label>بازیابی فایل پشتیبان</label><input id="importAppDataFile" class="field" type="file" accept="application/json,.json">
   <button class="btn secondary" onclick="importAppData()">بازیابی اطلاعات</button>
   <p class="small">اطلاعات روی همین دستگاه ذخیره می‌شوند. فایل پشتیبان را در جای امن نگه‌دار و با دیگران به اشتراک نگذار.</p>
  </div></details>
  <details class="settings-group"><summary>ℹ️ درباره برنامه</summary><div class="panel">
-  <h3>ℹ️ درباره برنامه</h3>
   <p>همراه‌یار — همراه تو، در تمام لحظه‌های زندگی</p>
   <p class="small">نسخه وب/Capacitor. برخی قابلیت‌های پس‌زمینه، بلوتوث، Wi‑Fi Direct و اعلان پایدار به ماژول بومی اندروید نیاز دارند.</p>
  </div></details>
@@ -811,10 +805,11 @@ body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3f
  </div>
 
  <details class="settings-group"><summary>🧹 مدیریت اطلاعات</summary><div class="panel">
-  <h3>🧹 مدیریت اطلاعات</h3>
   <button class="btn secondary" onclick="clearAppData()">پاک‌کردن همه اطلاعات برنامه</button>
   <p class="small">این کار یادداشت‌ها، کارها و اطلاعات ذخیره‌شده را حذف می‌کند.</p>
  </div></details>
+ <div class="joavadi-credit" aria-label="طراحی و توسعه توسط جوادی"><div class="joavadi-mark" aria-hidden="true">J</div><div class="joavadi-copy"><strong>JOAVADI</strong><span>طراحی و توسعهٔ همراه‌یار</span></div></div>
+
 </section>
 
 
@@ -1408,6 +1403,8 @@ let prayerTimesData=null,prayerTimer=null;
 function prayerCacheKey(dateStr){return 'hy_prayer_cache_'+$('prayerCity').value.trim().toLowerCase()+'_'+$('prayerCountry').value.trim().toLowerCase()+'_'+dateStr+'_'+$('prayerMethod').value}
 async function detectPrayerLocation(){
  const status=$('prayerLocationStatus');
+ const nativePlugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(nativePlugin?.requestLocationPermission){try{await nativePlugin.requestLocationPermission()}catch(e){status.textContent='اجازهٔ مکان داده نشد؛ برای اوقات شرعی می‌توانی شهر را دستی انتخاب کنی.';return}}
  if(!navigator.geolocation){status.textContent='GPS در این محیط پشتیبانی نمی‌شود؛ شهر را دستی وارد کن.';return}
  status.textContent='در حال دریافت موقعیت مکانی...';
  navigator.geolocation.getCurrentPosition(async position=>{
@@ -1959,7 +1956,7 @@ async function startFirstRunPermissions(){
  const status=$('hyFirstRunStatus'),plugin=window.Capacitor?.Plugins?.AdhanBackground;
  try{
   status.textContent='۱ از ۳: درخواست دسترسی مکان برای تشخیص شهر...';
-  if(plugin?.requestLocationPermission)await plugin.requestLocationPermission();
+  if(plugin?.requestLocationPermission){try{await plugin.requestLocationPermission()}catch(locationError){status.textContent='اجازهٔ مکان داده نشد؛ می‌توانی شهر را دستی انتخاب کنی. ادامهٔ دسترسی‌ها بررسی می‌شود.';}}
   if(navigator.geolocation)await new Promise(resolve=>navigator.geolocation.getCurrentPosition(async pos=>{
    try{
     const url='https://geocoding-api.open-meteo.com/v1/reverse?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&language=en&format=json';
@@ -1969,14 +1966,15 @@ async function startFirstRunPermissions(){
    }catch(e){} resolve();
   },()=>resolve(),{enableHighAccuracy:false,timeout:12000,maximumAge:300000}));
   status.textContent='۲ از ۳: بررسی اجازهٔ اعلان‌ها...';
-  if(plugin?.requestCalendarNotificationPermission)await plugin.requestCalendarNotificationPermission();
-  else if('Notification'in window&&Notification.permission==='default')await Notification.requestPermission();
+  if(plugin?.requestCalendarNotificationPermission){try{await plugin.requestCalendarNotificationPermission()}catch(notificationError){status.textContent='اجازهٔ اعلان داده نشد؛ می‌توانی بعداً از تنظیمات گوشی فعالش کنی.';}}
+  else if('Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
   status.textContent='۳ از ۳: بررسی هشدارهای دقیق...';
   if(plugin?.canScheduleExactAlarms){const alarm=await plugin.canScheduleExactAlarms();if(!alarm?.allowed){status.textContent='صفحهٔ تنظیم هشدار دقیق باز می‌شود. اجازه را برای همراه‌یار فعال کن و به برنامه برگرد.';if(plugin.openExactAlarmSettings)await plugin.openExactAlarmSettings();return;}}
   localStorage.setItem('hy_first_run_permissions_done','1');$('hyFirstRun').style.display='none';
  }catch(error){status.textContent='برخی دسترسی‌ها داده نشدند یا قابل درخواست نبودند. از تنظیمات برنامه دوباره تلاش کن. '+(error?.message||'');}
 }
 function skipFirstRunPermissions(){localStorage.setItem('hy_first_run_permissions_skipped','1');$('hyFirstRun').style.display='none';}
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible')return;const plugin=window.Capacitor?.Plugins?.AdhanBackground;if(plugin?.canScheduleExactAlarms&&localStorage.getItem('hy_first_run_permissions_skipped')!=='1'){try{const a=await plugin.canScheduleExactAlarms();if(a?.allowed){localStorage.setItem('hy_first_run_permissions_done','1');$('hyFirstRun').style.display='none';}}catch(e){}}});
 function maybeShowFirstRun(){if(!localStorage.getItem('hy_first_run_permissions_done')&&!localStorage.getItem('hy_first_run_permissions_skipped'))$('hyFirstRun').style.display='flex';}
 
 /* بازیابی تنظیمات */
