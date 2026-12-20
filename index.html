@@ -846,6 +846,7 @@ async function refreshMafatihDownloadStatus(){
   else if(s.state==='successful')box.textContent='دانلود کامل شد؛ نسخهٔ آفلاین آمادهٔ مطالعه است.';
   else if(s.state==='failed')box.textContent='دانلود ناموفق بود. دوباره تلاش کن.';
   if(['successful','failed','not_started'].includes(s.state)&&mafatihPollTimer){clearInterval(mafatihPollTimer);mafatihPollTimer=null}
+  else if(['pending','running','paused'].includes(s.state)&&!mafatihPollTimer){mafatihPollTimer=setInterval(refreshMafatihDownloadStatus,1800)}
  }catch(e){box.textContent='دریافت وضعیت دانلود ناموفق بود.';console.warn('Mafatih status failed',e)}
 }
 async function downloadMafatihOffline(){
@@ -864,6 +865,9 @@ async function openMafatihOffline(){
  if(!plugin?.openDownloaded){alert('بازکردن فایل آفلاین در نسخهٔ اندروید در دسترس است.');return}
  try{await plugin.openDownloaded()}catch(e){alert(e?.message||'ابتدا فایل مفاتیح را دانلود کن.')}
 }
+
+// بازیابی خودکار وضعیت دانلود مفاتیح پس از بازشدن دوبارهٔ برنامه
+refreshMafatihDownloadStatus();
 
 function openPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
