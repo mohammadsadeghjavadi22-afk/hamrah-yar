@@ -1277,6 +1277,23 @@ function formatPrayerDate(date){
  const d=String(date.getDate()).padStart(2,'0'),m=String(date.getMonth()+1).padStart(2,'0'),y=date.getFullYear();
  return d+'-'+m+'-'+y;
 }
+function persianOccasionLabel(value){
+ const raw=String(value||'').trim(),s=raw.toLowerCase().replace(/[’ʻ]/g,"'");
+ const labels=[
+  [/ashura|10 muharram/,'عاشورای حسینی'],
+  [/1 muharram|islamic new year|new hijri year/,'آغاز سال هجری قمری'],
+  [/mawlid|milad|12 rabi/,'میلاد پیامبر اکرم (ص)'],
+  [/isra.*miraj|27 rajab/,'مبعث پیامبر اکرم (ص)'],
+  [/mid.?sha.?ban|15 sha.?ban/,'ولادت حضرت مهدی (عج)'],
+  [/ramadan begins|1 ramadan|start of ramadan/,'آغاز ماه مبارک رمضان'],
+  [/laylat al.?qadr|night of power|27 ramadan/,'شب قدر'],
+  [/eid al.?fitr|1 shawwal/,'عید سعید فطر'],
+  [/day of arafah|9 dhul.?hijjah/,'روز عرفه'],
+  [/eid al.?adha|10 dhul.?hijjah/,'عید سعید قربان']
+ ];
+ for(const [pattern,label] of labels)if(pattern.test(s))return label;
+ return raw;
+}
 function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
  const isToday=date.toDateString()===new Date().toDateString();
  if(isToday)prayerTimesData=timings;
@@ -1303,13 +1320,13 @@ function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
     row.append(a,b);homePrayer.append(row);
    });
   }
-  if(homeOccasion)homeOccasion.textContent=holidays&&holidays.length?'مناسبت امروز: '+holidays.join('، '):'مناسبت ویژه‌ای برای امروز در دادهٔ تقویم ثبت نشده است.';
+  if(homeOccasion)homeOccasion.textContent=holidays&&holidays.length?'مناسبت امروز: '+holidays.map(persianOccasionLabel).join('، '):'مناسبت ویژه‌ای برای امروز در دادهٔ تقویم ثبت نشده است.';
  }
  const occasionBox=$('calendarOccasions');
  if(occasionBox){
   occasionBox.innerHTML='';
   if(holidays&&holidays.length){
-   holidays.forEach(name=>{const row=document.createElement('div');row.className='entry';row.textContent='📌 '+name;occasionBox.append(row)});
+   holidays.forEach(name=>{const row=document.createElement('div');row.className='entry';row.textContent='📌 '+persianOccasionLabel(name);occasionBox.append(row)});
   }else occasionBox.textContent='برای این تاریخ، مناسبتی از سرویس تقویم دریافت نشد.';
  }
  if(isToday){startPrayerCountdown();scheduleBackgroundAdhan(timings);}
@@ -1777,6 +1794,7 @@ restoreAdhanFile();
   $('prayerSetupMethod').value=method;
  }else if(city && country){
   $('prayerCityTitle').textContent=city;
+  if($('homePrayerCity'))$('homePrayerCity').textContent=city+' ▾';
   loadCachedPrayerTimes();
   getPrayerTimes();
  }
