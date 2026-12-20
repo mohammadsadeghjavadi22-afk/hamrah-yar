@@ -45,8 +45,17 @@ private fun HamrahYarApp() {
     var audioUri by remember { mutableStateOf(prefs.getString("selected_uri", null)) }
     val defaultTimes = remember { linkedMapOf("Fajr" to "05:00", "Dhuhr" to "12:15", "Asr" to "15:30", "Maghrib" to "17:45", "Isha" to "19:00") }
     val schedulePrefs = remember { context.getSharedPreferences("adhan_schedule", android.content.Context.MODE_PRIVATE) }
-    var times by remember { mutableStateOf(defaultTimes.toMap().toMutableMap()) }
-    var enabled by remember { mutableStateOf(setOf("Fajr", "Dhuhr", "Maghrib")) }
+    var times by remember {
+        mutableStateOf(
+            schedulePrefs.getString("times", "").orEmpty().split(";").mapNotNull { item ->
+                val pair = item.split("=", limit = 2)
+                if (pair.size == 2) pair[0] to pair[1] else null
+            }.takeIf { it.isNotEmpty() }?.toMap()?.toMutableMap() ?: defaultTimes.toMutableMap()
+        )
+    }
+    var enabled by remember {
+        mutableStateOf(schedulePrefs.getStringSet("selected", setOf("Fajr", "Dhuhr", "Maghrib"))?.toSet() ?: setOf("Fajr", "Dhuhr", "Maghrib"))
+    }
     var status by remember { mutableStateOf("برای فعال‌سازی، زمان‌ها و صدای اذان را تنظیم کن.") }
     val audioPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) {
