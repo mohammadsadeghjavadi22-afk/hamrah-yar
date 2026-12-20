@@ -323,6 +323,12 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
 .adhan-player .player-status{margin:20px 0 4px;padding:12px;border:1px solid #b58c49;border-radius:16px;color:#f5d995;background:#ffffff08;font-size:12px}
 .adhan-player .btn{background:linear-gradient(135deg,#bd9449,#8a652c);color:#102b32}
 .adhan-settings-open{width:100%;margin-top:12px}
+.adhan-prayer-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:18px 0 12px}
+.adhan-prayer-choice{min-width:0;padding:10px 3px;border:1px solid #8a7047;border-radius:13px;background:linear-gradient(145deg,#102d37,#071c28);color:#e9d39c;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.adhan-prayer-choice[aria-pressed="true"]{background:linear-gradient(145deg,#d9b45e,#88632c);color:#10232b;box-shadow:0 0 18px #e6bd6855}
+.adhan-player-stop{width:100%;margin:12px 0 4px!important;border:1px solid #b94a51!important;background:linear-gradient(135deg,#b92e3b,#741e2c)!important;color:#fff!important;font-weight:800}
+.adhan-player .player-prayer-time{display:inline-block;margin:0 0 12px;color:#ffe4a8;font-size:13px}
+@media(max-width:390px){.adhan-prayer-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.adhan-prayer-choice{font-size:10px}}
 </style>
 </head>
 
@@ -801,8 +807,17 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
   <div class="adhan-player-kicker">همراه‌یار · لحظه‌ای برای آرامش</div>
   <h2>پخش اذان</h2>
   <div class="adhan-player-city" id="adhanPlayerCity">مکان انتخاب‌شده</div>
+  <div class="adhan-prayer-picker" role="group" aria-label="انتخاب نماز">
+   <button type="button" class="adhan-prayer-choice" data-prayer="Fajr" aria-pressed="true" onclick="setAdhanPlayerPrayer('Fajr')">صبح</button>
+   <button type="button" class="adhan-prayer-choice" data-prayer="Dhuhr" aria-pressed="false" onclick="setAdhanPlayerPrayer('Dhuhr')">ظهر</button>
+   <button type="button" class="adhan-prayer-choice" data-prayer="Asr" aria-pressed="false" onclick="setAdhanPlayerPrayer('Asr')">عصر</button>
+   <button type="button" class="adhan-prayer-choice" data-prayer="Maghrib" aria-pressed="false" onclick="setAdhanPlayerPrayer('Maghrib')">مغرب</button>
+   <button type="button" class="adhan-prayer-choice" data-prayer="Isha" aria-pressed="false" onclick="setAdhanPlayerPrayer('Isha')">عشاء</button>
+  </div>
   <div class="adhan-player-prayer" id="adhanPlayerPrayer">اذان صبح</div>
+  <div class="player-prayer-time" id="adhanPlayerPrayerTime">زمان اذان: --:--</div>
   <button class="adhan-player-main" id="adhanPlayerToggle" onclick="toggleAdhanPlayer()" aria-label="پخش یا مکث اذان">▶</button>
+  <button class="btn adhan-player-stop" type="button" onclick="stopAdhanPlayer()">■ قطع اذان</button>
   <div class="player-times"><span id="adhanPlayerCurrent">00:00</span><span id="adhanPlayerDuration">00:00</span></div>
   <input id="adhanPlayerSeek" type="range" min="0" max="1000" value="0" oninput="seekAdhanPlayer(this.value)" aria-label="موقعیت پخش">
   <div class="player-audio-name" id="adhanPlayerAudioName">فایل صوتی اذان انتخاب نشده است</div>
@@ -931,6 +946,10 @@ function openPage(id,btn){
  if(id==='calendar'){renderCalendar();getPrayerTimesForDate(selectedCalendarDate)}
  if(id==='gold'){renderGold();loadGlobalMarkets()}
  if(id==='prayer')loadCachedPrayerTimes();
+ if(id==='adhanPlayer'){
+  const saved=localStorage.getItem('hy_adhan_player_prayer')||'Fajr';
+  setAdhanPlayerPrayer(saved);
+ }
 }
 
 function searchTools(){
@@ -1294,7 +1313,23 @@ $('adhanVolume').addEventListener('input',()=>{
 });
 
 function formatAdhanPlayerTime(value){if(!Number.isFinite(value))return '00:00';const n=Math.max(0,Math.floor(value));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-function toggleAdhanPlayer(){const audio=$('adhanAudio');if(!audio?.src){$('adhanPlayerStatus').textContent='ابتدا از تنظیمات، فایل صوتی اذان را انتخاب کن.';return}if(audio.paused)audio.play().catch(()=>{$('adhanPlayerStatus').textContent='پخش فایل ممکن نشد؛ فایل صوتی را بررسی کن.'});else audio.pause()}
+function setAdhanPlayerPrayer(key){
+ const labels={Fajr:'اذان صبح',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشاء'};
+ if(!Object.prototype.hasOwnProperty.call(labels,key))return;
+ localStorage.setItem('hy_adhan_player_prayer',key);
+ $('adhanPlayerPrayer').textContent=labels[key];
+ const time=prayerTimesData?.[key];
+ $('adhanPlayerPrayerTime').textContent='زمان اذان: '+(time?String(time).slice(0,5):'از اوقات شرعی دریافت می‌شود');
+ document.querySelectorAll('.adhan-prayer-choice').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.prayer===key)));
+ updateAdhanPlayer();
+}
+function stopAdhanPlayer(){
+ stopAdhan();
+ $('adhanPlayerStatus').textContent='اذان متوقف شد.';
+ updateAdhanPlayer();
+ $('adhanPlayerStatus').textContent='اذان متوقف شد.';
+}
+function toggleAdhanPlayer(){const audio=$('adhanAudio');if(!audio?.src){$('adhanPlayerStatus').textContent='ابتدا فایل صوتی اذان را از تنظیمات انتخاب کن.';return}if(audio.paused)audio.play().catch(()=>{$('adhanPlayerStatus').textContent='پخش فایل ممکن نشد؛ فایل صوتی را بررسی کن.'});else audio.pause()}
 function seekAdhanPlayer(value){const a=$('adhanAudio');if(a?.duration)$('adhanAudio').currentTime=(Number(value)/1000)*a.duration}
 function setAdhanPlayerVolume(value){$('adhanVolume').value=value;$('adhanAudio').volume=Number(value)/100;localStorage.setItem('hy_adhan_volume',String(value))}
 function updateAdhanPlayer(){const a=$('adhanAudio');if(!a)return;$('adhanPlayerToggle').textContent=a.paused?'▶':'Ⅱ';$('adhanPlayerCurrent').textContent=formatAdhanPlayerTime(a.currentTime);$('adhanPlayerDuration').textContent=formatAdhanPlayerTime(a.duration);if(Number.isFinite(a.duration)&&a.duration>0)$('adhanPlayerSeek').value=String(Math.round(a.currentTime/a.duration*1000));$('adhanPlayerVolume').value=$('adhanVolume').value;$('adhanPlayerAudioName').textContent=a.src?'فایل صوتی انتخاب‌شدهٔ اذان':'فایل صوتی اذان انتخاب نشده است';$('adhanPlayerCity').textContent=localStorage.getItem('hy_prayer_city')||'مکان انتخاب‌شده';$('adhanPlayerStatus').textContent=$('adhanAuto').value==='on'?'پخش خودکار اذان فعال است.':'پخش خودکار خاموش است؛ از تنظیمات آن را فعال کن.'}
