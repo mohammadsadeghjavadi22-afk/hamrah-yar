@@ -590,8 +590,8 @@ body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3f
    <strong>ذخیرهٔ کامل روی گوشی</strong>
    <p id="mafatihOfflineStatus" class="small">برای دریافت متن و ترجمه، به اینترنت وصل شو و دکمهٔ زیر را بزن.</p>
    <button id="mafatihOfflineDownload" class="btn" style="width:100%" onclick="downloadMafatihTextOffline()">⬇️ دریافت و ذخیرهٔ متن برای استفادهٔ آفلاین</button>
-   <label for="mafatihOfflineSearch" style="display:block;margin-top:14px">جست‌وجو در فهرست</label>
-   <input id="mafatihOfflineSearch" class="field" placeholder="نام دعا، زیارت یا بخش..." oninput="searchMafatihOfflineText()">
+   <label for="mafatihOfflineSearch" style="display:block;margin-top:14px">جست‌وجو در متن عربی و فارسی</label>
+   <input id="mafatihOfflineSearch" class="field" placeholder="عبارت یا بخشی از دعا را بنویس..." oninput="searchMafatihOfflineText()">
    <div id="mafatihOfflineList" style="margin-top:10px"></div>
    <iframe id="mafatihOfflineReader" title="مطالعهٔ آفلاین مفاتیح‌الجنان" style="display:none;width:100%;height:72vh;min-height:520px;margin-top:14px;border:1px solid var(--border);border-radius:14px;background:#fff"></iframe>
    <p class="small" style="margin-top:12px">منبع متن و ترجمه: <a href="https://persianquran.com/dua/mafatih/" target="_blank" rel="noopener">قرآن فارسی (persianquran.com)</a>. بازنشر مطالب با ذکر منبع طبق اعلام وب‌سایت. فایل‌های آفلاین فقط در حافظهٔ خصوصی همین برنامه ذخیره می‌شوند.</p>
@@ -955,7 +955,7 @@ async function refreshMafatihTextStatus(){
   if(s.state==='not_started')box.textContent='هنوز متن تایپی دریافت نشده است.';
   else if(s.state==='preparing')box.textContent='در حال دریافت فهرست مفاتیح...';
   else if(s.state==='downloading')box.textContent='در حال ذخیرهٔ بخش‌ها: '+s.downloadedPages+' از '+s.totalPages;
-  else if(s.state==='complete')box.textContent='ذخیرهٔ بخش‌های دارای صفحهٔ تایپی پایان یافت: '+s.downloadedPages+' از '+s.totalPages+' صفحه. بخش‌های ذخیره‌شده بدون اینترنت قابل مطالعه‌اند.';
+  else if(s.state==='complete')box.textContent='دریافت صفحه‌های تایپیِ فهرست‌شده پایان یافت: '+s.downloadedPages+' از '+s.totalPages+' صفحه. بخش‌های ذخیره‌شده بدون اینترنت قابل مطالعه‌اند.';
   else if(s.state==='failed')box.textContent='دریافت کامل نشد: '+(s.error||'خطای شبکه')+'. دوباره تلاش کن تا بخش‌های باقی‌مانده دریافت شوند.';
   if(button)button.disabled=['preparing','downloading'].includes(s.state);
   if(s.state==='complete'||s.state==='failed'||s.state==='not_started'){
