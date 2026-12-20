@@ -99,7 +99,14 @@ public class MafatihDownloadPlugin extends Plugin {
         return pages;
     }
 
-    private String readText(File file) throws Exception {\n        try (FileInputStream input = new FileInputStream(file); ByteArrayOutputStream output = new ByteArrayOutputStream()) {\n            byte[] buffer = new byte[16384]; int count; while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);\n            return output.toString("UTF-8");\n        }\n    }\n\n    private void saveText(File file, String value) throws Exception {
+    private String readText(File file) throws Exception {
+        try (FileInputStream input = new FileInputStream(file); ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[16384]; int count; while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+            return output.toString("UTF-8");
+        }
+    }
+
+    private void saveText(File file, String value) throws Exception {
         try (FileOutputStream output = new FileOutputStream(file)) {
             output.write(value.getBytes(StandardCharsets.UTF_8));
             output.flush();
@@ -151,8 +158,13 @@ public class MafatihDownloadPlugin extends Plugin {
     @PluginMethod
     public void getTextStatus(PluginCall call) {
         android.content.SharedPreferences prefs = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String state = prefs.getString("state", "not_started");
+        if (("preparing".equals(state) || "downloading".equals(state)) && !downloading) {
+            state = "failed";
+            prefs.edit().putString("state", state).putString("error", "دریافت در اجرای قبلی متوقف شد؛ برای ادامه دوباره تلاش کن.").apply();
+        }
         JSObject result = new JSObject();
-        result.put("state", prefs.getString("state", "not_started"));
+        result.put("state", state);
         result.put("downloadedPages", prefs.getInt("done", 0));
         result.put("totalPages", prefs.getInt("total", 0));
         result.put("error", prefs.getString("error", ""));
@@ -164,7 +176,9 @@ public class MafatihDownloadPlugin extends Plugin {
         try {
             File index = new File(dataDir(), "pages.json");
             if (!index.exists()) {
-                JSObject empty = new JSObject();\n                empty.put("pages", new JSArray());\n                call.resolve(empty);
+                JSObject empty = new JSObject();
+                empty.put("pages", new JSArray());
+                call.resolve(empty);
                 return;
             }
             JSONArray pages = new JSONArray(readText(index));
