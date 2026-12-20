@@ -1,31 +1,42 @@
 {
   "version": 1,
-  "offline": true,
+  "offline": false,
   "reciters": [
     {
       "id": "abdulbasit",
       "name": "عبدالباسط عبدالصمد",
-      "folder": "audio/abdulbasit"
+      "folder": null,
+      "downloadMode": "per-surah",
+      "available": true
     },
     {
       "id": "menshawi",
       "name": "محمد صدیق منشاوی",
-      "folder": "audio/menshawi"
+      "folder": null,
+      "downloadMode": "per-surah",
+      "available": true
     },
     {
       "id": "husary",
       "name": "محمود خلیل حصری",
-      "folder": "audio/husary"
+      "folder": null,
+      "downloadMode": "per-surah",
+      "available": true
     },
     {
       "id": "parhizgar",
       "name": "شهریار پرهیزگار",
-      "folder": "audio/parhizgar"
+      "folder": null,
+      "downloadMode": "per-surah",
+      "available": false
     },
     {
       "id": "mostafa-ismail",
       "name": "مصطفی اسماعیل",
-      "folder": "audio/mostafa-ismail"
+      "folder": null,
+      "downloadMode": "per-surah",
+      "available": false
     }
-  ]
+  ],
+  "source": "AlQuran Cloud CDN"
 }

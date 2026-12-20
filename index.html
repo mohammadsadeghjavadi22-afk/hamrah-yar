@@ -126,6 +126,220 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 .light-mode .field,.light-mode .search,.light-mode .display{background:#fff;color:#241b2d;border-color:#d4c3e8}
 .light-mode nav{background:#fffF;border-color:#d4c3e8}
 .light-mode nav button{color:#63379a}
+
+/* همراه‌یار: طراحی یکپارچه و واکنش‌گرا */
+:root{
+ --bg:#090b14;--surface:#141827;--surface2:#1b2234;--border:#2c3650;
+ --accent:#8b78ed;--light:#c9c2ff;--muted:#aab3c8;--text:#f4f6ff;
+ --shadow:0 16px 38px rgba(0,0,0,.24);
+}
+html{scroll-behavior:smooth}
+body{
+ min-height:100vh;
+ background:
+  radial-gradient(ellipse at 92% -8%,rgba(111,91,204,.25),transparent 38%),
+  radial-gradient(ellipse at 0% 40%,rgba(45,116,143,.10),transparent 34%),var(--bg);
+ color:var(--text);line-height:1.65;
+}
+header{
+ position:relative;overflow:hidden;padding:24px 18px 20px;
+ background:linear-gradient(145deg,#242447 0%,#171c31 52%,#111827 100%);
+ border-bottom:1px solid rgba(180,170,255,.2);
+ box-shadow:0 14px 36px rgba(0,0,0,.25);
+}
+header:after{
+ content:"";position:absolute;width:210px;height:210px;border-radius:50%;
+ left:-80px;top:-125px;border:1px solid rgba(255,255,255,.09);
+ box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 50px rgba(255,255,255,.018);
+ pointer-events:none;
+}
+.brand{font-size:30px;letter-spacing:-.7px;color:#e5e2ff}
+.slogan{font-size:12px;color:#c4c9df}
+.header-info{
+ position:relative;z-index:1;margin:17px 0 13px;padding:17px;
+ border:1px solid rgba(204,195,255,.22);border-radius:22px;
+ background:linear-gradient(125deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+ box-shadow:inset 0 1px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.12);
+ backdrop-filter:blur(12px);
+}
+.header-clock{font-size:34px;letter-spacing:1.2px}
+.header-date,.header-weekday{color:#d7d9f3}
+.header-quote{font-size:13px;line-height:2;color:#f1edff}
+.header-zikr{color:#d3c9ff}
+main{max-width:920px;padding:18px 16px 32px}
+.page{animation:pageIn .22s ease-out}
+@keyframes pageIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+h3{font-size:16px;color:#d0caff;letter-spacing:-.2px}
+.home-intro{font-size:21px;letter-spacing:-.4px}
+.home-subtitle{font-size:12px;color:#aab3c8}
+#homePrayerPanel{
+ position:relative;overflow:hidden;padding:19px;
+ border-color:rgba(151,139,255,.32);
+ background:linear-gradient(135deg,rgba(91,79,159,.28),rgba(24,34,54,.96) 68%);
+}
+#homePrayerPanel:after{
+ content:"";position:absolute;width:130px;height:130px;left:-42px;bottom:-75px;
+ border-radius:50%;border:1px solid rgba(210,205,255,.13);
+ box-shadow:0 0 0 18px rgba(210,205,255,.025),0 0 0 38px rgba(210,205,255,.02);
+ pointer-events:none;
+}
+.section-head{margin-top:25px}
+.section-head h3{font-size:16px}
+.grid{gap:12px}
+.item{
+ min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:3px;padding:15px 8px;border-radius:20px;
+ background:linear-gradient(150deg,#1b2235,#131a29);
+ border:1px solid #303b56;box-shadow:0 8px 20px rgba(0,0,0,.17);
+ transition:transform .18s,border-color .18s,background .18s;
+}
+.item:active{transform:scale(.97)}
+.emoji{
+ display:grid;place-items:center;width:47px;height:47px;margin:0 0 7px;
+ border-radius:16px;background:rgba(155,140,255,.13);
+ filter:none;font-size:25px;
+}
+.item span:last-child{font-size:12px;font-weight:600;color:#e5e8f7}
+.panel{
+ padding:18px;border-radius:21px;border-color:#303a54;
+ background:linear-gradient(145deg,rgba(27,35,54,.97),rgba(18,24,38,.98));
+ box-shadow:var(--shadow);
+}
+.entry{background:#202a40;border:1px solid #35425e;border-radius:15px;padding:14px}
+.field,.search{
+ min-height:46px;padding:12px 14px;border-radius:14px;
+ background:#0f1523;border:1px solid #34415d;color:#f4f6ff;
+ transition:border-color .15s,box-shadow .15s;
+}
+.field:focus,.search:focus{border-color:#9c91ff;box-shadow:0 0 0 3px rgba(156,145,255,.13)}
+.btn{
+ min-height:42px;padding:11px 16px;border-radius:14px;
+ background:linear-gradient(135deg,#8274e9,#6658c6);
+ box-shadow:0 6px 16px rgba(86,75,170,.2);
+ font-size:12px;font-weight:700;transition:transform .15s,filter .15s;
+}
+.btn:active{transform:translateY(1px);filter:brightness(.94)}
+.btn.secondary{background:#28334c;border:1px solid #465473;color:#e0e5ff;box-shadow:none}
+button:focus-visible,.item:focus-visible{outline:2px solid #c9c2ff;outline-offset:3px}
+label{color:#c6cafa;font-weight:600;line-height:1.8}
+.small{color:#aab4ca}
+.money{color:#d2cbff}
+.calendar-cell{background:#202a40;border:1px solid transparent;padding:11px 2px}
+.calendar-cell.today{border:1px solid #c9c2ff}
+.calendar-cell.selected{background:#685acb;color:white}
+.calendar-head{font-weight:700}
+.prayer-time{background:#202a40;border-color:#3a4865;border-radius:15px}
+nav{
+ background:rgba(13,18,30,.94);border-top:1px solid #303a54;
+ box-shadow:0 -10px 30px rgba(0,0,0,.2);padding-top:10px;
+ backdrop-filter:blur(20px);
+}
+nav button{min-width:62px;padding:5px 10px;border-radius:14px;font-weight:600}
+nav button.active{background:rgba(151,139,255,.16);color:#e3e0ff}
+#homeBack{border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+#settings>.panel{margin:16px 0}
+#settings>.panel h3{margin-top:0;padding-bottom:9px;border-bottom:1px solid rgba(160,170,205,.14)}
+#settings .entry{padding:14px 16px}
+#settings input[type=checkbox]{accent-color:#9587ff}
+#settings input[type=range]{accent-color:#9587ff}
+#quranReader .panel{padding:16px}
+.ayah-arabic{line-height:2.35}
+@media(min-width:700px){
+ header{padding:28px max(24px,calc((100vw - 880px)/2)) 22px}
+ .grid{gap:14px}
+ .item{min-height:118px}
+ .panel{padding:21px}
+}
+@media(max-width:480px){
+ header{padding:19px 14px 16px}
+ .brand{font-size:26px}
+ .header-info{padding:14px;border-radius:18px}
+ .header-clock{font-size:30px}
+ main{padding:14px 12px 28px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .item{min-height:94px;padding:12px 4px;border-radius:16px}
+ .emoji{width:42px;height:42px;border-radius:14px;font-size:23px}
+ .panel{padding:15px;border-radius:18px}
+ .btn{padding:10px 12px}
+ nav button{min-width:54px;font-size:10px}
+}
+@media(max-width:350px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+body.light-mode{
+ --bg:#f3f4fb;--surface:#fff;--surface2:#edf0fa;--border:#d9dced;
+ --light:#594a9b;--muted:#626b82;--text:#20263a;
+ background:radial-gradient(ellipse at 90% 0%,#e6e2ff,transparent 38%),#f3f4fb;color:#20263a;
+}
+body.light-mode header{background:linear-gradient(145deg,#e9e7ff,#f7f8ff 65%,#e9eff8);border-color:#d6d3f0}
+body.light-mode .brand{color:#413675}
+body.light-mode .slogan,body.light-mode .header-date,body.light-mode .header-weekday{color:#5d5c7d}
+body.light-mode .header-info{background:rgba(255,255,255,.68);border-color:#d5d1ef}
+body.light-mode .header-clock,body.light-mode .header-quote,body.light-mode .header-zikr{color:#413675}
+body.light-mode .panel,body.light-mode .item{background:linear-gradient(145deg,#fff,#f7f8ff);border-color:#dce0ef;color:#20263a}
+body.light-mode .item span:last-child{color:#28304a}
+body.light-mode .entry,body.light-mode .prayer-time{background:#f0f2fb;border-color:#dce0ef;color:#20263a}
+body.light-mode .field,body.light-mode .search,body.light-mode .display{background:#fff;color:#20263a;border-color:#d5d9e9}
+body.light-mode label,body.light-mode h3,body.light-mode .small{color:#59627b}
+body.light-mode nav{background:rgba(255,255,255,.94);border-color:#d9dced}
+body.light-mode nav button{color:#626b82}
+body.light-mode nav button.active{background:#eceaff;color:#493b92}
+body.light-mode .btn.secondary{background:#eeedfb;border-color:#d7d3f0;color:#4b4282}
+body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7ff);border-color:#d4cff6}
+
+
+/* Home and settings visual refinement */
+#home .home-intro{font-size:clamp(20px,5vw,25px);letter-spacing:-.3px;margin:10px 2px 5px}
+#home .home-subtitle{font-size:12px;margin:0 2px 16px}
+#homePrayerPanel{border-color:#5a4378;background:linear-gradient(145deg,#241a35,#15121f);box-shadow:0 14px 34px #0005}
+#homePrayerPanel h3{margin:0;color:#eadbff}
+#homePrayerTimes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#homePrayerTimes .prayer-time{margin:0;padding:11px 12px;background:#ffffff08;border-color:#ffffff12;min-width:0}
+#homePrayerTimes .prayer-time strong{font-size:11px}
+#homePrayerTimes .prayer-time span{font-size:13px;font-weight:700;direction:ltr}
+#homeOccasion{border-top:1px solid #ffffff18;padding-top:10px;margin-top:12px!important}
+#settings .panel{border-color:#3a304a;box-shadow:0 10px 26px #0002}
+#settings .panel h3{margin-top:2px}
+#settings .panel .btn{min-height:42px}
+#settings .entry{background:#211b2e}
+.light-mode #homePrayerPanel{background:linear-gradient(145deg,#fff,#f1e9fa);border-color:#c8b3df}
+.light-mode #homePrayerPanel h3{color:#63379a}
+.light-mode #homePrayerTimes .prayer-time{background:#f8f4fc;border-color:#e3d8ef}
+.light-mode #settings .entry{background:#f8f4fc}
+@media(max-width:390px){#homePrayerTimes{grid-template-columns:1fr}#homePrayerPanel>.row{align-items:flex-start}}
+
+.calendar-today-summary{display:flex;align-items:center;gap:15px;margin:2px 0 18px;padding:12px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.035)}.calendar-today-circle{width:92px;height:92px;flex:0 0 92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#7865d8,#423a86);color:#fff}.calendar-today-circle span{font-size:34px;font-weight:800;line-height:1.1}.calendar-today-circle small{font-size:11px}.calendar-dual-dates{display:flex;flex-direction:column;gap:4px;min-width:0}.calendar-dual-dates strong{font-size:14px;color:var(--light)}.calendar-dual-dates span{font-size:11px;color:var(--muted)}.city-results{display:grid;gap:6px;margin:4px 0 12px}.city-result{width:100%;text-align:right;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit;cursor:pointer}.calendar-reminder-panel{background:rgba(120,100,190,.08);box-shadow:none}.calendar-reminder-inline{margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:rgba(120,100,190,.08)}.calendar-reminder-inline #calendarReminderForm[hidden]{display:none}.calendar-reminder-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px;border-bottom:1px solid var(--border)}.calendar-cell.has-occasion{position:relative}.calendar-cell.has-occasion:after{content:'';position:absolute;bottom:3px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#e8c879}#homePrayerCity{font-weight:700}@media(max-width:420px){.calendar-today-circle{width:78px;height:78px;flex-basis:78px}.calendar-today-circle span{font-size:29px}.calendar-dual-dates strong{font-size:12px}.calendar-dual-dates span{font-size:10px}}
+
+/* Dedicated spiritual adhan player */
+.adhan-player{min-height:calc(100vh - 150px);padding:24px 18px 30px;border:1px solid #6f5a36;border-radius:26px;background:radial-gradient(ellipse at 50% 34%,rgba(201,157,72,.19),transparent 34%),radial-gradient(ellipse at 50% 0%,#174b50,#08232d 68%,#071923);text-align:center;overflow:hidden;position:relative}
+.adhan-player:before{content:'☾';display:block;font-size:76px;line-height:1.2;color:#f5d58b;text-shadow:0 0 28px #dcae55;margin:5px auto 12px}
+.adhan-player-kicker{color:#e8c879;font-size:12px;letter-spacing:1px}
+.adhan-player h2{color:#fff0c8;font-size:30px;margin:6px 0 4px}
+.adhan-player .adhan-player-city{display:inline-block;border:1px solid #b68b43;border-radius:30px;padding:5px 18px;color:#f2d89e;margin:12px 0 26px}
+.adhan-player .adhan-player-prayer{font-size:25px;font-weight:800;color:#ffe4a8;padding:15px 10px;border-top:1px solid #ad8448;border-bottom:1px solid #ad8448;margin:0 auto 28px;max-width:320px}
+.adhan-player-main{width:126px;height:126px;border-radius:50%;border:2px solid #e6bd68;background:linear-gradient(145deg,#12606a,#092c3a);color:#fff5d8;font-size:43px;box-shadow:0 0 0 12px #d7ad4a18,0 0 35px #d7ad4a55;margin:10px auto 22px;cursor:pointer}
+.adhan-player input[type=range]{width:100%;accent-color:#e8bc5c}
+.adhan-player .player-times{display:flex;justify-content:space-between;color:#e8d6ad;font-size:12px;direction:ltr}
+.adhan-player .player-audio-name{margin:24px 0 12px;padding:14px;border:1px solid #31606a;border-radius:16px;color:#f3e5c4;background:#ffffff08}
+.adhan-player .player-status{margin:20px 0 4px;padding:12px;border:1px solid #b58c49;border-radius:16px;color:#f5d995;background:#ffffff08;font-size:12px}
+.adhan-player .btn{background:linear-gradient(135deg,#bd9449,#8a652c);color:#102b32}
+.adhan-settings-open{width:100%;margin-top:12px}
+.adhan-prayer-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:18px 0 12px}
+.adhan-prayer-choice{min-width:0;padding:10px 3px;border:1px solid #8a7047;border-radius:13px;background:linear-gradient(145deg,#102d37,#071c28);color:#e9d39c;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.adhan-prayer-choice[aria-pressed="true"]{background:linear-gradient(145deg,#d9b45e,#88632c);color:#10232b;box-shadow:0 0 18px #e6bd6855}
+.adhan-player-stop{width:100%;margin:12px 0 4px!important;border:1px solid #b94a51!important;background:linear-gradient(135deg,#b92e3b,#741e2c)!important;color:#fff!important;font-weight:800}
+.adhan-player .player-prayer-time{display:inline-block;margin:0 0 12px;color:#ffe4a8;font-size:13px}
+@media(max-width:390px){.adhan-prayer-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.adhan-prayer-choice{font-size:10px}}
+
+#settings .settings-group{margin:12px 0;border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow:hidden}#settings .settings-group>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:17px 16px;cursor:pointer;font-weight:800;color:var(--text);font-size:15px}#settings .settings-group>summary::-webkit-details-marker{display:none}#settings .settings-group>summary:after{content:"";width:8px;height:8px;border-left:2px solid var(--light);border-bottom:2px solid var(--light);transform:rotate(-45deg);transition:transform .2s}#settings .settings-group[open]>summary:after{transform:rotate(135deg)}#settings .settings-group>.panel{margin:0;border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:none}
+#hyFirstRun{position:fixed;inset:0;z-index:9999;background:#080b13ef;display:none;align-items:center;justify-content:center;padding:20px}#hyFirstRun .first-run-card{width:min(100%,520px);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#172b40,#111827);border:1px solid #547783;border-radius:24px;padding:22px;color:#f5f7fb;box-shadow:0 24px 80px #0009}#hyFirstRun h2{margin:0 0 10px;color:#e8d39b;font-size:21px}#hyFirstRun p,#hyFirstRun li{font-size:13px;line-height:2;color:#d2deea}#hyFirstRun .first-run-action{width:100%;margin-top:12px;padding:14px;border:0;border-radius:14px;background:linear-gradient(110deg,#3b9c9b,#27617b);color:white;font-weight:800;font-size:15px}#hyFirstRun .first-run-status{min-height:40px;color:#f1d89b;font-size:12px;line-height:1.9;margin-top:12px}
+</style>
+<link rel="icon" type="image/svg+xml" href="./assets/hamrah-yar-icon.svg">
+<style>
+/* برند همراه‌یار و نشان توسعه‌دهنده */
+.joavadi-credit{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 14px;margin:18px 0 8px;border:1px solid rgba(115,190,190,.22);border-radius:18px;background:linear-gradient(135deg,rgba(20,54,67,.62),rgba(22,31,49,.78));text-align:right}
+.joavadi-mark{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#2c8e91,#17485e);border:1px solid #d5b66b;color:#f6df9a;font-size:23px;font-weight:900;box-shadow:0 5px 16px #0004}
+.joavadi-copy{display:flex;flex-direction:column;gap:2px}.joavadi-copy strong{font-size:13px;color:#e5d39a;letter-spacing:.3px}.joavadi-copy span{font-size:10px;color:#aab8c8}
+body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3fb);border-color:#c8dfdc}.light-mode .joavadi-copy strong{color:#315c61}.light-mode .joavadi-copy span{color:#647487}
 </style>
 </head>
 
@@ -148,6 +362,14 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 <section id="home" class="page active">
  <div class="home-intro">امروزت روشن و پربرکت 🌙</div>
  <div class="home-subtitle">همراه همیشگی شما برای کارهای روزمره</div>
+ <div class="panel" id="homePrayerPanel">
+  <div class="row" style="justify-content:space-between;align-items:center">
+   <h3 style="margin:0">🕌 اوقات شرعی امروز</h3>
+   <button id="homePrayerCity" class="btn secondary" onclick="openPage('settings')">انتخاب شهر</button>
+  </div>
+  <div id="homePrayerTimes" class="small" style="margin-top:12px">برای نمایش اوقات امروز، مکان را در تنظیمات ثبت کن.</div>
+  <div id="homeOccasion" class="small" style="margin-top:8px">مناسبت امروز پس از دریافت تاریخ نمایش داده می‌شود.</div>
+ </div>
 
  <div class="section-head"><h3>ابزارهای پرکاربرد</h3><button class="section-link" onclick="document.getElementById('allTools').scrollIntoView({behavior:'smooth'})">مشاهده همه</button></div>
  <div class="grid">
@@ -196,7 +418,7 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  </div>
 </section>
 
-<section id="calculator" class="page">
+<section id="calculator" class="page calc-reference">
  <h3>🧮 ماشین‌حساب مهندسی</h3>
  <div class="panel">
   <input id="display" class="display" value="0" readonly aria-label="نمایشگر ماشین حساب">
@@ -206,7 +428,7 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
    <button onclick="addCalc('7')">۷</button><button onclick="addCalc('8')">۸</button><button onclick="addCalc('9')">۹</button><button class="op" onclick="addCalc('*')">×</button>
    <button onclick="addCalc('4')">۴</button><button onclick="addCalc('5')">۵</button><button onclick="addCalc('6')">۶</button><button class="op" onclick="addCalc('-')">−</button>
    <button onclick="addCalc('1')">۱</button><button onclick="addCalc('2')">۲</button><button onclick="addCalc('3')">۳</button><button class="op" onclick="addCalc('+')">+</button>
-   <button onclick="addCalc('0')" style="grid-column:span 2">۰</button><button onclick="addCalc('.')">.</button><button class="op" onclick="resultCalc()">=</button>
+   <button onclick="addCalc('0')" style="grid-column:span 2">۰</button><button onclick="addCalc('.')">.</button><button class="op equals" onclick="resultCalc()">=</button>
   </div>
   <div id="advancedCalc" style="display:none">
   <div class="row"><label style="margin:0">واحد زاویه</label><select id="angleMode" class="field" style="width:auto;min-width:120px"><option value="DEG">درجه (DEG)</option><option value="RAD">رادیان (RAD)</option></select></div>
@@ -287,16 +509,18 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 </section>
 
 <section id="calendar" class="page">
- <h3>📅 تقویم شمسی</h3>
+ <h3>تقویم</h3>
  <div class="panel">
-  <div class="row">
+  <div class="calendar-today-summary"><div class="calendar-today-circle"><span id="calendarTodayDay">—</span><small id="calendarTodayMonth">امروز</small></div><div class="calendar-dual-dates"><strong id="calendarTodayJalali">تاریخ شمسی</strong><span id="calendarTodayGregorian">تاریخ میلادی</span><span id="calendarTodayHijri">تاریخ قمری</span></div></div><div class="row">
    <button class="btn secondary" onclick="changeMonth(-1)">ماه قبل</button>
    <strong id="calendarTitle"></strong>
    <button class="btn secondary" onclick="changeMonth(1)">ماه بعد</button>
   </div>
   <div id="calendarGrid" class="calendar-grid"></div>
-  <hr><div id="calendarSelected" class="small"></div>
-  <button class="btn" onclick="goToday()">رفتن به امروز</button>
+  <hr><div id="calendarSelected" class="small"></div><div class="calendar-reminder-inline"><button class="btn secondary" type="button" onclick="toggleCalendarReminderForm()">🔔 یادآوری برای این تاریخ</button><div id="calendarReminderForm" hidden><input id="calendarReminderText" class="field" placeholder="عنوان یادآوری"><input id="calendarReminderTime" class="field" type="time"><button class="btn" onclick="saveCalendarReminder()">ثبت یادآوری این روز</button><button class="btn secondary" onclick="enableCalendarReminders()">فعال‌کردن اعلان یادآوری</button><div id="calendarReminderStatus" class="small" aria-live="polite">برای اعلان زمان‌دار، اجازهٔ اعلان و هشدار دقیق اندروید لازم است.</div></div><div id="calendarReminderList" class="small"></div></div><button class="btn" onclick="goToday()">رفتن به امروز</button>
+  <div class="panel" style="margin-top:14px">
+   <h3>مناسبت‌های این روز</h3><div id="calendarOccasions" class="small">با دریافت اطلاعات تاریخ نمایش داده می‌شود.</div>
+  </div>
  </div>
  <div id="prayerSetupPanel" class="panel" style="display:none">
   <h3>🕌 تنظیم اولیه اوقات شرعی</h3>
@@ -314,7 +538,7 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
  </div>
  <div id="calendarPrayerPanel" class="panel">
   <div class="row" style="justify-content:space-between;align-items:center">
-   <h3>🕌 اوقات شرعی امروز</h3><span id="prayerCityTitle" class="small">هنوز تنظیم نشده</span>
+   <h3>🕌 اوقات شرعی روز انتخاب‌شده</h3><span id="prayerCityTitle" class="small">هنوز تنظیم نشده</span>
   </div>
   <div id="prayerDate" class="small"></div>
   <div id="nextPrayer" style="font-size:16px;margin:12px 0;color:#d5baff">برای نمایش اوقات شرعی، شهر خود را تنظیم کن.</div>
@@ -359,18 +583,19 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 
 
 <section id="mafatih" class="page">
- <h3>📿 مفاتیح‌الجنان</h3>
+ <h3>📿 مفاتیح‌الجنان آفلاین با ترجمهٔ فارسی</h3>
  <div class="panel">
-  <p>دسترسی موضوعی به دعاها، زیارت‌ها و اعمال عبادی</p>
-  <div class="grid">
-   <div class="item"><span class="emoji">🌅</span><span>اعمال روزانه</span></div>
-   <div class="item"><span class="emoji">🤲</span><span>دعاها</span></div>
-   <div class="item"><span class="emoji">🕌</span><span>زیارات</span></div>
-   <div class="item"><span class="emoji">🌙</span><span>اعمال ماه‌ها</span></div>
-   <div class="item"><span class="emoji">✨</span><span>تعقیبات نماز</span></div>
-   <div class="item"><span class="emoji">📖</span><span>مناجات</span></div>
+  <p>متن تایپی عربی و ترجمهٔ فارسی از منبع persianquran.com. با یک‌بار دریافت، بخش‌های ذخیره‌شده را بدون اینترنت بخوان.</p>
+  <div class="entry">
+   <strong>ذخیرهٔ کامل روی گوشی</strong>
+   <p id="mafatihOfflineStatus" class="small">برای دریافت متن و ترجمه، به اینترنت وصل شو و دکمهٔ زیر را بزن.</p>
+   <button id="mafatihOfflineDownload" class="btn" style="width:100%" onclick="downloadMafatihTextOffline()">⬇️ دریافت و ذخیرهٔ متن برای استفادهٔ آفلاین</button>
+   <label for="mafatihOfflineSearch" style="display:block;margin-top:14px">جست‌وجو در متن عربی و فارسی</label>
+   <input id="mafatihOfflineSearch" class="field" placeholder="عبارت یا بخشی از دعا را بنویس..." oninput="searchMafatihOfflineText()">
+   <div id="mafatihOfflineList" style="margin-top:10px"></div>
+   <iframe id="mafatihOfflineReader" title="مطالعهٔ آفلاین مفاتیح‌الجنان" style="display:none;width:100%;height:72vh;min-height:520px;margin-top:14px;border:1px solid var(--border);border-radius:14px;background:#fff"></iframe>
+   <p class="small" style="margin-top:12px">منبع متن و ترجمه: <a href="https://persianquran.com/dua/mafatih/" target="_blank" rel="noopener">قرآن فارسی (persianquran.com)</a>. بازنشر مطالب با ذکر منبع طبق اعلام وب‌سایت. فایل‌های آفلاین فقط در حافظهٔ خصوصی همین برنامه ذخیره می‌شوند.</p>
   </div>
-  <p class="small">این صفحه جایگاه اختصاصی مفاتیح در همراه‌یار است؛ برای نمایش متن کامل هر دعا، محتوای معتبر مفاتیح باید به برنامه افزوده شود.</p>
  </div>
 </section>
 
@@ -388,9 +613,10 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
    <option value="abdulbasit">عبدالباسط عبدالصمد</option><option value="menshawi">محمد صدیق منشاوی</option><option value="husary">محمود خلیل حصری</option><option value="parhizgar">شهریار پرهیزگار</option><option value="mostafa-ismail">مصطفی اسماعیل</option>
   </select>
   <button class="btn" onclick="showSurah()">📖 ورود به صفحه سوره</button>
-  <div class="row"><button class="btn" onclick="playSurah()">▶ پخش سوره</button><button class="btn secondary" onclick="stopQuran()">توقف</button></div>
+  <div class="row"><button class="btn" onclick="playSurah()">▶ پخش سوره</button><button class="btn secondary" onclick="downloadQuranAudio()">⬇ دانلود صوت همین سوره</button><button class="btn secondary" onclick="downloadQuranTranslation()">⬇ دانلود ترجمه همین سوره</button><button class="btn secondary" onclick="stopQuran()">توقف</button></div>
+  <button class="btn secondary" style="width:100%;margin-top:8px" onclick="downloadAllQuranTranslation()">⬇ دانلود کامل ترجمهٔ انتخاب‌شده (همهٔ ۱۱۴ سوره)</button>
   <audio id="quranAudio" controls preload="none"></audio>
-  <div id="quranAudioStatus" class="small">پخش صوت به‌صورت آنلاین انجام می‌شود و به اینترنت نیاز دارد.</div>
+  <div id="quranAudioStatus" class="small">برای پخش آفلاین، صوت یا ترجمه سوره انتخاب‌شده را دانلود کن.</div>
   <div class="ayah-source">منبع پخش صوت: <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener" style="color:#d5baff">Al Quran Cloud CDN</a>؛ نام قاری کنار انتخاب او نمایش داده می‌شود.</div>
   <div class="row">
    <button class="btn secondary" onclick="changeQuranFont(-2)">A−</button><button class="btn secondary" onclick="changeQuranFont(2)">A+</button>
@@ -497,10 +723,14 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 <section id="settings" class="page">
  <h3>⚙ تنظیمات همراه‌یار</h3>
 
- <div class="panel">
-  <h3>🕌 تنظیمات اوقات شرعی</h3>
-  <label>شهر</label><input id="prayerCity" class="field" placeholder="مثلاً Tehran یا Berlin">
-  <label>کشور</label><input id="prayerCountry" class="field" placeholder="مثلاً Iran یا Germany">
+ <details class="settings-group"><summary>🕌 تنظیمات اوقات شرعی</summary><div class="panel">
+  <p class="small">روش مکان‌یابی: تشخیص خودکار GPS؛ در صورت ندادن دسترسی یا خطا، شهر و کشور را دستی وارد کن.</p>
+  <div class="row">
+   <button class="btn" type="button" onclick="detectPrayerLocation()">📍 تشخیص خودکار مکان با GPS</button>
+   <button class="btn secondary" type="button" onclick="useManualPrayerLocation()">انتخاب دستی شهر</button>
+  </div>
+  <div id="prayerLocationStatus" class="small" aria-live="polite">برای شروع، مکان را با GPS تشخیص بده یا شهر را دستی وارد کن.</div>
+  <label>جست‌وجوی واقعی شهر</label><input id="prayerCitySearch" class="field" placeholder="نام شهر را جست‌وجو کن..." autocomplete="off" oninput="searchPrayerCities()"><div id="prayerCityResults" class="city-results"></div><label>شهر انتخاب‌شده</label><input id="prayerCity" class="field" placeholder="نام شهر" readonly><label>کشور</label><input id="prayerCountry" class="field" placeholder="نام کشور" readonly>
   <label>روش محاسبه</label>
   <select id="prayerMethod" class="field">
    <option value="7">مؤسسه ژئوفیزیک دانشگاه تهران (۷)</option>
@@ -510,10 +740,9 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
   </select>
   <button class="btn" onclick="savePrayerLocation()">ذخیره تغییرات و به‌روزرسانی</button>
   <p class="small">انتخاب شهر و روش محاسبه ذخیره می‌شود و برای روزهای بعد به‌صورت خودکار استفاده خواهد شد.</p>
- </div>
+ </div></details>
 
- <div class="panel">
-  <h3>🔊 تنظیمات پخش اذان</h3>
+ <details class="settings-group"><summary>🔊 تنظیمات پخش اذان</summary><div class="panel">
   <label>پخش خودکار هنگام باز بودن برنامه</label>
   <select id="adhanAuto" class="field">
    <option value="off">خاموش</option>
@@ -522,7 +751,8 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
 
   <label>انتخاب فایل صوتی اذان از گوشی</label>
   <input id="adhanFile" class="field" type="file" accept="audio/*">
-  <audio id="adhanAudio" controls style="width:100%;margin-top:12px"></audio>
+  <audio id="adhanAudio" controls preload="metadata" style="width:100%;margin-top:12px"></audio>
+  <div id="adhanAudioStatus" class="small">فایل انتخابی پس از ذخیره، برای پخش آفلاین روی دستگاه نگه‌داری می‌شود.</div>
 
   <div class="row">
    <button class="btn" onclick="testAdhan()">▶ پخش آزمایشی</button>
@@ -540,37 +770,68 @@ video,canvas,img.preview{max-width:100%;border-radius:10px}
    <label><input type="checkbox" class="adhanPrayer" value="Maghrib" checked> اذان مغرب</label>
    <label><input type="checkbox" class="adhanPrayer" value="Isha" checked> اذان عشا</label>
   </div>
-  <p class="small">پخش خودکار به باز بودن برنامه و اجازه پخش صدا وابسته است. پخش هنگام بسته بودن برنامه تضمین نمی‌شود.</p>
- </div>
+  <button class="btn adhan-settings-open" type="button" onclick="openPage('adhanPlayer')">نمایش صفحهٔ پخش اذان</button>
+  <button class="btn secondary" type="button" onclick="requestAdhanExactAlarmPermission()">فعال‌سازی مجوز زمان‌بندی دقیق اندروید</button>
+  <p class="small">برای پخش اذان با صفحهٔ خاموش، فایل صوتی باید در حافظهٔ برنامه ذخیره شود. با روشن‌کردن پخش خودکار، ابتدا اجازهٔ اعلان و سپس اجازهٔ «هشدارها و یادآورها» بررسی می‌شود. اعلان برای نمایش وضعیت پخش و هشدار دقیق برای اجرای اذان در ساعت تعیین‌شده است. مجوز جداگانه‌ای به نام «فعالیت پس‌زمینه» لازم نیست. هنگام خاموشی کامل گوشی، پخش ممکن نیست؛ پس از روشن‌شدن، زمان‌بندی بازیابی می‌شود.</p>
+ </div></details>
 
- <div class="panel">
-  <h3>🎨 ظاهر برنامه</h3>
+ <details class="settings-group"><summary>🎨 ظاهر برنامه</summary><div class="panel">
   <p>پوسته تیره و طراحی یکپارچه همراه‌یار فعال است.</p>
   <p class="small">نام برنامه: همراه‌یار | زبان: فارسی</p>
- </div>
+ </div></details>
 
- <div class="panel">
-  <h3>🎨 ظاهر و دسترس‌پذیری</h3>
+ <details class="settings-group"><summary>🎨 ظاهر و دسترس‌پذیری</summary><div class="panel">
   <label>پوسته</label><select id="appTheme" class="field" onchange="applyAppSettings()"><option value="dark">تیره</option><option value="light">روشن</option></select>
   <label>اندازه نوشته</label><input id="appFontSize" class="field" type="range" min="13" max="20" value="16" oninput="applyAppSettings()">
   <label><input id="appSound" type="checkbox" checked onchange="saveAppSettings()"> صدای هشدارها فعال باشد</label>
- </div>
- <div class="panel">
-  <h3>🗂 پشتیبان‌گیری و حریم خصوصی</h3>
+ </div></details>
+ <details class="settings-group"><summary>🗂 پشتیبان‌گیری و حریم خصوصی</summary><div class="panel">
   <button class="btn" onclick="exportAppData()">خروجی پشتیبان اطلاعات</button>
   <label>بازیابی فایل پشتیبان</label><input id="importAppDataFile" class="field" type="file" accept="application/json,.json">
   <button class="btn secondary" onclick="importAppData()">بازیابی اطلاعات</button>
   <p class="small">اطلاعات روی همین دستگاه ذخیره می‌شوند. فایل پشتیبان را در جای امن نگه‌دار و با دیگران به اشتراک نگذار.</p>
- </div>
- <div class="panel">
-  <h3>ℹ️ درباره برنامه</h3>
+ </div></details>
+ <details class="settings-group"><summary>ℹ️ درباره برنامه</summary><div class="panel">
   <p>همراه‌یار — همراه تو، در تمام لحظه‌های زندگی</p>
   <p class="small">نسخه وب/Capacitor. برخی قابلیت‌های پس‌زمینه، بلوتوث، Wi‑Fi Direct و اعلان پایدار به ماژول بومی اندروید نیاز دارند.</p>
+ </div></details>
+ <div class="joavadi-credit" aria-label="طراحی و توسعه توسط جوادی">
+  <div class="joavadi-mark" aria-hidden="true">J</div>
+  <div class="joavadi-copy"><strong>JOAVADI</strong><span>طراحی و توسعهٔ همراه‌یار</span></div>
  </div>
- <div class="panel">
-  <h3>🧹 مدیریت اطلاعات</h3>
+
+ <details class="settings-group"><summary>🧹 مدیریت اطلاعات</summary><div class="panel">
   <button class="btn secondary" onclick="clearAppData()">پاک‌کردن همه اطلاعات برنامه</button>
   <p class="small">این کار یادداشت‌ها، کارها و اطلاعات ذخیره‌شده را حذف می‌کند.</p>
+ </div></details>
+ <div class="joavadi-credit" aria-label="طراحی و توسعه توسط جوادی"><div class="joavadi-mark" aria-hidden="true">J</div><div class="joavadi-copy"><strong>JOAVADI</strong><span>طراحی و توسعهٔ همراه‌یار</span></div></div>
+
+</section>
+
+
+<section id="adhanPlayer" class="page">
+ <div class="adhan-player">
+  <div class="adhan-player-kicker">همراه‌یار · لحظه‌ای برای آرامش</div>
+  <h2>پخش اذان</h2>
+  <div class="adhan-player-city" id="adhanPlayerCity">مکان انتخاب‌شده</div>
+  <div class="adhan-prayer-picker" role="group" aria-label="انتخاب نماز">
+   <button type="button" class="adhan-prayer-choice" data-prayer="Fajr" aria-pressed="true" onclick="setAdhanPlayerPrayer('Fajr')">صبح</button>
+   <button type="button" class="adhan-prayer-choice" data-prayer="Dhuhr" aria-pressed="false" onclick="setAdhanPlayerPrayer('Dhuhr')">ظهر</button>
+   <button type="button" class="adhan-prayer-choice" data-prayer="Asr" aria-pressed="false" onclick="setAdhanPlayerPrayer('Asr')">عصر</button>
+   <button type="button" class="adhan-prayer-choice" data-prayer="Maghrib" aria-pressed="false" onclick="setAdhanPlayerPrayer('Maghrib')">مغرب</button>
+   <button type="button" class="adhan-prayer-choice" data-prayer="Isha" aria-pressed="false" onclick="setAdhanPlayerPrayer('Isha')">عشاء</button>
+  </div>
+  <div class="adhan-player-prayer" id="adhanPlayerPrayer">اذان صبح</div>
+  <div class="player-prayer-time" id="adhanPlayerPrayerTime">زمان اذان: --:--</div>
+  <button class="adhan-player-main" id="adhanPlayerToggle" onclick="toggleAdhanPlayer()" aria-label="پخش یا مکث اذان">▶</button>
+  <button class="btn adhan-player-stop" type="button" onclick="stopAdhanPlayer()">■ قطع اذان</button>
+  <div class="player-times"><span id="adhanPlayerCurrent">00:00</span><span id="adhanPlayerDuration">00:00</span></div>
+  <input id="adhanPlayerSeek" type="range" min="0" max="1000" value="0" oninput="seekAdhanPlayer(this.value)" aria-label="موقعیت پخش">
+  <div class="player-audio-name" id="adhanPlayerAudioName">فایل صوتی اذان انتخاب نشده است</div>
+  <label for="adhanPlayerVolume">میزان صدا</label>
+  <input id="adhanPlayerVolume" type="range" min="0" max="100" value="80" oninput="setAdhanPlayerVolume(this.value)">
+  <div class="player-status" id="adhanPlayerStatus">برای پخش هنگام خاموش بودن صفحه، فایل اذان را ذخیره و زمان‌بندی پس‌زمینه را فعال کن.</div>
+  <button class="btn secondary" onclick="openPage('settings')">بازگشت به تنظیمات اذان</button>
  </div>
 </section>
 
@@ -622,10 +883,101 @@ function updateHeaderInfo(){
  if($('headerZikr'))$('headerZikr').textContent='ذکر روز: '+(dailyAzkar[weekday]||'یا نور');
  if(quote){const day=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()/86400000);quote.textContent='✦ '+dailyQuotes[((day%dailyQuotes.length)+dailyQuotes.length)%dailyQuotes.length]}
 }
-updateHeaderInfo();
-setInterval(updateHeaderInfo,1000);
+updateHeaderInfo();setInterval(updateHeaderInfo,1000);if(localStorage.getItem('hy_prayer_city')&&$('homePrayerCity'))$('homePrayerCity').textContent='📍 '+localStorage.getItem('hy_prayer_city');
 localStorage.removeItem('hy_cards');
 
+
+let mafatihOfflinePages=[];
+let mafatihOfflineAllPages=[];
+let mafatihOfflinePoll=null;
+let mafatihSearchTimer=null;
+function mafatihPlugin(){return window.Capacitor?.Plugins?.MafatihDownload}
+async function loadMafatihOfflineIndex(){
+ const plugin=mafatihPlugin(), box=$('mafatihOfflineStatus');
+ if(!plugin?.getOfflineIndex){if(box)box.textContent='ذخیرهٔ آفلاین متن در نسخهٔ اندروید در دسترس است.';return}
+ try{
+  const result=await plugin.getOfflineIndex();
+  mafatihOfflinePages=Array.isArray(result.pages)?result.pages:[];
+  mafatihOfflineAllPages=mafatihOfflinePages.slice();
+  renderMafatihOfflineIndex();
+  await refreshMafatihTextStatus();
+ }catch(e){if(box)box.textContent='خواندن فهرست ذخیره‌شده ناموفق بود.';console.warn(e)}
+}
+function renderMafatihOfflineIndex(){
+ const list=$('mafatihOfflineList'), search=$('mafatihOfflineSearch');
+ if(!list)return;
+ const q=(search?.value||'').trim().toLocaleLowerCase('fa');
+ const pages=mafatihOfflinePages;
+ if(!mafatihOfflinePages.length){list.innerHTML='<p class="small">هنوز فهرست آفلاین دریافت نشده است.</p>';return}
+ list.innerHTML=pages.slice(0,250).map(p=>'<button class="btn secondary" style="display:block;width:100%;text-align:right;margin:5px 0" onclick="openMafatihOfflinePage(\''+String(p.id).replace(/[^0-9]/g,'')+'\')">'+escapeHtml(p.title||('بخش '+p.id))+'</button>').join('')+(pages.length>250?'<p class="small">برای نمایش بهتر، نام دعا را دقیق‌تر جست‌وجو کن.</p>':'')||'<p class="small">موردی پیدا نشد.</p>';
+}
+function searchMafatihOfflineText(){
+ const input=$('mafatihOfflineSearch'), plugin=mafatihPlugin();
+ const q=(input?.value||'').trim();
+ if(mafatihSearchTimer)clearTimeout(mafatihSearchTimer);
+ if(q.length<2){mafatihOfflinePages=mafatihOfflineAllPages.slice();renderMafatihOfflineIndex();return}
+ mafatihSearchTimer=setTimeout(async()=>{
+  if(!plugin?.searchOfflineText){mafatihOfflinePages=mafatihOfflineAllPages.filter(p=>(p.title||'').includes(q));renderMafatihOfflineIndex();return}
+  const list=$('mafatihOfflineList');
+  if(list)list.innerHTML='<p class="small">در حال جست‌وجو در متن عربی و فارسی ذخیره‌شده...</p>';
+  try{
+   const result=await plugin.searchOfflineText({query:q});
+   mafatihOfflinePages=Array.isArray(result.pages)?result.pages:[];
+   renderMafatihOfflineIndex();
+   if(list&&!mafatihOfflinePages.length)list.innerHTML='<p class="small">در متن ذخیره‌شده نتیجه‌ای پیدا نشد.</p>';
+  }catch(e){if(list)list.innerHTML='<p class="small">جست‌وجو انجام نشد؛ دوباره تلاش کن.</p>';console.warn(e)}
+ },450);
+}
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+async function openMafatihOfflinePage(id){
+ const plugin=mafatihPlugin(), frame=$('mafatihOfflineReader'), box=$('mafatihOfflineStatus');
+ if(!plugin?.readOfflinePage){if(box)box.textContent='بازکردن متن آفلاین در نسخهٔ اندروید در دسترس است.';return}
+ try{
+  if(box)box.textContent='در حال بازکردن بخش...';
+  const result=await plugin.readOfflinePage({id:String(id)});
+  const parsed=new DOMParser().parseFromString(result.html||'','text/html');
+  parsed.querySelectorAll('script,iframe,form,nav,header,footer,aside').forEach(el=>el.remove());
+  const content=parsed.querySelector('main, article, .entry-content, .post-content')||parsed.body;
+  const title=parsed.querySelector('h1')?.textContent||'مفاتیح‌الجنان';
+  const safeBody=content.innerHTML;
+  frame.srcdoc='<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Tahoma,Arial,sans-serif;line-height:2;padding:16px;color:#222}h1,h2,h3{text-align:right}table{width:100%;border-collapse:collapse}td,th{padding:8px;border:1px solid #ddd;vertical-align:top}a{color:#1769aa}img{max-width:100%;height:auto}</style><body><h2>'+escapeHtml(title)+'</h2>'+safeBody+'<hr><p>منبع: persianquran.com — متن و ترجمهٔ مفاتیح‌الجنان</p></body></html>';
+  frame.style.display='block';frame.scrollIntoView({behavior:'smooth',block:'start'});
+  if(box)box.textContent='این بخش از حافظهٔ گوشی باز شد و بدون اینترنت قابل مطالعه است.';
+ }catch(e){if(box)box.textContent=e?.message||'این بخش هنوز ذخیره نشده است.';console.warn(e)}
+}
+async function refreshMafatihTextStatus(){
+ const plugin=mafatihPlugin(), box=$('mafatihOfflineStatus'), button=$('mafatihOfflineDownload');
+ if(!plugin?.getTextStatus)return;
+ try{
+  const s=await plugin.getTextStatus();
+  if(s.state==='not_started')box.textContent='هنوز متن تایپی دریافت نشده است.';
+  else if(s.state==='preparing')box.textContent='در حال دریافت فهرست مفاتیح...';
+  else if(s.state==='downloading')box.textContent='در حال ذخیرهٔ بخش‌ها: '+s.downloadedPages+' از '+s.totalPages;
+  else if(s.state==='complete')box.textContent='دریافت صفحه‌های تایپیِ فهرست‌شده پایان یافت: '+s.downloadedPages+' از '+s.totalPages+' صفحه. بخش‌های ذخیره‌شده بدون اینترنت قابل مطالعه‌اند.';
+  else if(s.state==='failed')box.textContent='دریافت کامل نشد: '+(s.error||'خطای شبکه')+'. دوباره تلاش کن تا بخش‌های باقی‌مانده دریافت شوند.';
+  if(button)button.disabled=['preparing','downloading'].includes(s.state);
+  if(s.state==='complete'||s.state==='failed'||s.state==='not_started'){
+   if(mafatihOfflinePoll){clearInterval(mafatihOfflinePoll);mafatihOfflinePoll=null}
+   if(s.state==='complete')await loadMafatihOfflineIndexOnly();
+  }else if(!mafatihOfflinePoll)mafatihOfflinePoll=setInterval(refreshMafatihTextStatus,2000);
+ }catch(e){console.warn('Mafatih status',e)}
+}
+async function loadMafatihOfflineIndexOnly(){
+ const plugin=mafatihPlugin();if(!plugin?.getOfflineIndex)return;
+ try{const r=await plugin.getOfflineIndex();mafatihOfflinePages=Array.isArray(r.pages)?r.pages:[];mafatihOfflineAllPages=mafatihOfflinePages.slice();renderMafatihOfflineIndex()}catch(e){console.warn(e)}
+}
+async function downloadMafatihTextOffline(){
+ const plugin=mafatihPlugin(), box=$('mafatihOfflineStatus');
+ if(!plugin?.downloadTextOffline){if(box)box.textContent='ذخیرهٔ کامل آفلاین متن در نسخهٔ اندروید پشتیبانی می‌شود.';return}
+ try{
+  if(box)box.textContent='درخواست دریافت متن و ترجمه ارسال شد...';
+  await plugin.downloadTextOffline();
+  if(!mafatihOfflinePoll)mafatihOfflinePoll=setInterval(refreshMafatihTextStatus,2000);
+  await refreshMafatihTextStatus();
+ }catch(e){if(box)box.textContent=e?.message||'شروع دریافت ناموفق بود.';console.warn(e)}
+}
 function openPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  const target=$(id);if(!target)return;
@@ -651,9 +1003,14 @@ function openPage(id,btn){
  if(id==='finance')renderMoney();
  if(id==='shopping')renderShop();
  if(id==='quran')loadQuran();
- if(id==='calendar')renderCalendar();
+ if(id==='mafatih')loadMafatihOfflineIndex();
+ if(id==='calendar'){renderCalendar();getPrayerTimesForDate(selectedCalendarDate)}
  if(id==='gold'){renderGold();loadGlobalMarkets()}
  if(id==='prayer')loadCachedPrayerTimes();
+ if(id==='adhanPlayer'){
+  const saved=localStorage.getItem('hy_adhan_player_prayer')||'Fajr';
+  setAdhanPlayerPrayer(saved);
+ }
 }
 
 function searchTools(){
@@ -802,12 +1159,64 @@ async function enableTimerNotifications(){if(!('Notification'in window))return a
 /* تقویم شمسی */
 const persianMonths=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 let calendarDate=new Date(),selectedCalendarDate=new Date();
+function calendarDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function getCalendarReminders(){try{return JSON.parse(localStorage.getItem('hy_calendar_reminders')||'{}')}catch(e){return {}}}
+function flattenCalendarReminders(){
+ const out=[];
+ Object.entries(getCalendarReminders()).forEach(([key,items])=>{
+  const [year,month,day]=key.split('-').map(Number);
+  (items||[]).forEach((item,index)=>{
+   if(!item.time)return;
+   const [hour,minute]=item.time.split(':').map(Number);
+   const at=new Date(year,month-1,day,hour,minute,0,0).getTime();
+   if(Number.isFinite(at)&&at>Date.now())out.push({id:key+'_'+index,title:String(item.text||'یادآوری').slice(0,160),at});
+  });
+ });
+ return out;
+}
+async function syncNativeCalendarReminders(){
+ const plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ const status=$('calendarReminderStatus');
+ if(!plugin?.scheduleCalendarReminders){if(status)status.textContent='یادآوری‌ها ذخیره شدند؛ اعلان زمان‌بندی‌شده فقط در نسخه اندروید پشتیبانی می‌شود.';return false}
+ await plugin.scheduleCalendarReminders({reminders:flattenCalendarReminders()});
+ if(status)status.textContent='یادآوری‌های آینده برای اعلان در پس‌زمینهٔ اندروید ثبت شدند.';
+ return true;
+}
+function renderCalendarReminders(){const box=$('calendarReminderList');if(!box)return;const key=calendarDateKey(selectedCalendarDate),data=getCalendarReminders(),items=data[key]||[];box.innerHTML='';if(!items.length){box.textContent='برای این روز یادآوری ثبت نشده است.';return}items.forEach((it,i)=>{const row=document.createElement('div');row.className='calendar-reminder-item';const label=document.createElement('span');label.textContent=(it.time||'بدون ساعت')+' — '+it.text;const del=document.createElement('button');del.className='btn secondary';del.textContent='حذف';del.onclick=async()=>{const d=getCalendarReminders();d[key].splice(i,1);if(!d[key].length)delete d[key];localStorage.setItem('hy_calendar_reminders',JSON.stringify(d));renderCalendarReminders();try{await syncNativeCalendarReminders()}catch(e){console.warn('Native reminder update failed',e)}};row.append(label,del);box.append(row)})}
+async function saveCalendarReminder(){const text=$('calendarReminderText').value.trim(),time=$('calendarReminderTime').value;if(!text)return alert('عنوان یادآوری را وارد کن.');if(!time)return alert('برای یادآوری زمان‌دار، ساعت را هم انتخاب کن.');const data=getCalendarReminders(),key=calendarDateKey(selectedCalendarDate);(data[key]||(data[key]=[])).push({text,time});localStorage.setItem('hy_calendar_reminders',JSON.stringify(data));$('calendarReminderText').value='';renderCalendarReminders();try{await syncNativeCalendarReminders()}catch(e){const status=$('calendarReminderStatus');if(status)status.textContent='یادآوری ذخیره شد؛ اما زمان‌بندی اندروید ناموفق بود. مجوزها را بررسی کن.';}}
+async function enableCalendarReminders(){
+ const plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(plugin){
+  try{
+   await plugin.requestCalendarNotificationPermission();
+   const alarm=await plugin.canScheduleExactAlarms();
+   if(!alarm?.allowed){
+    const status=$('calendarReminderStatus');
+    if(status)status.textContent='در تنظیمات بازشده، اجازهٔ «هشدارها و یادآورها» را فعال کن و سپس این دکمه را دوباره بزن.';
+    await plugin.openExactAlarmSettings();
+    return;
+   }
+   await syncNativeCalendarReminders();
+   alert('مجوزها بررسی شدند و یادآوری‌های آینده برای اعلان پس‌زمینه ثبت شدند.');
+  }catch(e){
+   const status=$('calendarReminderStatus');
+   if(status)status.textContent='فعال‌سازی اعلان ناموفق بود: '+(e.message||e);
+  }
+  return;
+ }
+ if(!('Notification'in window))return alert('اعلان در این مرورگر پشتیبانی نمی‌شود.');
+ const p=await Notification.requestPermission();
+ alert(p==='granted'?'اجازه اعلان داده شد؛ در نسخه وب یادآوری‌ها فقط هنگام بازبودن صفحه بررسی می‌شوند.':'اجازه اعلان داده نشد.');
+}
+function checkCalendarReminders(){if(!('Notification'in window)||Notification.permission!=='granted'||document.visibilityState!=='visible')return;const n=new Date(),k=calendarDateKey(n),t=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');(getCalendarReminders()[k]||[]).forEach((it,i)=>{const token=k+'_'+i+'_'+t;if(it.time===t&&!sessionStorage.getItem('hy_reminder_'+token)){new Notification('یادآوری همراه‌یار',{body:it.text});sessionStorage.setItem('hy_reminder_'+token,'1')}})}
+setInterval(checkCalendarReminders,15000);
 function jalaliParts(date){
  const parts=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);
  const o={};parts.forEach(p=>o[p.type]=p.value);return {year:Number(o.year),month:Number(o.month),day:Number(o.day)};
 }
 function renderCalendar(){
- const p=jalaliParts(calendarDate);$('calendarTitle').textContent=persianMonths[p.month-1]+' '+p.year;
+  const td=new Date(),tj=jalaliParts(td);$('calendarTodayDay').textContent=String(tj.day).toLocaleString('fa-IR');$('calendarTodayMonth').textContent=persianMonths[tj.month-1];$('calendarTodayJalali').textContent=td.toLocaleDateString('fa-IR-u-ca-persian',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('calendarTodayGregorian').textContent=td.toLocaleDateString('fa-IR-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'});$('calendarTodayHijri').textContent=td.toLocaleDateString('fa-IR-u-ca-islamic-umalqura',{year:'numeric',month:'long',day:'numeric'});
+  const p=jalaliParts(calendarDate);$('calendarTitle').textContent=persianMonths[p.month-1]+' '+p.year;
  const grid=$('calendarGrid');grid.innerHTML='';
  ['ش','ی','د','س','چ','پ','ج'].forEach(x=>{const h=document.createElement('div');h.className='calendar-head';h.textContent=x;grid.append(h)});
  const first=new Date(calendarDate.getFullYear(),calendarDate.getMonth(),1);
@@ -822,14 +1231,30 @@ function renderCalendar(){
   const sel=jalaliParts(selectedCalendarDate);
   if(j.year===sel.year&&j.month===sel.month&&j.day===sel.day)cell.classList.add('selected');
   if(j.month!==p.month)cell.style.opacity='.35';
-  cell.onclick=()=>{selectedCalendarDate=d;calendarDate=d;renderCalendar()};
+  const dayOccasions=deriveCalendarOccasions(d);
+  if(dayOccasions.length){cell.classList.add('has-occasion');cell.title=dayOccasions.join('، ')}
+  cell.onclick=()=>{selectedCalendarDate=d;calendarDate=d;renderCalendar();getPrayerTimesForDate(selectedCalendarDate)};
   grid.append(cell);
  }
  const s=jalaliParts(selectedCalendarDate);
  $('calendarSelected').textContent='تاریخ انتخاب‌شده: '+s.day+' '+persianMonths[s.month-1]+' '+s.year;
+  renderCalendarReminders();
+  renderCalendarOccasions(selectedCalendarDate);
+ }
+function toggleCalendarReminderForm(){
+ const form=$('calendarReminderForm');if(!form)return;
+ form.hidden=!form.hidden;
+ if(!form.hidden)$('calendarReminderText')?.focus();
+}
+function renderCalendarOccasions(date){
+ const box=$('calendarOccasions');if(!box)return;
+ const items=deriveCalendarOccasions(date);
+ box.innerHTML='';
+ if(!items.length){box.textContent='برای این تاریخ مناسبت شناخته‌شده‌ای ثبت نشده است.';return}
+ items.forEach(name=>{const row=document.createElement('div');row.className='entry';row.textContent='📌 '+name;box.append(row)});
 }
 function changeMonth(n){calendarDate.setMonth(calendarDate.getMonth()+n);renderCalendar()}
-function goToday(){calendarDate=new Date();selectedCalendarDate=new Date();renderCalendar()}
+function goToday(){calendarDate=new Date();selectedCalendarDate=new Date();renderCalendar();getPrayerTimesForDate(selectedCalendarDate)}
 
 /* آب و هوا */
 async function getWeather(){
@@ -876,28 +1301,204 @@ function saveGold(){const name=$('goldName').value.trim(),price=Number($('goldPr
 function renderGold(){const box=$('goldList');box.innerHTML='';getData('gold').forEach((x,i)=>makeEntry(box,x.name+': '+Number(x.price).toLocaleString('fa-IR'),'یادداشت دستی',()=>{const a=getData('gold');a.splice(i,1);putData('gold',a);renderGold()}))}
 
 /* اذان: تنظیمات در بخش تنظیمات */
-$('adhanFile').addEventListener('change',()=>{
+const ADHAN_DB_NAME='HamrahYarMedia',ADHAN_STORE='audio';
+function openAdhanDatabase(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(ADHAN_DB_NAME,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(ADHAN_STORE))req.result.createObjectStore(ADHAN_STORE)};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function fileToBase64(file){
+ const bytes=new Uint8Array(await file.arrayBuffer());let binary='';
+ const chunk=0x8000;
+ for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));
+ return btoa(binary);
+}
+async function syncAdhanAudioToAndroid(file){
+ const plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(!plugin||!file)return false;
+ try{
+  const base64=await fileToBase64(file);
+  await plugin.saveAudio({base64});
+  return true;
+ }catch(error){console.warn('Native adhan audio sync failed',error);return false}
+}
+async function scheduleBackgroundAdhan(timings){
+ const plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(!plugin||!timings)return;
+ const enabled=$('adhanAuto')?.value==='on';
+ const selected=selectedAdhanPrayers();
+ const times={};
+ ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(key=>{times[key]=String(timings[key]||'').slice(0,5)});
+ try{
+  await plugin.scheduleAlarms({enabled,times,selected,volume:Number($('adhanVolume')?.value||80)});
+  if($('adhanAudioStatus'))$('adhanAudioStatus').textContent=enabled?'زمان‌بندی اذان در اندروید ثبت شد.':'پخش خودکار اذان خاموش است.';
+ }catch(error){
+  if($('adhanAudioStatus'))$('adhanAudioStatus').textContent='برای زمان‌بندی دقیق، مجوز Alarm & reminders را فعال کن؛ سپس زمان‌ها دوباره ثبت می‌شوند.';
+  console.warn('Native adhan schedule failed',error);
+ }
+}
+async function requestAdhanExactAlarmPermission(){
+ const plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(!plugin){$('adhanAudioStatus').textContent='پخش زمان‌بندی‌شده و مجوزهای پس‌زمینه فقط در نسخهٔ اندروید در دسترس است.';return}
+ try{
+  // Ask for Android permissions first; missing audio must not block the permission flow.
+  $('adhanAudioStatus').textContent='در حال بررسی اجازهٔ اعلان‌ها...';
+  await plugin.requestCalendarNotificationPermission();
+  const state=await plugin.canScheduleExactAlarms();
+  if(!state?.allowed){
+   $('adhanAudioStatus').textContent='در تنظیمات اندروید، اجازهٔ «هشدارها و یادآورها» را برای همراه‌یار فعال کن و سپس به برنامه برگرد.';
+   await plugin.openExactAlarmSettings();
+   return;
+  }
+  const audio=await plugin.hasSavedAudio();
+  if(!audio?.available){
+   $('adhanAudioStatus').textContent='دسترسی‌ها فعال شدند. حالا یک فایل صوتی اذان از گوشی انتخاب کن؛ پس از ذخیره، زمان‌بندی خودکار انجام می‌شود.';
+   return;
+  }
+  if(prayerTimesData)await scheduleBackgroundAdhan(prayerTimesData);
+  else if($('prayerCity')?.value.trim()&&$('prayerCountry')?.value.trim()){
+   $('adhanAudioStatus').textContent='مجوزها فعال شدند؛ زمان‌های امروز در حال دریافت و ثبت هستند...';
+   await getPrayerTimesForDate(new Date(),{force:true});
+  }else $('adhanAudioStatus').textContent='مجوزها فعال شدند؛ شهر و کشور را در تنظیمات ثبت کن تا زمان اذان محاسبه شود.';
+ }catch(error){
+  $('adhanAudioStatus').textContent='فعال‌سازی کامل نشد: '+(error?.message||error);
+ }
+}
+async function saveAdhanFile(file){
+ const db=await openAdhanDatabase();
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction(ADHAN_STORE,'readwrite');tx.objectStore(ADHAN_STORE).put(file,'selected-adhan');
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+ });
+ db.close();
+}
+async function restoreAdhanFile(){
+ try{
+  const db=await openAdhanDatabase();
+  const file=await new Promise((resolve,reject)=>{
+   const req=db.transaction(ADHAN_STORE,'readonly').objectStore(ADHAN_STORE).get('selected-adhan');
+   req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
+  });
+  db.close();
+  if(file){if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl);currentAudioUrl=URL.createObjectURL(file);$('adhanAudio').src=currentAudioUrl;$('adhanAudio').load();$('adhanAudioStatus').textContent='فایل ذخیره‌شده روی دستگاه آماده پخش آفلاین است.';await syncAdhanAudioToAndroid(file);}
+ }catch(e){console.warn('Could not restore adhan audio',e)}
+}
+$('adhanFile').addEventListener('change',async()=>{
  const file=$('adhanFile').files[0];if(!file)return;
  if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl);
  currentAudioUrl=URL.createObjectURL(file);$('adhanAudio').src=currentAudioUrl;
+ try{await saveAdhanFile(file);const nativeSaved=await syncAdhanAudioToAndroid(file);$('adhanAudioStatus').textContent=nativeSaved?'فایل کامل اذان در حافظهٔ اندروید ذخیره شد؛ برای پخش زمان‌بندی‌شده آماده است.':'فایل کامل اذان در حافظهٔ برنامه ذخیره شد؛ همگام‌سازی بومی اندروید در دسترس نیست.';if(nativeSaved&&$('adhanAuto')?.value==='on'&&prayerTimesData)await scheduleBackgroundAdhan(prayerTimesData);}
+ catch(e){$('adhanAudioStatus').textContent='پخش فعلی آماده است، اما ذخیره دائمی فایل ناموفق بود.';console.error(e)}
 });
+const savedAdhanAuto=localStorage.getItem('hy_adhan_auto');
+if(savedAdhanAuto)$('adhanAuto').value=savedAdhanAuto;
+$('adhanAuto').addEventListener('change',()=>{
+ const enabled=$('adhanAuto').value==='on';
+ localStorage.setItem('hy_adhan_auto',enabled?'on':'off');
+ if(enabled)requestAdhanExactAlarmPermission();
+ else if(prayerTimesData)scheduleBackgroundAdhan(prayerTimesData);
+});
+document.addEventListener('visibilitychange',async()=>{
+ if(document.visibilityState!=='visible'||$('adhanAuto')?.value!=='on')return;
+ const plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(!plugin)return;
+ try{
+  const state=await plugin.canScheduleExactAlarms();
+  if(state?.allowed&&prayerTimesData)await scheduleBackgroundAdhan(prayerTimesData);
+  else if(state?.allowed&&$('prayerCity')?.value.trim()&&$('prayerCountry')?.value.trim())await getPrayerTimesForDate(new Date(),{force:true});
+  else if(!state?.allowed)$('adhanAudioStatus').textContent='برای فعال‌شدن زمان‌بندی، اجازهٔ «هشدارها و یادآورها» را در تنظیمات اندروید روشن کن.';
+ }catch(error){console.warn('Could not refresh adhan schedule',error)}
+});
+document.querySelectorAll('.adhanPrayer').forEach(el=>el.addEventListener('change',()=>{if(prayerTimesData)scheduleBackgroundAdhan(prayerTimesData)}));
 $('adhanVolume').addEventListener('input',()=>{
  $('adhanAudio').volume=Number($('adhanVolume').value)/100;
+ localStorage.setItem('hy_adhan_volume',$('adhanVolume').value);
+ if(prayerTimesData)scheduleBackgroundAdhan(prayerTimesData);
 });
+
+function formatAdhanPlayerTime(value){if(!Number.isFinite(value))return '00:00';const n=Math.max(0,Math.floor(value));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function setAdhanPlayerPrayer(key){
+ const labels={Fajr:'اذان صبح',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشاء'};
+ if(!Object.prototype.hasOwnProperty.call(labels,key))return;
+ localStorage.setItem('hy_adhan_player_prayer',key);
+ $('adhanPlayerPrayer').textContent=labels[key];
+ const time=prayerTimesData?.[key];
+ $('adhanPlayerPrayerTime').textContent='زمان اذان: '+(time?String(time).slice(0,5):'از اوقات شرعی دریافت می‌شود');
+ document.querySelectorAll('.adhan-prayer-choice').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.prayer===key)));
+ updateAdhanPlayer();
+}
+function stopAdhanPlayer(){
+ stopAdhan();
+ $('adhanPlayerStatus').textContent='اذان متوقف شد.';
+ updateAdhanPlayer();
+ $('adhanPlayerStatus').textContent='اذان متوقف شد.';
+}
+function toggleAdhanPlayer(){const audio=$('adhanAudio');if(!audio?.src){$('adhanPlayerStatus').textContent='ابتدا فایل صوتی اذان را از تنظیمات انتخاب کن.';return}if(audio.paused)audio.play().catch(()=>{$('adhanPlayerStatus').textContent='پخش فایل ممکن نشد؛ فایل صوتی را بررسی کن.'});else audio.pause()}
+function seekAdhanPlayer(value){const a=$('adhanAudio');if(a?.duration)$('adhanAudio').currentTime=(Number(value)/1000)*a.duration}
+function setAdhanPlayerVolume(value){$('adhanVolume').value=value;$('adhanAudio').volume=Number(value)/100;localStorage.setItem('hy_adhan_volume',String(value))}
+function updateAdhanPlayer(){const a=$('adhanAudio');if(!a)return;$('adhanPlayerToggle').textContent=a.paused?'▶':'Ⅱ';$('adhanPlayerCurrent').textContent=formatAdhanPlayerTime(a.currentTime);$('adhanPlayerDuration').textContent=formatAdhanPlayerTime(a.duration);if(Number.isFinite(a.duration)&&a.duration>0)$('adhanPlayerSeek').value=String(Math.round(a.currentTime/a.duration*1000));$('adhanPlayerVolume').value=$('adhanVolume').value;$('adhanPlayerAudioName').textContent=a.src?'فایل صوتی انتخاب‌شدهٔ اذان':'فایل صوتی اذان انتخاب نشده است';$('adhanPlayerCity').textContent=localStorage.getItem('hy_prayer_city')||'مکان انتخاب‌شده';$('adhanPlayerStatus').textContent=$('adhanAuto').value==='on'?'پخش خودکار اذان فعال است.':'پخش خودکار خاموش است؛ از تنظیمات آن را فعال کن.'}
+['play','pause','timeupdate','loadedmetadata','ended'].forEach(event=>$('adhanAudio').addEventListener(event,updateAdhanPlayer));
+
 function testAdhan(){
  if(!$('adhanAudio').src)return alert('ابتدا فایل صوتی اذان را انتخاب کن.');
  $('adhanAudio').play().catch(()=>alert('پخش فایل ممکن نشد.'));
 }
-function stopAdhan(){$('adhanAudio').pause();$('adhanAudio').currentTime=0}
+function stopAdhan(){
+ $('adhanAudio').pause();$('adhanAudio').currentTime=0;
+ const plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(plugin?.stopAdhanPlayback)plugin.stopAdhanPlayback().catch(error=>console.warn('Native adhan stop failed',error));
+}
 function selectedAdhanPrayers(){
  return [...document.querySelectorAll('.adhanPrayer:checked')].map(x=>x.value);
 }
+(function restoreAdhanPrayerSelection(){
+ const defaults=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+ let saved=null;
+ try{saved=JSON.parse(localStorage.getItem('hy_adhan_prayers')||'null')}catch(e){}
+ if(Array.isArray(saved))document.querySelectorAll('.adhanPrayer').forEach(el=>{el.checked=saved.includes(el.value)});
+ document.querySelectorAll('.adhanPrayer').forEach(el=>el.addEventListener('change',()=>{
+  localStorage.setItem('hy_adhan_prayers',JSON.stringify(selectedAdhanPrayers()));
+  if(prayerTimesData)scheduleBackgroundAdhan(prayerTimesData);
+ }));
+})();
 
 /* اوقات شرعی: شهر ذخیره‌شده و کش آفلاین همان روز */
 let prayerTimesData=null,prayerTimer=null;
 function prayerCacheKey(dateStr){return 'hy_prayer_cache_'+$('prayerCity').value.trim().toLowerCase()+'_'+$('prayerCountry').value.trim().toLowerCase()+'_'+dateStr+'_'+$('prayerMethod').value}
+async function detectPrayerLocation(){
+ const status=$('prayerLocationStatus');
+ const nativePlugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(nativePlugin?.requestLocationPermission){try{await nativePlugin.requestLocationPermission()}catch(e){status.textContent='اجازهٔ مکان داده نشد؛ برای اوقات شرعی می‌توانی شهر را دستی انتخاب کنی.';return}}
+ if(!navigator.geolocation){status.textContent='GPS در این محیط پشتیبانی نمی‌شود؛ شهر را دستی وارد کن.';return}
+ status.textContent='در حال دریافت موقعیت مکانی...';
+ navigator.geolocation.getCurrentPosition(async position=>{
+  try{
+   const {latitude,longitude}=position.coords;
+   const response=await fetch('https://geocoding-api.open-meteo.com/v1/reverse?latitude='+encodeURIComponent(latitude)+'&longitude='+encodeURIComponent(longitude)+'&language=en&format=json');
+   if(!response.ok)throw Error('سرویس مکان‌یابی پاسخ نداد');
+   const data=await response.json(),place=data.results?.[0];
+   if(!place)throw Error('نام شهر برای این موقعیت پیدا نشد');
+   const city=place.city||place.name||place.locality||place.admin1;
+   const country=place.country;
+   if(!city||!country)throw Error('شهر یا کشور از موقعیت پیدا نشد');
+   $('prayerCity').value=city;$('prayerCountry').value=country;
+   status.textContent='مکان شناسایی شد: '+city+', '+country+'؛ برای ذخیره و دریافت اوقات شرعی، دکمه ذخیره را بزن.';
+   localStorage.setItem('hy_prayer_location_mode','gps');
+  }catch(error){status.textContent='تشخیص خودکار ناموفق بود: '+error.message+'؛ شهر و کشور را دستی وارد کن.'}
+ },error=>{
+  status.textContent='دسترسی GPS داده نشد یا موقعیت در دسترس نیست؛ شهر و کشور را دستی وارد کن.';
+ },{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+}
+function useManualPrayerLocation(){
+ localStorage.setItem('hy_prayer_location_mode','manual');
+ if($('prayerLocationStatus'))$('prayerLocationStatus').textContent='حالت انتخاب دستی فعال است.';
+}
+async function searchPrayerCities(){const input=$('prayerCitySearch'),box=$('prayerCityResults'),q=input?.value.trim();if(!box||!q||q.length<2){if(box)box.innerHTML='';return}box.textContent='در حال جست‌وجوی شهرها...';try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=12&language=fa&format=json');if(!r.ok)throw Error();const data=await r.json();box.innerHTML='';(data.results||[]).forEach(p=>{const b=document.createElement('button');b.type='button';b.className='city-result';b.textContent=[p.name,p.admin1,p.country].filter(Boolean).join('، ');b.onclick=()=>{$('prayerCity').value=p.name;$('prayerCountry').value=p.country||'';input.value=b.textContent;box.textContent='شهر انتخاب شد: '+b.textContent};box.append(b)});if(!box.children.length)box.textContent='شهری پیدا نشد.'}catch(e){box.textContent='جست‌وجوی شهر ناموفق بود.'}}
 function savePrayerLocation(silent=false){
- const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
+  const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
+ if(localStorage.getItem('hy_prayer_location_mode')!=='gps')localStorage.setItem('hy_prayer_location_mode','manual');
  if(!city||!country){if(!silent)alert('شهر و کشور را وارد کن.');return false}
  localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',$('prayerMethod').value);
  localStorage.setItem('hy_prayer_setup_done','1');
@@ -913,23 +1514,146 @@ function completePrayerSetup(){
  $('prayerMethod').value=$('prayerSetupMethod').value;
  if(savePrayerLocation(true)){ $('prayerSetupPanel').style.display='none'; }
 }
-function renderPrayerTimes(timings,offline=false){
- prayerTimesData=timings;const names={Fajr:'اذان صبح',Sunrise:'طلوع آفتاب',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};const box=$('prayerResult');box.innerHTML='';
- Object.keys(names).forEach(key=>{const row=document.createElement('div');row.className='prayer-time';const title=document.createElement('strong');title.textContent=names[key];const time=document.createElement('span');time.textContent=String(timings[key]||'—').slice(0,5);row.append(title,time);box.append(row)});
- $('prayerCityTitle').textContent=$('prayerCity').value.trim();$('prayerDate').textContent='تاریخ: '+new Date().toLocaleDateString('fa-IR');$('prayerCacheStatus').textContent=offline?'اوقات ذخیره‌شده برای امروز؛ نمایش آفلاین':'اوقات امروز دریافت و روی دستگاه ذخیره شد.';startPrayerCountdown();
+function formatPrayerDate(date){
+ const d=String(date.getDate()).padStart(2,'0'),m=String(date.getMonth()+1).padStart(2,'0'),y=date.getFullYear();
+ return d+'-'+m+'-'+y;
 }
-async function getPrayerTimes(){
- const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();if(!city||!country)return alert('شهر و کشور را وارد کن.');
- const now=new Date(),dateString=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');const key=prayerCacheKey(dateString);
- $('prayerResult').textContent='در حال دریافت اوقات شرعی...';
+function persianOccasionLabel(value){
+ const raw=String(value||'').trim(),s=raw.toLowerCase().replace(/[’ʻ]/g,"'");
+ const labels=[
+  [/ashura|10 muharram/,'عاشورای حسینی'],
+  [/1 muharram|islamic new year|new hijri year/,'آغاز سال هجری قمری'],
+  [/mawlid|milad|12 rabi/,'میلاد پیامبر اکرم (ص)'],
+  [/isra.*miraj|27 rajab/,'مبعث پیامبر اکرم (ص)'],
+  [/mid.?sha.?ban|15 sha.?ban/,'ولادت حضرت مهدی (عج)'],
+  [/ramadan begins|1 ramadan|start of ramadan/,'آغاز ماه مبارک رمضان'],
+  [/laylat al.?qadr|night of power|27 ramadan/,'شب قدر'],
+  [/eid al.?fitr|1 shawwal/,'عید سعید فطر'],
+  [/day of arafah|9 dhul.?hijjah/,'روز عرفه'],
+  [/eid al.?adha|10 dhul.?hijjah/,'عید سعید قربان']
+ ];
+ for(const [pattern,label] of labels)if(pattern.test(s))return label;
+ return raw;
+}
+function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
+ const isToday=date.toDateString()===new Date().toDateString();
+ const shownOccasions=holidays&&holidays.length?holidays:deriveCalendarOccasions(date);
+ if(isToday){
+  prayerTimesData=timings;
+  if($('adhanAuto')?.value==='on')scheduleBackgroundAdhan(timings);
+ }
+ const names={Fajr:'صبح',Sunrise:'طلوع',Dhuhr:'ظهر',Asr:'عصر',Sunset:'غروب',Maghrib:'مغرب',Isha:'عشاء',Midnight:'نیمه‌شب'};
+ const box=$('prayerResult');box.innerHTML='';
+ Object.keys(names).forEach(key=>{
+  const row=document.createElement('div');row.className='prayer-time';
+  const title=document.createElement('strong');title.textContent=names[key];
+  const time=document.createElement('span');time.textContent=String(timings[key]||'—').slice(0,5);
+  row.append(title,time);box.append(row);
+ });
+ $('prayerCityTitle').textContent=$('prayerCity').value.trim();
+ if($('homePrayerCity'))$('homePrayerCity').textContent=$('prayerCity').value.trim()?$('prayerCity').value.trim()+' ▾':'انتخاب شهر';
+ $('prayerDate').textContent='تاریخ انتخاب‌شده: '+date.toLocaleDateString('fa-IR');
+ $('prayerCacheStatus').textContent=offline?'اوقات ذخیره‌شده آفلاین':'اوقات شرعی دریافت و روی دستگاه ذخیره شد.';
+ const homePrayer=$('homePrayerTimes'),homeOccasion=$('homeOccasion');
+ if(isToday){
+  if(homePrayer){
+   homePrayer.innerHTML='';
+   Object.keys(names).forEach(key=>{
+    const row=document.createElement('div');row.className='prayer-time';
+    const a=document.createElement('strong');a.textContent=names[key];
+    const b=document.createElement('span');b.textContent=String(timings[key]||'—').slice(0,5);
+    row.append(a,b);homePrayer.append(row);
+   });
+  }
+  if(homeOccasion)homeOccasion.textContent=shownOccasions.length?'مناسبت امروز: '+shownOccasions.map(persianOccasionLabel).join('، '):'مناسبت ویژه‌ای برای امروز ثبت نشده است.';
+ }
+ const occasionBox=$('calendarOccasions');
+ if(occasionBox){
+  occasionBox.innerHTML='';
+  if(shownOccasions.length){
+   shownOccasions.forEach(name=>{const row=document.createElement('div');row.className='entry';row.textContent='📌 '+persianOccasionLabel(name);occasionBox.append(row)});
+  }else occasionBox.textContent='برای این تاریخ مناسبت شناخته‌شده‌ای ثبت نشده است.';
+ }
+ if(isToday){startPrayerCountdown();scheduleBackgroundAdhan(timings);}
+}
+function deriveCalendarOccasions(date){
  try{
-  const method=$('prayerMethod').value;const url='https://api.aladhan.com/v1/timingsByCity/'+dateString+'?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method='+encodeURIComponent(method)+'&school=0';
-  const response=await fetch(url);if(!response.ok)throw Error('پاسخ سرویس معتبر نیست');const data=await response.json();if(data.code!==200)throw Error('اطلاعات اوقات شرعی دریافت نشد.');
-  const timings=data.data.timings;localStorage.setItem(key,JSON.stringify({timings,savedAt:Date.now(),date:dateString}));localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',method);renderPrayerTimes(timings,false);
- }catch(e){const cached=localStorage.getItem(key);if(cached){try{renderPrayerTimes(JSON.parse(cached).timings,true)}catch(x){$('prayerResult').textContent='دریافت ناموفق بود و داده ذخیره‌شده قابل خواندن نیست.'}}else $('prayerResult').textContent='دریافت ناموفق بود و برای امروز داده آفلاین ذخیره‌شده‌ای وجود ندارد. '+e.message}
+  const parts=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'}).formatToParts(date);
+  const day=Number(parts.find(x=>x.type==='day')?.value),month=Number(parts.find(x=>x.type==='month')?.value);
+  const events={
+   '1-1':['آغاز سال هجری قمری'],'10-1':['عاشورای حسینی'],'20-2':['اربعین حسینی'],
+   '17-3':['میلاد پیامبر اکرم (ص) و امام جعفر صادق (ع)'],'27-7':['مبعث پیامبر اکرم (ص)'],
+   '13-7':['ولادت امام علی (ع)'],'3-8':['ولادت امام حسین (ع)'],'4-8':['ولادت حضرت ابوالفضل (ع)'],
+   '5-8':['ولادت امام سجاد (ع)'],'15-8':['ولادت امام مهدی (عج)'],
+   '1-9':['آغاز ماه مبارک رمضان'],'19-9':['شب قدر'],'21-9':['شب قدر'],'23-9':['شب قدر'],
+   '1-10':['عید سعید فطر'],'25-10':['شهادت امام جعفر صادق (ع)'],
+   '9-12':['روز عرفه'],'10-12':['عید سعید قربان'],'18-12':['عید غدیر خم'],'24-12':['روز مباهله']
+  };
+  return events[day+'-'+month]||[];
+ }catch(e){return []}
 }
-function loadCachedPrayerTimes(){const now=new Date(),dateString=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');const key=prayerCacheKey(dateString),raw=localStorage.getItem(key);if(raw){try{renderPrayerTimes(JSON.parse(raw).timings,true)}catch(e){}}}
-function startPrayerCountdown(){if(prayerTimer)clearInterval(prayerTimer);function update(){if(!prayerTimesData)return;const keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'],labels={Fajr:'اذان صبح',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};const now=new Date();let next=null;for(const key of keys){const parts=String(prayerTimesData[key]||'').split(':');if(parts.length<2)continue;const target=new Date();target.setHours(Number(parts[0]),Number(parts[1]),0,0);if(target>now){next={key,target};break}}if(!next){$('nextPrayer').textContent='زمان‌های امروز تمام شده؛ برای فردا دوباره دریافت کن.';$('prayerCountdown').textContent='--:--:--';return}const diff=Math.max(0,Math.floor((next.target-now)/1000));$('nextPrayer').textContent='زمان باقی‌مانده تا '+labels[next.key];$('prayerCountdown').textContent=fmtClock(diff);const auto=$('adhanAuto').value==='on',enabled=selectedAdhanPrayers().includes(next.key),lastKey='hy_last_adhan_'+next.key;if(auto&&enabled&&diff===0&&localStorage.getItem(lastKey)!==now.toDateString()){$('adhanAudio').play().catch(()=>{});localStorage.setItem(lastKey,now.toDateString())}}update();prayerTimer=setInterval(update,1000)}
+function translateOccasionToPersian(name){
+ const value=String(name||'').trim();
+ const key=value.toLowerCase().replace(/[_-]+/g,' ').replace(/\\s+/g,' ');
+ const map={
+  'ashura':'عاشورای حسینی','day of ashura':'عاشورای حسینی',
+  'arbaeen':'اربعین حسینی','arbaeen day':'اربعین حسینی',
+  'mawlid al nabi':'میلاد پیامبر اکرم (ص)','mawlid an nabi':'میلاد پیامبر اکرم (ص)','prophet muhammad birthday':'میلاد پیامبر اکرم (ص)',
+  'isra and miraj':'مبعث و معراج پیامبر (ص)','lailat al miraj':'شب معراج پیامبر (ص)',
+  'laylat al qadr':'شب قدر','night of power':'شب قدر',
+  'eid al fitr':'عید سعید فطر','eid ul fitr':'عید سعید فطر',
+  'eid al adha':'عید سعید قربان','eid ul adha':'عید سعید قربان',
+  'islamic new year':'آغاز سال نو قمری','first of muharram':'آغاز ماه محرم',
+  'day of arafah':'روز عرفه','lailat al baraat':'شب برات'
+ };
+ return map[key]||value;
+}
+async function getPrayerTimesForDate(date,options={}){
+ const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
+ if(!city||!country){$('prayerResult').textContent='برای نمایش اوقات شرعی، ابتدا شهر و کشور را در تنظیمات ثبت کن.';return}
+ const dateString=formatPrayerDate(date),key=prayerCacheKey(dateString),force=!!options.force;
+ if(!force){
+  const cached=localStorage.getItem(key);
+  if(cached){
+   try{
+    const item=JSON.parse(cached);
+    if(Date.now()-(item.savedAt||0)<365*24*60*60*1000){renderPrayerTimes(item.timings,true,date,item.holidays||[]);return}
+   }catch(e){}
+  }
+ }
+ $('prayerResult').textContent='در حال دریافت اوقات شرعی تاریخ انتخاب‌شده...';
+ try{
+  const method=$('prayerMethod').value;
+  const url='https://api.aladhan.com/v1/timingsByCity/'+dateString+'?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method='+encodeURIComponent(method)+'&school=0';
+  const response=await fetch(url);if(!response.ok)throw Error('پاسخ سرویس معتبر نیست');
+  const data=await response.json();if(data.code!==200)throw Error('اطلاعات اوقات شرعی دریافت نشد.');
+  const timings=data.data.timings,holidays=(data.data.date?.hijri?.holidays||[]).map(translateOccasionToPersian);
+  localStorage.setItem(key,JSON.stringify({timings,holidays,savedAt:Date.now(),date:dateString,year:new Date().getFullYear()}));
+  localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',method);
+  renderPrayerTimes(timings,false,date,holidays);
+ }catch(e){
+  const cached=localStorage.getItem(key);
+  if(cached){try{const item=JSON.parse(cached);renderPrayerTimes(item.timings,true,date,item.holidays||[])}catch(x){$('prayerResult').textContent='داده آفلاین قابل خواندن نیست.'}}
+  else {$('prayerResult').textContent='دریافت ناموفق بود و داده آفلاین این تاریخ وجود ندارد. '+e.message;if($('calendarOccasions'))$('calendarOccasions').textContent='مناسبت‌ها برای این تاریخ در حالت آفلاین ذخیره نشده‌اند.'}
+ }
+}
+async function getPrayerTimes(){return getPrayerTimesForDate(new Date(),{force:true})}
+function loadCachedPrayerTimes(){return getPrayerTimesForDate(selectedCalendarDate)}
+function startPrayerCountdown(){
+ if(prayerTimer)clearInterval(prayerTimer);
+ function update(){
+  if(!prayerTimesData)return;
+  const keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'],labels={Fajr:'اذان صبح',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};
+  const now=new Date();let next=null;
+  for(const key of keys){const parts=String(prayerTimesData[key]||'').split(':');if(parts.length<2)continue;const target=new Date();target.setHours(Number(parts[0]),Number(parts[1]),0,0);if(target>now){next={key,target};break}}
+  if(!next){$('nextPrayer').textContent='زمان‌های امروز تمام شده‌اند.';$('prayerCountdown').textContent='--:--:--';return}
+  const diff=Math.max(0,Math.floor((next.target-now)/1000));
+  $('nextPrayer').textContent='زمان باقی‌مانده تا '+labels[next.key];$('prayerCountdown').textContent=fmtClock(diff);
+  const auto=$('adhanAuto').value==='on',enabled=selectedAdhanPrayers().includes(next.key),lastKey='hy_last_adhan_'+next.key;
+  if(auto&&enabled&&diff===0&&localStorage.getItem(lastKey)!==now.toDateString()){$('adhanAudio').play().catch(()=>{});localStorage.setItem(lastKey,now.toDateString())}
+ }
+ update();prayerTimer=setInterval(update,1000);
+}
 
 /* قرآن */
 let quranData=null,quranReciters=null,quranFontSize=27,quranNight=false,quranLoading=false;
@@ -940,6 +1664,30 @@ const translationNames={
  ghomshei:'ترجمه: مهدی الهی قمشه‌ای'
 };
 const translationCache={};
+const QURAN_DB_NAME='HamrahYarQuran',QURAN_STORE='downloads';
+function openQuranDatabase(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(QURAN_DB_NAME,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(QURAN_STORE))req.result.createObjectStore(QURAN_STORE)};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function saveQuranDownload(key,value){
+ const db=await openQuranDatabase();
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction(QURAN_STORE,'readwrite');tx.objectStore(QURAN_STORE).put(value,key);
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+ });
+ db.close();
+}
+async function getQuranDownload(key){
+ const db=await openQuranDatabase();
+ const value=await new Promise((resolve,reject)=>{
+  const req=db.transaction(QURAN_STORE,'readonly').objectStore(QURAN_STORE).get(key);
+  req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
+ });
+ db.close();return value;
+}
 
 async function fetchJson(path){
  const r=await fetch(new URL(path,document.baseURI).toString());
@@ -994,9 +1742,51 @@ function restoreLastSurah(){
 async function getTranslation(surah,id){
  const edition=translationEditions[id];if(!edition)return null;
  const key=edition+'_'+surah;if(translationCache[key])return translationCache[key];
+ const saved=await getQuranDownload('translation_'+key);
+ if(saved){translationCache[key]=saved;return saved}
  const r=await fetch('https://api.alquran.cloud/v1/surah/'+surah+'/'+edition);
+ if(!r.ok)throw Error('ترجمه دریافت نشد.');
  const j=await r.json();if(j.code!==200)throw Error('ترجمه دریافت نشد.');
- translationCache[key]=j.data.ayahs;return translationCache[key];
+ translationCache[key]=j.data.ayahs;
+ return translationCache[key];
+}
+async function downloadQuranTranslation(){
+ const surah=Number($('quranSurah').value),id=$('quranTranslation').value;
+ if(!surah||!id)return alert('ابتدا سوره و ترجمه را انتخاب کن.');
+ $('quranAudioStatus').textContent='در حال دریافت و ذخیره ترجمه...';
+ try{
+  const verses=await getTranslation(surah,id);
+  await saveQuranDownload('translation_'+translationEditions[id]+'_'+surah,verses);
+  $('quranAudioStatus').textContent='ترجمه این سوره روی دستگاه ذخیره شد و آفلاین قابل استفاده است.';
+ }catch(e){$('quranAudioStatus').textContent='دانلود ترجمه ناموفق بود: '+e.message}
+}
+
+async function downloadAllQuranTranslation(){
+ const id=$('quranTranslation').value;
+ if(!id||!translationEditions[id])return alert('ابتدا یکی از ترجمه‌ها را انتخاب کن.');
+ if(!quranData?.surahs?.length)return alert('ابتدا فهرست قرآن را بارگذاری کن.');
+ const surahs=quranData.surahs,edition=translationEditions[id];
+ const button=document.querySelector('[onclick="downloadAllQuranTranslation()"]');
+ if(button)button.disabled=true;
+ let completed=0,failed=[];
+ try{
+  for(const [index,surah] of surahs.entries()){
+   const number=Number(surah.number);
+   $('quranAudioStatus').textContent='دانلود ترجمهٔ '+translationNames[id]+' — سورهٔ '+number+' از '+surahs.length+'؛ '+completed+' سوره ذخیره شده';
+   try{
+    const verses=await getTranslation(number,id);
+    if(!Array.isArray(verses)||!verses.length)throw Error('متن ترجمه خالی است');
+    await saveQuranDownload('translation_'+edition+'_'+number,verses);
+    completed++;
+   }catch(error){failed.push(number)}
+   if(index<surahs.length-1)await new Promise(resolve=>setTimeout(resolve,150));
+  }
+  $('quranAudioStatus').textContent=failed.length
+   ? 'دانلود پایان یافت: '+completed+' سوره ذخیره شد؛ '+failed.length+' سوره ناموفق بود ('+failed.slice(0,20).join('، ')+'). برای موارد ناموفق دوباره تلاش کن.'
+   : 'ترجمهٔ کامل '+translationNames[id]+' برای هر ۱۱۴ سوره ذخیره شد و آفلاین قابل استفاده است.';
+ }catch(error){
+  $('quranAudioStatus').textContent='دانلود کامل متوقف شد: '+error.message+'؛ سوره‌های ذخیره‌شده باقی می‌مانند.';
+ }finally{if(button)button.disabled=false}
 }
 async function showSurah(){
  if(!quranData)return;
@@ -1062,25 +1852,38 @@ function showBookmarks(){
   d.append(t,a,b);box.append(d);
  });
 }
-function playSurah(){
+async function downloadQuranAudio(){
+ const n=Number($('quranSurah').value),id=$('quranReciter').value,edition=quranOnlineAudio[id];
+ if(!n||!edition)return alert('برای این قاری و سوره منبع صوتی فعال نیست.');
+ $('quranAudioStatus').textContent='در حال دانلود فایل صوتی کامل سوره...';
+ try{
+  const url='https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3';
+  const response=await fetch(url);if(!response.ok)throw Error('فایل صوتی دریافت نشد.');
+  const blob=await response.blob();if(!blob.size)throw Error('فایل صوتی خالی است.');
+  await saveQuranDownload('audio_'+id+'_'+n,blob);
+  $('quranAudioStatus').textContent='فایل صوتی کامل سوره روی دستگاه ذخیره شد؛ پخش آفلاین آماده است.';
+ }catch(e){$('quranAudioStatus').textContent='دانلود صوت ناموفق بود: '+e.message}
+}
+async function playSurah(){
  const n=Number($('quranSurah').value);
  if(!n)return alert('ابتدا یک سوره انتخاب کن.');
  const id=$('quranReciter').value,edition=quranOnlineAudio[id];
- if(!edition){
-  $('quranAudioStatus').textContent='برای این قاری هنوز منبع صوت آنلاینِ تأییدشده‌ای در برنامه تنظیم نشده است.';
-  return alert('صوت آنلاین این قاری فعلاً در دسترس نیست.');
- }
- const audio=$('quranAudio');
- audio.pause();audio.removeAttribute('src');audio.load();
- audio.src='https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3';
- $('quranAudioStatus').textContent='در حال آماده‌سازی پخش آنلاین؛ برای دریافت صوت اینترنت لازم است.';
- audio.load();
- audio.play().then(()=>{
-  $('quranAudioStatus').textContent='در حال پخش آنلاین سوره با صدای '+$('quranReciter').selectedOptions[0].textContent+'؛ منبع: Al Quran Cloud CDN.';
- }).catch(()=>{
-  $('quranAudioStatus').textContent='پخش شروع نشد؛ اتصال اینترنت یا دسترسی به منبع صوت را بررسی کن.';
- });
+ if(!edition){$('quranAudioStatus').textContent='برای این قاری منبع صوت آنلاین تأییدشده‌ای تنظیم نشده است.';return}
+ const audio=$('quranAudio');audio.pause();audio.removeAttribute('src');audio.load();
+ try{
+  const saved=await getQuranDownload('audio_'+id+'_'+n);
+  if(saved){
+   if(currentQuranAudioUrl)URL.revokeObjectURL(currentQuranAudioUrl);
+   currentQuranAudioUrl=URL.createObjectURL(saved);audio.src=currentQuranAudioUrl;
+   $('quranAudioStatus').textContent='در حال پخش فایل ذخیره‌شده آفلاین.';
+  }else{
+   audio.src='https://cdn.islamic.network/quran/audio-surah/'+edition.bitrate+'/'+edition.edition+'/'+n+'.mp3';
+   $('quranAudioStatus').textContent='در حال پخش آنلاین؛ برای پخش آفلاین دکمه دانلود را بزن.';
+  }
+  audio.load();await audio.play();
+ }catch(e){$('quranAudioStatus').textContent='پخش شروع نشد؛ اتصال اینترنت یا فایل دانلودشده را بررسی کن.'}
 }
+let currentQuranAudioUrl=null;
 $('quranAudio').addEventListener('ended',()=>{$('quranAudioStatus').textContent='پخش سوره به پایان رسید.'});
 $('quranAudio').addEventListener('error',()=>{$('quranAudioStatus').textContent='دریافت صوت ناموفق بود؛ ممکن است این فایل موقتاً در دسترس نباشد.'});
 function stopQuran(){const audio=$('quranAudio');audio.pause();audio.currentTime=0;$('quranAudioStatus').textContent='پخش متوقف شد.'}
@@ -1231,12 +2034,39 @@ function clearAppData(){
  alert('اطلاعات برنامه پاک شد.');location.reload();
 }
 
+
+async function startFirstRunPermissions(){
+ const status=$('hyFirstRunStatus'),plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ try{
+  status.textContent='۱ از ۳: درخواست دسترسی مکان برای تشخیص شهر...';
+  if(plugin?.requestLocationPermission){try{await plugin.requestLocationPermission()}catch(locationError){status.textContent='اجازهٔ مکان داده نشد؛ می‌توانی شهر را دستی انتخاب کنی. ادامهٔ دسترسی‌ها بررسی می‌شود.';}}
+  if(navigator.geolocation)await new Promise(resolve=>navigator.geolocation.getCurrentPosition(async pos=>{
+   try{
+    const url='https://geocoding-api.open-meteo.com/v1/reverse?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&language=en&format=json';
+    const res=await fetch(url);if(!res.ok)throw Error('geocoding failed');
+    const data=await res.json(),place=data.results?.[0];
+    if(place){const city=place.city||place.name||place.locality||place.admin1,country=place.country;if(city&&country){$('prayerCity').value=city;$('prayerCountry').value=country;$('prayerSetupCity').value=city;$('prayerSetupCountry').value=country;localStorage.setItem('hy_prayer_location_mode','gps');savePrayerLocation(true);}}
+   }catch(e){} resolve();
+  },()=>resolve(),{enableHighAccuracy:false,timeout:12000,maximumAge:300000}));
+  status.textContent='۲ از ۳: بررسی اجازهٔ اعلان‌ها...';
+  if(plugin?.requestCalendarNotificationPermission){try{await plugin.requestCalendarNotificationPermission()}catch(notificationError){status.textContent='اجازهٔ اعلان داده نشد؛ می‌توانی بعداً از تنظیمات گوشی فعالش کنی.';}}
+  else if('Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
+  status.textContent='۳ از ۳: بررسی هشدارهای دقیق...';
+  if(plugin?.canScheduleExactAlarms){const alarm=await plugin.canScheduleExactAlarms();if(!alarm?.allowed){status.textContent='صفحهٔ تنظیم هشدار دقیق باز می‌شود. اجازه را برای همراه‌یار فعال کن و به برنامه برگرد.';if(plugin.openExactAlarmSettings)await plugin.openExactAlarmSettings();return;}}
+  localStorage.setItem('hy_first_run_permissions_done','1');$('hyFirstRun').style.display='none';
+ }catch(error){status.textContent='برخی دسترسی‌ها داده نشدند یا قابل درخواست نبودند. از تنظیمات برنامه دوباره تلاش کن. '+(error?.message||'');}
+}
+function skipFirstRunPermissions(){localStorage.setItem('hy_first_run_permissions_skipped','1');$('hyFirstRun').style.display='none';}
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible')return;const plugin=window.Capacitor?.Plugins?.AdhanBackground;if(plugin?.canScheduleExactAlarms&&localStorage.getItem('hy_first_run_permissions_skipped')!=='1'){try{const a=await plugin.canScheduleExactAlarms();if(a?.allowed){localStorage.setItem('hy_first_run_permissions_done','1');$('hyFirstRun').style.display='none';}}catch(e){}}});
+function maybeShowFirstRun(){if(!localStorage.getItem('hy_first_run_permissions_done')&&!localStorage.getItem('hy_first_run_permissions_skipped'))$('hyFirstRun').style.display='flex';}
+
 /* بازیابی تنظیمات */
 $('adhanAuto').value=localStorage.getItem('hy_adhan_auto')||'off';
 $('adhanAuto').addEventListener('change',()=>localStorage.setItem('hy_adhan_auto',$('adhanAuto').value));
 $('adhanVolume').value=localStorage.getItem('hy_adhan_volume')||'80';
 $('adhanAudio').volume=Number($('adhanVolume').value)/100;
 $('adhanVolume').addEventListener('change',()=>localStorage.setItem('hy_adhan_volume',$('adhanVolume').value));
+restoreAdhanFile();
 
 /* بازیابی شهر و تنظیمات کاربر */
 (function initUserPreferences(){
@@ -1251,10 +2081,12 @@ $('adhanVolume').addEventListener('change',()=>localStorage.setItem('hy_adhan_vo
   $('prayerSetupMethod').value=method;
  }else if(city && country){
   $('prayerCityTitle').textContent=city;
+  if($('homePrayerCity'))$('homePrayerCity').textContent=city+' ▾';
   loadCachedPrayerTimes();
   getPrayerTimes();
  }
  loadAppSettings();
+
 })();
 
 let lastPrayerRefreshDate='';
@@ -1264,12 +2096,14 @@ function refreshPrayerForNewDay(){
  if(today!==lastPrayerRefreshDate){lastPrayerRefreshDate=today;getPrayerTimes();}
 }
 setInterval(refreshPrayerForNewDay,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPrayerForNewDay();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPrayerForNewDay();syncNativeCalendarReminders().catch(e=>console.warn('Reminder reschedule failed',e));}});
 
 /* سرویس آفلاین */
 if('serviceWorker' in navigator){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.log(e)));
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js').catch(e=>console.log(e));maybeShowFirstRun();});
 }
 </script>
+
+<div id="hyFirstRun" role="dialog" aria-modal="true" aria-labelledby="hyFirstRunTitle"><div class="first-run-card"><h2 id="hyFirstRunTitle">به همراه‌یار خوش آمدی</h2><p>برای اینکه امکانات برنامه از همان ابتدا درست کار کنند، دسترسی‌های لازم را با اجازهٔ خودت فعال می‌کنیم. هر دسترسی فقط برای کاربرد نوشته‌شده استفاده می‌شود.</p><ul><li><b>مکان (GPS):</b> تشخیص شهر و محاسبهٔ اوقات شرعی؛ امکان انتخاب دستی شهر هم وجود دارد.</li><li><b>اعلان‌ها:</b> نمایش اعلان اذان و یادآوری‌ها.</li><li><b>هشدارهای دقیق:</b> اجرای اذان در ساعت مقرر، حتی وقتی برنامه باز نیست؛ اندروید برای این مورد صفحهٔ تنظیمات جداگانه دارد.</li></ul><p>هیچ دسترسی‌ای بدون تأیید تو فعال نمی‌شود. می‌توانی هر زمان از تنظیمات گوشی آن را تغییر بدهی.</p><button class="first-run-action" type="button" onclick="startFirstRunPermissions()">ادامه و بررسی دسترسی‌ها</button><div id="hyFirstRunStatus" class="first-run-status" aria-live="polite"></div><button class="btn secondary" type="button" style="width:100%" onclick="skipFirstRunPermissions()">فعلاً بعداً</button></div></div>
 </body>
 </html>
