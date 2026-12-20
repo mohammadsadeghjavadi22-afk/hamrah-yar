@@ -1,129 +1,200 @@
 package ir.hamrahyar.app;
 
-import android.app.DownloadManager;
 import android.content.Context;
-import android.content.Intent;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Environment;
+import android.text.Html;
 import android.util.Log;
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @CapacitorPlugin(name = "MafatihDownload")
 public class MafatihDownloadPlugin extends Plugin {
-    private static final String TAG = "MafatihDownload";
-    private static final String PREFS = "hamrah_yar_mafatih";
-    private static final String KEY_ID = "download_id";
-    private static final String PDF_URL = "https://upload.wikimedia.org/wikipedia/commons/f/f0/%DA%A9%D8%AA%D8%A7%D8%A8_%D9%85%D9%81%D8%A7%D8%AA%DB%8C%D8%AD_%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D9%86.pdf";
+    private static final String TAG = "MafatihOffline";
+    private static final String PREFS = "hamrah_yar_mafatih_text";
+    private static final String BASE_URL = "https://persianquran.com/dua/mafatih/";
+    private static final Pattern ANCHOR = Pattern.compile("<a\\b[^>]*href\\s*=\\s*[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
+    private static final Pattern PAGE_PATH = Pattern.compile("^/dua/mafatih/(\\d+)/?$");
+    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
+    private volatile boolean downloading = false;
 
-    private long savedId() {
-        return getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(KEY_ID, -1L);
+    private File dataDir() {
+        File dir = new File(getContext().getFilesDir(), "mafatih_text");
+        if (!dir.exists()) dir.mkdirs();
+        return dir;
     }
 
-    private Cursor query(long id) {
-        DownloadManager manager = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
-        if (manager == null || id < 0) return null;
-        return manager.query(new DownloadManager.Query().setFilterById(id));
-    }
-
-    @PluginMethod
-    public void download(PluginCall call) {
+    private String readUrl(String address) throws Exception {
+        HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
+        connection.setRequestMethod("GET");
+        connection.setConnectTimeout(20000);
+        connection.setReadTimeout(30000);
+        connection.setInstanceFollowRedirects(true);
+        connection.setRequestProperty("User-Agent", "HamrahYar/1.0 (offline reader; source attribution: persianquran.com)");
+        connection.setRequestProperty("Accept", "text/html,application/xhtml+xml");
         try {
-            DownloadManager manager = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
-            if (manager == null) {
-                call.reject("سرویس دانلود اندروید در دسترس نیست.");
-                return;
+            int code = connection.getResponseCode();
+            if (code < 200 || code >= 300) throw new Exception("HTTP " + code + " for " + address);
+            try (InputStream input = connection.getInputStream(); ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+                byte[] buffer = new byte[16384];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                return output.toString("UTF-8");
             }
-            long existing = savedId();
-            try (Cursor cursor = query(existing)) {
-                if (cursor != null && cursor.moveToFirst()) {
-                    int status = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
-                    if (status == DownloadManager.STATUS_PENDING || status == DownloadManager.STATUS_RUNNING || status == DownloadManager.STATUS_PAUSED || status == DownloadManager.STATUS_SUCCESSFUL) {
-                        JSObject result = new JSObject();
-                        result.put("downloadId", existing);
-                        call.resolve(result);
-                        return;
-                    }
-                }
-            }
-            DownloadManager.Request request = new DownloadManager.Request(Uri.parse(PDF_URL));
-            request.setTitle("مفاتیح‌الجنان");
-            request.setDescription("دریافت نسخهٔ اسکن‌شده برای مطالعهٔ آفلاین");
-            request.setMimeType("application/pdf");
-            request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-            request.setAllowedOverMetered(true);
-            request.setAllowedOverRoaming(false);
-            request.setDestinationInExternalFilesDir(getContext(), Environment.DIRECTORY_DOWNLOADS, "Mafatih-al-Jinan.pdf");
-            long id = manager.enqueue(request);
-            getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putLong(KEY_ID, id).apply();
-            JSObject result = new JSObject();
-            result.put("downloadId", id);
-            call.resolve(result);
-        } catch (Exception e) {
-            Log.e(TAG, "Unable to enqueue Mafatih download", e);
-            call.reject("شروع دانلود مفاتیح‌الجنان ناموفق بود.", e);
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private String safeTitle(String html) {
+        String plain = html.replaceAll("(?is)<script.*?</script>", "")
+                .replaceAll("(?is)<style.*?</style>", "")
+                .replaceAll("(?s)<[^>]+>", " ")
+                .replace("&nbsp;", " ").replace("&#8217;", "'").replace("&amp;", "&")
+                .replaceAll("\\s+", " ").trim();
+        if (android.os.Build.VERSION.SDK_INT >= 24) plain = Html.fromHtml(plain, Html.FROM_HTML_MODE_LEGACY).toString().trim();
+        return plain;
+    }
+
+    private JSONArray parseIndex(String html) throws Exception {
+        JSONArray pages = new JSONArray();
+        java.util.HashSet<String> seen = new java.util.HashSet<>();
+        Matcher matcher = ANCHOR.matcher(html);
+        while (matcher.find()) {
+            String href = matcher.group(1);
+            URI uri = URI.create(BASE_URL).resolve(href);
+            if (!"persianquran.com".equalsIgnoreCase(uri.getHost())) continue;
+            Matcher path = PAGE_PATH.matcher(uri.getPath());
+            if (!path.matches()) continue;
+            String id = path.group(1);
+            if (!seen.add(id)) continue;
+            JSONObject item = new JSONObject();
+            item.put("id", id);
+            item.put("title", safeTitle(matcher.group(2)));
+            item.put("url", uri.toString());
+            pages.put(item);
+        }
+        if (pages.length() == 0) throw new Exception("هیچ صفحه‌ای از فهرست مفاتیح شناسایی نشد.");
+        return pages;
+    }
+
+    private void saveText(File file, String value) throws Exception {
+        try (FileOutputStream output = new FileOutputStream(file)) {
+            output.write(value.getBytes(StandardCharsets.UTF_8));
+            output.flush();
         }
     }
 
     @PluginMethod
-    public void getDownloadStatus(PluginCall call) {
-        long id = savedId();
-        JSObject result = new JSObject();
-        if (id < 0) {
-            result.put("state", "not_started");
-            result.put("progress", 0);
-            call.resolve(result);
+    public void downloadTextOffline(PluginCall call) {
+        if (downloading) {
+            call.resolve();
             return;
         }
-        try (Cursor cursor = query(id)) {
-            if (cursor == null || !cursor.moveToFirst()) {
-                result.put("state", "failed");
-                result.put("progress", 0);
-                call.resolve(result);
+        downloading = true;
+        getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putString("state", "preparing").putString("error", "").apply();
+        call.resolve();
+        EXECUTOR.execute(() -> {
+            try {
+                String indexHtml = readUrl(BASE_URL);
+                JSONArray pages = parseIndex(indexHtml);
+                saveText(new File(dataDir(), "index.html"), indexHtml);
+                saveText(new File(dataDir(), "pages.json"), pages.toString());
+                int total = pages.length();
+                getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                        .putInt("total", total).putInt("done", 0).putString("state", "downloading").apply();
+                AtomicInteger done = new AtomicInteger(0);
+                for (int i = 0; i < total; i++) {
+                    JSONObject item = pages.getJSONObject(i);
+                    String id = item.getString("id");
+                    File pageFile = new File(dataDir(), id + ".html");
+                    if (!pageFile.exists() || pageFile.length() == 0) {
+                        String html = readUrl(item.getString("url"));
+                        saveText(pageFile, html);
+                    }
+                    int count = done.incrementAndGet();
+                    getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("done", count).apply();
+                }
+                getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("state", "complete").apply();
+            } catch (Exception e) {
+                Log.e(TAG, "Offline text download failed", e);
+                getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                        .putString("state", "failed").putString("error", e.getMessage() == null ? "خطای دریافت محتوا" : e.getMessage()).apply();
+            } finally {
+                downloading = false;
+            }
+        });
+    }
+
+    @PluginMethod
+    public void getTextStatus(PluginCall call) {
+        android.content.SharedPreferences prefs = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        JSObject result = new JSObject();
+        result.put("state", prefs.getString("state", "not_started"));
+        result.put("downloadedPages", prefs.getInt("done", 0));
+        result.put("totalPages", prefs.getInt("total", 0));
+        result.put("error", prefs.getString("error", ""));
+        call.resolve(result);
+    }
+
+    @PluginMethod
+    public void getOfflineIndex(PluginCall call) {
+        try {
+            File index = new File(dataDir(), "pages.json");
+            if (!index.exists()) {
+                call.resolve(new JSObject().put("pages", new JSArray()));
                 return;
             }
-            int status = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
-            long downloaded = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
-            long total = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
-            String state = "failed";
-            if (status == DownloadManager.STATUS_PENDING) state = "pending";
-            else if (status == DownloadManager.STATUS_RUNNING) state = "running";
-            else if (status == DownloadManager.STATUS_PAUSED) state = "paused";
-            else if (status == DownloadManager.STATUS_SUCCESSFUL) state = "successful";
-            int progress = total > 0 ? (int) Math.min(100, (downloaded * 100L) / total) : -1;
-            result.put("state", state);
-            result.put("progress", progress);
-            result.put("downloadedBytes", downloaded);
-            result.put("totalBytes", total);
+            JSONArray pages = new JSONArray(new String(java.nio.file.Files.readAllBytes(index.toPath()), StandardCharsets.UTF_8));
+            JSObject result = new JSObject();
+            result.put("pages", JSArray.from(pages));
+            result.put("available", true);
             call.resolve(result);
         } catch (Exception e) {
-            call.reject("خواندن وضعیت دانلود ناموفق بود.", e);
+            call.reject("فهرست آفلاین مفاتیح خوانده نشد.", e);
         }
     }
 
     @PluginMethod
-    public void openDownloaded(PluginCall call) {
-        long id = savedId();
+    public void readOfflinePage(PluginCall call) {
+        String id = call.getString("id", "");
+        if (!id.matches("\\d+")) {
+            call.reject("شناسه صفحه معتبر نیست.");
+            return;
+        }
         try {
-            DownloadManager manager = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
-            Uri uri = manager == null ? null : manager.getUriForDownloadedFile(id);
-            if (uri == null) {
-                call.reject("فایل مفاتیح هنوز دانلود نشده است.");
+            File page = new File(dataDir(), id + ".html");
+            if (!page.exists()) {
+                call.reject("این بخش هنوز ذخیره نشده است.");
                 return;
             }
-            Intent view = new Intent(Intent.ACTION_VIEW);
-            view.setDataAndType(uri, "application/pdf");
-            view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            Intent chooser = Intent.createChooser(view, "بازکردن مفاتیح‌الجنان");
-            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            getContext().startActivity(chooser);
-            call.resolve();
+            String html = new String(java.nio.file.Files.readAllBytes(page.toPath()), StandardCharsets.UTF_8);
+            JSObject result = new JSObject();
+            result.put("html", html);
+            call.resolve(result);
         } catch (Exception e) {
-            call.reject("برای بازکردن PDF، یک برنامهٔ نمایش PDF نصب یا فعال کن.", e);
+            call.reject("خواندن صفحه آفلاین ناموفق بود.", e);
         }
     }
 }
