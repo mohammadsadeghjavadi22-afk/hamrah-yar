@@ -18,8 +18,21 @@ import org.json.JSONObject;
 import org.json.JSONArray;
 import android.app.AlarmManager;
 
-@CapacitorPlugin(name = "AdhanBackground", permissions = { @com.getcapacitor.annotation.Permission(alias = "notifications", strings = { android.Manifest.permission.POST_NOTIFICATIONS }) })
+@CapacitorPlugin(name = "AdhanBackground", permissions = { @com.getcapacitor.annotation.Permission(alias = "notifications", strings = { android.Manifest.permission.POST_NOTIFICATIONS }), @com.getcapacitor.annotation.Permission(alias = "location", strings = { android.Manifest.permission.ACCESS_COARSE_LOCATION, android.Manifest.permission.ACCESS_FINE_LOCATION }) })
 public class AdhanBackgroundPlugin extends Plugin {
+
+    @PluginMethod
+    public void requestLocationPermission(PluginCall call) {
+        if (hasPermission("location")) call.resolve();
+        else requestPermissionForAlias("location", call, "locationPermissionCallback");
+    }
+
+    @com.getcapacitor.annotation.PermissionCallback
+    private void locationPermissionCallback(PluginCall call) {
+        if (hasPermission("location")) call.resolve();
+        else call.reject("اجازهٔ مکان داده نشد؛ برای اوقات شرعی می‌توانی شهر را دستی انتخاب کنی.");
+    }
+
     @PluginMethod
     public void saveAudio(PluginCall call) {
         String data = call.getString("base64");
