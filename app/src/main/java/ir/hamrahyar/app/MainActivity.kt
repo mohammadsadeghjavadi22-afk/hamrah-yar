@@ -1,5 +1,6 @@
 package ir.hamrahyar.app
 
+import android.Manifest
 import android.app.TimePickerDialog
 import android.content.Intent
 import android.net.Uri
@@ -51,7 +52,16 @@ private fun HamrahYarApp() {
             status = "فایل صوتی اذان انتخاب شد."
         }
     }
-    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (!granted) status = "مجوز اعلان داده نشد؛ برای اطلاع‌رسانی وضعیت پخش، اعلان‌ها را فعال کن."
+    }
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
     MaterialTheme(colorScheme = darkColorScheme(primary = androidx.compose.ui.graphics.Color(0xFFB9A5FF), background = androidx.compose.ui.graphics.Color(0xFF0B1020), surface = androidx.compose.ui.graphics.Color(0xFF182238))) {
         Scaffold(
             topBar = { CenterAlignedTopAppBar(title = { Text("همراه‌یار") }, colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = MaterialTheme.colorScheme.surface)) },
