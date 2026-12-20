@@ -17,6 +17,11 @@ import java.util.Iterator;
 import org.json.JSONObject;
 import org.json.JSONArray;
 import android.app.AlarmManager;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.os.Handler;
+import android.os.Looper;
 
 @CapacitorPlugin(name = "AdhanBackground", permissions = { @com.getcapacitor.annotation.Permission(alias = "notifications", strings = { android.Manifest.permission.POST_NOTIFICATIONS }), @com.getcapacitor.annotation.Permission(alias = "location", strings = { android.Manifest.permission.ACCESS_COARSE_LOCATION, android.Manifest.permission.ACCESS_FINE_LOCATION }) })
 public class AdhanBackgroundPlugin extends Plugin {
@@ -31,6 +36,63 @@ public class AdhanBackgroundPlugin extends Plugin {
     private void locationPermissionCallback(PluginCall call) {
         if (hasPermission("location")) call.resolve();
         else call.reject("اجازهٔ مکان داده نشد؛ برای اوقات شرعی می‌توانی شهر را دستی انتخاب کنی.");
+    }
+
+    @PluginMethod
+    public void getCurrentLocation(PluginCall call) {
+        if (hasPermission("location")) {
+            locateOnce(call);
+        } else {
+            requestPermissionForAlias("location", call, "currentLocationPermissionCallback");
+        }
+    }
+
+    @com.getcapacitor.annotation.PermissionCallback
+    private void currentLocationPermissionCallback(PluginCall call) {
+        if (hasPermission("location")) locateOnce(call);
+        else call.reject("اجازهٔ مکان داده نشد.");
+    }
+
+    private void locateOnce(PluginCall call) {
+        try {
+            LocationManager manager = (LocationManager) getContext().getSystemService(android.content.Context.LOCATION_SERVICE);
+            boolean gps = manager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+            boolean network = manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
+            if (!gps && !network) {
+                call.reject("مکان‌یاب گوشی خاموش است؛ GPS یا Location را روشن کن.");
+                return;
+            }
+            final Handler handler = new Handler(Looper.getMainLooper());
+            final boolean[] completed = { false };
+            final LocationListener listener = new LocationListener() {
+                @Override public void onLocationChanged(Location location) {
+                    if (completed[0]) return;
+                    completed[0] = true;
+                    handler.removeCallbacksAndMessages(null);
+                    try { manager.removeUpdates(this); } catch (Exception ignored) {}
+                    JSObject result = new JSObject();
+                    result.put("latitude", location.getLatitude());
+                    result.put("longitude", location.getLongitude());
+                    result.put("accuracy", location.getAccuracy());
+                    call.resolve(result);
+                }
+                @Override public void onStatusChanged(String provider, int status, android.os.Bundle extras) {}
+                @Override public void onProviderEnabled(String provider) {}
+                @Override public void onProviderDisabled(String provider) {}
+            };
+            if (gps) manager.requestSingleUpdate(LocationManager.GPS_PROVIDER, listener, Looper.getMainLooper());
+            if (network) manager.requestSingleUpdate(LocationManager.NETWORK_PROVIDER, listener, Looper.getMainLooper());
+            handler.postDelayed(() -> {
+                if (completed[0]) return;
+                completed[0] = true;
+                try { manager.removeUpdates(listener); } catch (Exception ignored) {}
+                call.reject("گوشی در زمان مقرر موقعیت مکانی را پیدا نکرد؛ GPS را روشن کن و دوباره تلاش کن.");
+            }, 20000);
+        } catch (SecurityException e) {
+            call.reject("اجازهٔ دسترسی به مکان فعال نیست.", e);
+        } catch (Exception e) {
+            call.reject("دریافت موقعیت مکانی ناموفق بود.", e);
+        }
     }
 
     @PluginMethod
