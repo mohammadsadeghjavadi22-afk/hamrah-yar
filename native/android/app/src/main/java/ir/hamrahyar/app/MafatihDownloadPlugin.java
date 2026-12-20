@@ -133,16 +133,26 @@ public class MafatihDownloadPlugin extends Plugin {
                 getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                         .putInt("total", total).putInt("done", 0).putString("state", "downloading").apply();
                 AtomicInteger done = new AtomicInteger(0);
-                for (int i = 0; i < total; i++) {
-                    JSONObject item = pages.getJSONObject(i);
-                    String id = item.getString("id");
-                    File pageFile = new File(dataDir(), id + ".html");
-                    if (!pageFile.exists() || pageFile.length() == 0) {
-                        String html = readUrl(item.getString("url"));
-                        saveText(pageFile, html);
+                ExecutorService workers = Executors.newFixedThreadPool(4);
+                ArrayList<java.util.concurrent.Future<?>> tasks = new ArrayList<>();
+                try {
+                    for (int i = 0; i < total; i++) {
+                        final JSONObject item = pages.getJSONObject(i);
+                        tasks.add(workers.submit(() -> {
+                            String id = item.getString("id");
+                            File pageFile = new File(dataDir(), id + ".html");
+                            if (!pageFile.exists() || pageFile.length() == 0) {
+                                String html = readUrl(item.getString("url"));
+                                saveText(pageFile, html);
+                            }
+                            int count = done.incrementAndGet();
+                            getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("done", count).apply();
+                            return null;
+                        }));
                     }
-                    int count = done.incrementAndGet();
-                    getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("done", count).apply();
+                    for (java.util.concurrent.Future<?> task : tasks) task.get();
+                } finally {
+                    workers.shutdownNow();
                 }
                 getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("state", "complete").apply();
             } catch (Exception e) {
@@ -181,10 +191,16 @@ public class MafatihDownloadPlugin extends Plugin {
                 call.resolve(empty);
                 return;
             }
-            JSONArray pages = new JSONArray(readText(index));
+            JSONArray stored = new JSONArray(readText(index));
+            JSONArray available = new JSONArray();
+            for (int i = 0; i < stored.length(); i++) {
+                JSONObject item = stored.getJSONObject(i);
+                File page = new File(dataDir(), item.getString("id") + ".html");
+                if (page.exists() && page.length() > 0) available.put(item);
+            }
             JSObject result = new JSObject();
-            result.put("pages", new JSArray(pages.toString()));
-            result.put("available", true);
+            result.put("pages", new JSArray(available.toString()));
+            result.put("available", available.length() > 0);
             call.resolve(result);
         } catch (Exception e) {
             call.reject("فهرست آفلاین مفاتیح خوانده نشد.", e);
