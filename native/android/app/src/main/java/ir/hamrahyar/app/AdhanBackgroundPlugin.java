@@ -41,6 +41,17 @@ public class AdhanBackgroundPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void stopAdhanPlayback(PluginCall call) {
+        try {
+            Intent service = new Intent(getContext(), AdhanPlaybackService.class);
+            getContext().stopService(service);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("توقف پخش اذان ناموفق بود.", e);
+        }
+    }
+
+    @PluginMethod
     public void scheduleAlarms(PluginCall call) {
         try {
             boolean enabled = call.getBoolean("enabled", false);
