@@ -84,7 +84,7 @@ jobs:
 
       - name: Apply HamrahYar launcher icon
         run: |
-          python3 -m pip install --quiet cairosvg
+          python3 -m pip install --quiet cairosvg pillow
           mkdir -p /tmp/hy-icon
           python3 - <<'PY'
           import cairosvg
