@@ -1343,29 +1343,26 @@ async function requestAdhanExactAlarmPermission(){
  const plugin=window.Capacitor?.Plugins?.AdhanBackground;
  if(!plugin){$('adhanAudioStatus').textContent='پخش زمان‌بندی‌شده و مجوزهای پس‌زمینه فقط در نسخهٔ اندروید در دسترس است.';return}
  try{
-  const audio=await plugin.hasSavedAudio();
-  if(!audio?.available){
-   $('adhanAudioStatus').textContent='ابتدا یک فایل کامل اذان انتخاب کن تا در حافظهٔ امن برنامه ذخیره شود؛ سپس پخش خودکار را فعال کن.';
-   $('adhanAuto').value='off';
-   localStorage.setItem('hy_adhan_auto','off');
-   return;
-  }
-  $('adhanAudioStatus').textContent='۱ از ۲: اجازهٔ اعلان برای نمایش وضعیت پخش بررسی می‌شود...';
+  // Ask for Android permissions first; missing audio must not block the permission flow.
+  $('adhanAudioStatus').textContent='در حال بررسی اجازهٔ اعلان‌ها...';
   await plugin.requestCalendarNotificationPermission();
   const state=await plugin.canScheduleExactAlarms();
   if(!state?.allowed){
-   $('adhanAudioStatus').textContent='۲ از ۲: در صفحهٔ تنظیمات اندروید، «هشدارها و یادآورها» را برای همراه‌یار فعال کن و به برنامه برگرد.';
+   $('adhanAudioStatus').textContent='در تنظیمات اندروید، اجازهٔ «هشدارها و یادآورها» را برای همراه‌یار فعال کن و سپس به برنامه برگرد.';
    await plugin.openExactAlarmSettings();
+   return;
+  }
+  const audio=await plugin.hasSavedAudio();
+  if(!audio?.available){
+   $('adhanAudioStatus').textContent='دسترسی‌ها فعال شدند. حالا یک فایل صوتی اذان از گوشی انتخاب کن؛ پس از ذخیره، زمان‌بندی خودکار انجام می‌شود.';
    return;
   }
   if(prayerTimesData)await scheduleBackgroundAdhan(prayerTimesData);
   else if($('prayerCity')?.value.trim()&&$('prayerCountry')?.value.trim()){
    $('adhanAudioStatus').textContent='مجوزها فعال شدند؛ زمان‌های امروز در حال دریافت و ثبت هستند...';
    await getPrayerTimesForDate(new Date(),{force:true});
-  }else $('adhanAudioStatus').textContent='مجوزها فعال شدند؛ حالا شهر و کشور را در تنظیمات ثبت کن تا زمان اذان محاسبه شود.';
+  }else $('adhanAudioStatus').textContent='مجوزها فعال شدند؛ شهر و کشور را در تنظیمات ثبت کن تا زمان اذان محاسبه شود.';
  }catch(error){
-  $('adhanAuto').value='off';
-  localStorage.setItem('hy_adhan_auto','off');
   $('adhanAudioStatus').textContent='فعال‌سازی کامل نشد: '+(error?.message||error);
  }
 }
@@ -1392,7 +1389,7 @@ $('adhanFile').addEventListener('change',async()=>{
  const file=$('adhanFile').files[0];if(!file)return;
  if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl);
  currentAudioUrl=URL.createObjectURL(file);$('adhanAudio').src=currentAudioUrl;
- try{await saveAdhanFile(file);const nativeSaved=await syncAdhanAudioToAndroid(file);$('adhanAudioStatus').textContent=nativeSaved?'فایل کامل اذان در حافظهٔ اندروید ذخیره شد؛ برای پخش زمان‌بندی‌شده آماده است.':'فایل کامل اذان در حافظهٔ برنامه ذخیره شد؛ همگام‌سازی بومی اندروید در دسترس نیست.';}
+ try{await saveAdhanFile(file);const nativeSaved=await syncAdhanAudioToAndroid(file);$('adhanAudioStatus').textContent=nativeSaved?'فایل کامل اذان در حافظهٔ اندروید ذخیره شد؛ برای پخش زمان‌بندی‌شده آماده است.':'فایل کامل اذان در حافظهٔ برنامه ذخیره شد؛ همگام‌سازی بومی اندروید در دسترس نیست.';if(nativeSaved&&$('adhanAuto')?.value==='on'&&prayerTimesData)await scheduleBackgroundAdhan(prayerTimesData);}
  catch(e){$('adhanAudioStatus').textContent='پخش فعلی آماده است، اما ذخیره دائمی فایل ناموفق بود.';console.error(e)}
 });
 const savedAdhanAuto=localStorage.getItem('hy_adhan_auto');
