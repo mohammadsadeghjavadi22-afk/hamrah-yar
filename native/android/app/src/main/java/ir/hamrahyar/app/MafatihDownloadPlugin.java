@@ -207,6 +207,42 @@ public class MafatihDownloadPlugin extends Plugin {
         }
     }
 
+    private String normalizeSearch(String value) {
+        String normalized = java.text.Normalizer.normalize(value == null ? "" : value, java.text.Normalizer.Form.NFKC);
+        normalized = normalized.replace('ي', 'ی').replace('ى', 'ی').replace('ك', 'ک').replace("ـ", "").replace("\u200c", "");
+        return normalized.replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT).trim();
+    }
+
+    @PluginMethod
+    public void searchOfflineText(PluginCall call) {
+        String query = normalizeSearch(call.getString("query", ""));
+        JSObject result = new JSObject();
+        try {
+            JSONArray stored = new JSONArray(readText(new File(dataDir(), "pages.json")));
+            JSONArray matches = new JSONArray();
+            if (query.length() < 2) {
+                result.put("pages", new JSArray(matches));
+                call.resolve(result);
+                return;
+            }
+            for (int i = 0; i < stored.length(); i++) {
+                JSONObject item = stored.getJSONObject(i);
+                File page = new File(dataDir(), item.getString("id") + ".html");
+                if (!page.exists() || page.length() == 0) continue;
+                String html = readText(page).replaceAll("(?is)<script.*?</script>", "").replaceAll("(?is)<style.*?</style>", "").replaceAll("(?s)<[^>]+>", " ");
+                String plain = android.os.Build.VERSION.SDK_INT >= 24
+                        ? Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString()
+                        : Html.fromHtml(html).toString();
+                if (normalizeSearch(plain).contains(query)) matches.put(item);
+            }
+            result.put("pages", new JSArray(matches.toString()));
+            result.put("matchCount", matches.length());
+            call.resolve(result);
+        } catch (Exception e) {
+            call.reject("جست‌وجوی متن آفلاین ناموفق بود.", e);
+        }
+    }
+
     @PluginMethod
     public void readOfflinePage(PluginCall call) {
         String id = call.getString("id", "");
