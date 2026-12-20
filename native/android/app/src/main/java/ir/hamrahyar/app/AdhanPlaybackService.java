@@ -41,6 +41,8 @@ public class AdhanPlaybackService extends Service {
             if (!audio.exists() || audio.length() == 0) { stopSelf(); return START_NOT_STICKY; }
             if (player != null) { player.release(); player = null; }
             player = new MediaPlayer();
+            // Keep the CPU awake while the screen is off so long adhan playback is not suspended.
+            player.setWakeMode(this, android.os.PowerManager.PARTIAL_WAKE_LOCK);
             player.setAudioAttributes(new AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_ALARM)
                     .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
