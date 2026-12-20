@@ -1762,7 +1762,7 @@ function refreshPrayerForNewDay(){
  if(today!==lastPrayerRefreshDate){lastPrayerRefreshDate=today;getPrayerTimes();}
 }
 setInterval(refreshPrayerForNewDay,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPrayerForNewDay();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshPrayerForNewDay();syncNativeCalendarReminders().catch(e=>console.warn('Reminder reschedule failed',e));}});
 
 /* سرویس آفلاین */
 if('serviceWorker' in navigator){
