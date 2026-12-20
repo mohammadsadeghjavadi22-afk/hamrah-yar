@@ -907,7 +907,7 @@ function renderMafatihOfflineIndex(){
  const list=$('mafatihOfflineList'), search=$('mafatihOfflineSearch');
  if(!list)return;
  const q=(search?.value||'').trim().toLocaleLowerCase('fa');
- const pages=mafatihOfflinePages.filter(p=>!q||(p.title||'').toLocaleLowerCase('fa').includes(q));
+ const pages=mafatihOfflinePages;
  if(!mafatihOfflinePages.length){list.innerHTML='<p class="small">هنوز فهرست آفلاین دریافت نشده است.</p>';return}
  list.innerHTML=pages.slice(0,250).map(p=>'<button class="btn secondary" style="display:block;width:100%;text-align:right;margin:5px 0" onclick="openMafatihOfflinePage(\''+String(p.id).replace(/[^0-9]/g,'')+'\')">'+escapeHtml(p.title||('بخش '+p.id))+'</button>').join('')+(pages.length>250?'<p class="small">برای نمایش بهتر، نام دعا را دقیق‌تر جست‌وجو کن.</p>':'')||'<p class="small">موردی پیدا نشد.</p>';
 }
