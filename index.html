@@ -330,6 +330,14 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
 .adhan-player .player-prayer-time{display:inline-block;margin:0 0 12px;color:#ffe4a8;font-size:13px}
 @media(max-width:390px){.adhan-prayer-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.adhan-prayer-choice{font-size:10px}}
 </style>
+<link rel="icon" type="image/svg+xml" href="./assets/hamrah-yar-icon.svg">
+<style>
+/* برند همراه‌یار و نشان توسعه‌دهنده */
+.joavadi-credit{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 14px;margin:18px 0 8px;border:1px solid rgba(115,190,190,.22);border-radius:18px;background:linear-gradient(135deg,rgba(20,54,67,.62),rgba(22,31,49,.78));text-align:right}
+.joavadi-mark{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#2c8e91,#17485e);border:1px solid #d5b66b;color:#f6df9a;font-size:23px;font-weight:900;box-shadow:0 5px 16px #0004}
+.joavadi-copy{display:flex;flex-direction:column;gap:2px}.joavadi-copy strong{font-size:13px;color:#e5d39a;letter-spacing:.3px}.joavadi-copy span{font-size:10px;color:#aab8c8}
+body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3fb);border-color:#c8dfdc}.light-mode .joavadi-copy strong{color:#315c61}.light-mode .joavadi-copy span{color:#647487}
+</style>
 </head>
 
 <body>
@@ -794,6 +802,11 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
   <p>همراه‌یار — همراه تو، در تمام لحظه‌های زندگی</p>
   <p class="small">نسخه وب/Capacitor. برخی قابلیت‌های پس‌زمینه، بلوتوث، Wi‑Fi Direct و اعلان پایدار به ماژول بومی اندروید نیاز دارند.</p>
  </div>
+ <div class="joavadi-credit" aria-label="طراحی و توسعه توسط جوادی">
+  <div class="joavadi-mark" aria-hidden="true">J</div>
+  <div class="joavadi-copy"><strong>JOAVADI</strong><span>طراحی و توسعهٔ همراه‌یار</span></div>
+ </div>
+
  <div class="panel">
   <h3>🧹 مدیریت اطلاعات</h3>
   <button class="btn secondary" onclick="clearAppData()">پاک‌کردن همه اطلاعات برنامه</button>
