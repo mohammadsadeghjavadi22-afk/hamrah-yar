@@ -307,7 +307,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
 .light-mode #settings .entry{background:#f8f4fc}
 @media(max-width:390px){#homePrayerTimes{grid-template-columns:1fr}#homePrayerPanel>.row{align-items:flex-start}}
 
-.calendar-today-summary{display:flex;align-items:center;gap:15px;margin:2px 0 18px;padding:12px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.035)}.calendar-today-circle{width:92px;height:92px;flex:0 0 92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#7865d8,#423a86);color:#fff}.calendar-today-circle span{font-size:34px;font-weight:800;line-height:1.1}.calendar-today-circle small{font-size:11px}.calendar-dual-dates{display:flex;flex-direction:column;gap:4px;min-width:0}.calendar-dual-dates strong{font-size:14px;color:var(--light)}.calendar-dual-dates span{font-size:11px;color:var(--muted)}.city-results{display:grid;gap:6px;margin:4px 0 12px}.city-result{width:100%;text-align:right;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit;cursor:pointer}.calendar-reminder-panel{background:rgba(120,100,190,.08);box-shadow:none}.calendar-reminder-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px;border-bottom:1px solid var(--border)}#homePrayerCity{font-weight:700}@media(max-width:420px){.calendar-today-circle{width:78px;height:78px;flex-basis:78px}.calendar-today-circle span{font-size:29px}.calendar-dual-dates strong{font-size:12px}.calendar-dual-dates span{font-size:10px}}
+.calendar-today-summary{display:flex;align-items:center;gap:15px;margin:2px 0 18px;padding:12px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.035)}.calendar-today-circle{width:92px;height:92px;flex:0 0 92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#7865d8,#423a86);color:#fff}.calendar-today-circle span{font-size:34px;font-weight:800;line-height:1.1}.calendar-today-circle small{font-size:11px}.calendar-dual-dates{display:flex;flex-direction:column;gap:4px;min-width:0}.calendar-dual-dates strong{font-size:14px;color:var(--light)}.calendar-dual-dates span{font-size:11px;color:var(--muted)}.city-results{display:grid;gap:6px;margin:4px 0 12px}.city-result{width:100%;text-align:right;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit;cursor:pointer}.calendar-reminder-panel{background:rgba(120,100,190,.08);box-shadow:none}.calendar-reminder-inline{margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:rgba(120,100,190,.08)}.calendar-reminder-inline #calendarReminderForm[hidden]{display:none}.calendar-reminder-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px;border-bottom:1px solid var(--border)}.calendar-cell.has-occasion{position:relative}.calendar-cell.has-occasion:after{content:'';position:absolute;bottom:3px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#e8c879}#homePrayerCity{font-weight:700}@media(max-width:420px){.calendar-today-circle{width:78px;height:78px;flex-basis:78px}.calendar-today-circle span{font-size:29px}.calendar-dual-dates strong{font-size:12px}.calendar-dual-dates span{font-size:10px}}
 
 /* Dedicated spiritual adhan player */
 .adhan-player{min-height:calc(100vh - 150px);padding:24px 18px 30px;border:1px solid #6f5a36;border-radius:26px;background:radial-gradient(ellipse at 50% 34%,rgba(201,157,72,.19),transparent 34%),radial-gradient(ellipse at 50% 0%,#174b50,#08232d 68%,#071923);text-align:center;overflow:hidden;position:relative}
@@ -517,7 +517,7 @@ body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3f
    <button class="btn secondary" onclick="changeMonth(1)">ماه بعد</button>
   </div>
   <div id="calendarGrid" class="calendar-grid"></div>
-  <hr><div id="calendarSelected" class="small"></div><div class="panel calendar-reminder-panel"><h3>🔔 یادآوری این روز</h3><input id="calendarReminderText" class="field" placeholder="عنوان یادآوری"><input id="calendarReminderTime" class="field" type="time"><button class="btn" onclick="saveCalendarReminder()">ثبت یادآوری برای این روز</button><div id="calendarReminderList" class="small"></div><div id="calendarReminderStatus" class="small" aria-live="polite">برای اعلان در زمان تعیین‌شده، اجازه اعلان و هشدار دقیق اندروید را فعال کن.</div><button class="btn secondary" onclick="enableCalendarReminders()">فعال‌کردن اعلان یادآوری</button></div><button class="btn" onclick="goToday()">رفتن به امروز</button>
+  <hr><div id="calendarSelected" class="small"></div><div class="calendar-reminder-inline"><button class="btn secondary" type="button" onclick="toggleCalendarReminderForm()">🔔 یادآوری برای این تاریخ</button><div id="calendarReminderForm" hidden><input id="calendarReminderText" class="field" placeholder="عنوان یادآوری"><input id="calendarReminderTime" class="field" type="time"><button class="btn" onclick="saveCalendarReminder()">ثبت یادآوری این روز</button><button class="btn secondary" onclick="enableCalendarReminders()">فعال‌کردن اعلان یادآوری</button><div id="calendarReminderStatus" class="small" aria-live="polite">برای اعلان زمان‌دار، اجازهٔ اعلان و هشدار دقیق اندروید لازم است.</div></div><div id="calendarReminderList" class="small"></div></div><button class="btn" onclick="goToday()">رفتن به امروز</button>
   <div class="panel" style="margin-top:14px">
    <h3>مناسبت‌های این روز</h3><div id="calendarOccasions" class="small">با دریافت اطلاعات تاریخ نمایش داده می‌شود.</div>
   </div>
@@ -1231,13 +1231,28 @@ function renderCalendar(){
   const sel=jalaliParts(selectedCalendarDate);
   if(j.year===sel.year&&j.month===sel.month&&j.day===sel.day)cell.classList.add('selected');
   if(j.month!==p.month)cell.style.opacity='.35';
+  const dayOccasions=deriveCalendarOccasions(d);
+  if(dayOccasions.length){cell.classList.add('has-occasion');cell.title=dayOccasions.join('، ')}
   cell.onclick=()=>{selectedCalendarDate=d;calendarDate=d;renderCalendar();getPrayerTimesForDate(selectedCalendarDate)};
   grid.append(cell);
  }
  const s=jalaliParts(selectedCalendarDate);
  $('calendarSelected').textContent='تاریخ انتخاب‌شده: '+s.day+' '+persianMonths[s.month-1]+' '+s.year;
   renderCalendarReminders();
+  renderCalendarOccasions(selectedCalendarDate);
  }
+function toggleCalendarReminderForm(){
+ const form=$('calendarReminderForm');if(!form)return;
+ form.hidden=!form.hidden;
+ if(!form.hidden)$('calendarReminderText')?.focus();
+}
+function renderCalendarOccasions(date){
+ const box=$('calendarOccasions');if(!box)return;
+ const items=deriveCalendarOccasions(date);
+ box.innerHTML='';
+ if(!items.length){box.textContent='برای این تاریخ مناسبت شناخته‌شده‌ای ثبت نشده است.';return}
+ items.forEach(name=>{const row=document.createElement('div');row.className='entry';row.textContent='📌 '+name;box.append(row)});
+}
 function changeMonth(n){calendarDate.setMonth(calendarDate.getMonth()+n);renderCalendar()}
 function goToday(){calendarDate=new Date();selectedCalendarDate=new Date();renderCalendar();getPrayerTimesForDate(selectedCalendarDate)}
 
@@ -1344,7 +1359,10 @@ async function requestAdhanExactAlarmPermission(){
    return;
   }
   if(prayerTimesData)await scheduleBackgroundAdhan(prayerTimesData);
-  else $('adhanAudioStatus').textContent='مجوزها فعال شدند؛ در حال دریافت اوقات شرعی شهر ذخیره‌شده هستیم تا زمان‌های اذان ثبت شوند.';
+  else if($('prayerCity')?.value.trim()&&$('prayerCountry')?.value.trim()){
+   $('adhanAudioStatus').textContent='مجوزها فعال شدند؛ زمان‌های امروز در حال دریافت و ثبت هستند...';
+   await getPrayerTimesForDate(new Date(),{force:true});
+  }else $('adhanAudioStatus').textContent='مجوزها فعال شدند؛ حالا شهر و کشور را در تنظیمات ثبت کن تا زمان اذان محاسبه شود.';
  }catch(error){
   $('adhanAuto').value='off';
   localStorage.setItem('hy_adhan_auto','off');
@@ -1392,6 +1410,7 @@ document.addEventListener('visibilitychange',async()=>{
  try{
   const state=await plugin.canScheduleExactAlarms();
   if(state?.allowed&&prayerTimesData)await scheduleBackgroundAdhan(prayerTimesData);
+  else if(state?.allowed&&$('prayerCity')?.value.trim()&&$('prayerCountry')?.value.trim())await getPrayerTimesForDate(new Date(),{force:true});
   else if(!state?.allowed)$('adhanAudioStatus').textContent='برای فعال‌شدن زمان‌بندی، اجازهٔ «هشدارها و یادآورها» را در تنظیمات اندروید روشن کن.';
  }catch(error){console.warn('Could not refresh adhan schedule',error)}
 });
@@ -1521,6 +1540,7 @@ function persianOccasionLabel(value){
 }
 function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
  const isToday=date.toDateString()===new Date().toDateString();
+ const shownOccasions=holidays&&holidays.length?holidays:deriveCalendarOccasions(date);
  if(isToday){
   prayerTimesData=timings;
   if($('adhanAuto')?.value==='on')scheduleBackgroundAdhan(timings);
@@ -1548,16 +1568,32 @@ function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
     row.append(a,b);homePrayer.append(row);
    });
   }
-  if(homeOccasion)homeOccasion.textContent=holidays&&holidays.length?'مناسبت امروز: '+holidays.map(persianOccasionLabel).join('، '):'مناسبت ویژه‌ای برای امروز در دادهٔ تقویم ثبت نشده است.';
+  if(homeOccasion)homeOccasion.textContent=shownOccasions.length?'مناسبت امروز: '+shownOccasions.map(persianOccasionLabel).join('، '):'مناسبت ویژه‌ای برای امروز ثبت نشده است.';
  }
  const occasionBox=$('calendarOccasions');
  if(occasionBox){
   occasionBox.innerHTML='';
-  if(holidays&&holidays.length){
-   holidays.forEach(name=>{const row=document.createElement('div');row.className='entry';row.textContent='📌 '+persianOccasionLabel(name);occasionBox.append(row)});
-  }else occasionBox.textContent='برای این تاریخ، مناسبتی از سرویس تقویم دریافت نشد.';
+  if(shownOccasions.length){
+   shownOccasions.forEach(name=>{const row=document.createElement('div');row.className='entry';row.textContent='📌 '+persianOccasionLabel(name);occasionBox.append(row)});
+  }else occasionBox.textContent='برای این تاریخ مناسبت شناخته‌شده‌ای ثبت نشده است.';
  }
  if(isToday){startPrayerCountdown();scheduleBackgroundAdhan(timings);}
+}
+function deriveCalendarOccasions(date){
+ try{
+  const parts=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'}).formatToParts(date);
+  const day=Number(parts.find(x=>x.type==='day')?.value),month=Number(parts.find(x=>x.type==='month')?.value);
+  const events={
+   '1-1':['آغاز سال هجری قمری'],'10-1':['عاشورای حسینی'],'20-2':['اربعین حسینی'],
+   '17-3':['میلاد پیامبر اکرم (ص) و امام جعفر صادق (ع)'],'27-7':['مبعث پیامبر اکرم (ص)'],
+   '13-7':['ولادت امام علی (ع)'],'3-8':['ولادت امام حسین (ع)'],'4-8':['ولادت حضرت ابوالفضل (ع)'],
+   '5-8':['ولادت امام سجاد (ع)'],'15-8':['ولادت امام مهدی (عج)'],
+   '1-9':['آغاز ماه مبارک رمضان'],'19-9':['شب قدر'],'21-9':['شب قدر'],'23-9':['شب قدر'],
+   '1-10':['عید سعید فطر'],'25-10':['شهادت امام جعفر صادق (ع)'],
+   '9-12':['روز عرفه'],'10-12':['عید سعید قربان'],'18-12':['عید غدیر خم'],'24-12':['روز مباهله']
+  };
+  return events[day+'-'+month]||[];
+ }catch(e){return []}
 }
 function translateOccasionToPersian(name){
  const value=String(name||'').trim();
