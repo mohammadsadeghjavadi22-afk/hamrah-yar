@@ -11,10 +11,20 @@ public class AdhanAlarmReceiver extends BroadcastReceiver {
         String prayer = intent.getStringExtra("prayer");
         if (prayer == null) return;
         android.content.SharedPreferences prefs = context.getSharedPreferences("hamrah_yar_adhan", Context.MODE_PRIVATE);
+        if (!prefs.getBoolean("enabled", false)) return;
         try {
+            org.json.JSONArray selected = new org.json.JSONArray(prefs.getString("selected", "[]"));
+            boolean isSelected = false;
+            for (int i = 0; i < selected.length(); i++) {
+                if (prayer.equals(selected.optString(i))) { isSelected = true; break; }
+            }
+            if (!isSelected) return;
             org.json.JSONObject times = new org.json.JSONObject(prefs.getString("times", "{}"));
-            AdhanAlarmScheduler.scheduleNext(context, prayer, times.optString(prayer, ""), true);
-        } catch (Exception ignored) {}
+            String nextTime = times.optString(prayer, "");
+            if (nextTime.matches("\\d{1,2}:\\d{2}")) {
+                AdhanAlarmScheduler.scheduleNext(context, prayer, nextTime, true);
+            }
+        } catch (Exception ignored) { return; }
         Intent service = new Intent(context, AdhanPlaybackService.class).putExtra("prayer", prayer);
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) context.startForegroundService(service);
