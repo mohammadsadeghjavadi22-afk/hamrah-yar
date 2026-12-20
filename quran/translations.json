@@ -5,19 +5,27 @@
       "id": "makarem",
       "name": "مکارم شیرازی",
       "language": "fa",
-      "verses": []
+      "verses": null,
+      "edition": "fa.makarem",
+      "downloadOnDemand": true
     },
     {
       "id": "fooladvand",
       "name": "فولادوند",
       "language": "fa",
-      "verses": []
+      "verses": null,
+      "edition": "fa.fooladvand",
+      "downloadOnDemand": true
     },
     {
       "id": "ghomshei",
       "name": "الهی قمشه‌ای",
       "language": "fa",
-      "verses": []
+      "verses": null,
+      "edition": "fa.ghomshei",
+      "downloadOnDemand": true
     }
-  ]
+  ],
+  "source": "AlQuran Cloud API",
+  "downloadMode": "per-surah"
 }
