@@ -386,7 +386,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
  </div>
 </section>
 
-<section id="calculator" class="page">
+<section id="calculator" class="page calc-reference">
  <h3>🧮 ماشین‌حساب مهندسی</h3>
  <div class="panel">
   <input id="display" class="display" value="0" readonly aria-label="نمایشگر ماشین حساب">
@@ -396,7 +396,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
    <button onclick="addCalc('7')">۷</button><button onclick="addCalc('8')">۸</button><button onclick="addCalc('9')">۹</button><button class="op" onclick="addCalc('*')">×</button>
    <button onclick="addCalc('4')">۴</button><button onclick="addCalc('5')">۵</button><button onclick="addCalc('6')">۶</button><button class="op" onclick="addCalc('-')">−</button>
    <button onclick="addCalc('1')">۱</button><button onclick="addCalc('2')">۲</button><button onclick="addCalc('3')">۳</button><button class="op" onclick="addCalc('+')">+</button>
-   <button onclick="addCalc('0')" style="grid-column:span 2">۰</button><button onclick="addCalc('.')">.</button><button class="op" onclick="resultCalc()">=</button>
+   <button onclick="addCalc('0')" style="grid-column:span 2">۰</button><button onclick="addCalc('.')">.</button><button class="op equals" onclick="resultCalc()">=</button>
   </div>
   <div id="advancedCalc" style="display:none">
   <div class="row"><label style="margin:0">واحد زاویه</label><select id="angleMode" class="field" style="width:auto;min-width:120px"><option value="DEG">درجه (DEG)</option><option value="RAD">رادیان (RAD)</option></select></div>
