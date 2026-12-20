@@ -143,11 +143,23 @@ public class AdhanBackgroundPlugin extends Plugin {
 
     @PluginMethod
     public void openExactAlarmSettings(PluginCall call) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
-                    Uri.parse("package:" + getContext().getPackageName()));
-            getContext().startActivity(intent);
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                        Uri.parse("package:" + getContext().getPackageName()));
+                // Launch settings from the foreground Activity, not an application Context.
+                // Some Android builds crash/throw when startActivity is called on the latter.
+                if (intent.resolveActivity(getContext().getPackageManager()) != null) {
+                    getActivity().startActivity(intent);
+                } else {
+                    Intent appSettings = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.parse("package:" + getContext().getPackageName()));
+                    getActivity().startActivity(appSettings);
+                }
+            }
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("باز کردن تنظیمات «هشدارها و یادآورها» ناموفق بود.", e);
         }
-        call.resolve();
     }
 }
