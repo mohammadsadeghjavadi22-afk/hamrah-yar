@@ -1005,9 +1005,41 @@ const persianMonths=['فروردین','اردیبهشت','خرداد','تیر','
 let calendarDate=new Date(),selectedCalendarDate=new Date();
 function calendarDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function getCalendarReminders(){try{return JSON.parse(localStorage.getItem('hy_calendar_reminders')||'{}')}catch(e){return {}}}
-function renderCalendarReminders(){const box=$('calendarReminderList');if(!box)return;const key=calendarDateKey(selectedCalendarDate),data=getCalendarReminders(),items=data[key]||[];box.innerHTML='';if(!items.length){box.textContent='برای این روز یادآوری ثبت نشده است.';return}items.forEach((it,i)=>{const row=document.createElement('div');row.className='calendar-reminder-item';const label=document.createElement('span');label.textContent=(it.time||'بدون ساعت')+' — '+it.text;const del=document.createElement('button');del.className='btn secondary';del.textContent='حذف';del.onclick=()=>{const d=getCalendarReminders();d[key].splice(i,1);if(!d[key].length)delete d[key];localStorage.setItem('hy_calendar_reminders',JSON.stringify(d));renderCalendarReminders()};row.append(label,del);box.append(row)})}
-function saveCalendarReminder(){const text=$('calendarReminderText').value.trim(),time=$('calendarReminderTime').value;if(!text)return alert('عنوان یادآوری را وارد کن.');const data=getCalendarReminders(),key=calendarDateKey(selectedCalendarDate);(data[key]||(data[key]=[])).push({text,time});localStorage.setItem('hy_calendar_reminders',JSON.stringify(data));$('calendarReminderText').value='';renderCalendarReminders()}
-async function enableCalendarReminders(){if(!('Notification'in window))return alert('اعلان پشتیبانی نمی‌شود.');const p=await Notification.requestPermission();alert(p==='granted'?'اعلان فعال شد؛ یادآوری هنگام بازبودن برنامه بررسی می‌شود.':'اجازه اعلان داده نشد.')}
+function flattenCalendarReminders(){
+ const out=[];
+ Object.entries(getCalendarReminders()).forEach(([key,items])=>{
+  const [year,month,day]=key.split('-').map(Number);
+  (items||[]).forEach((item,index)=>{
+   if(!item.time)return;
+   const [hour,minute]=item.time.split(':').map(Number);
+   const at=new Date(year,month-1,day,hour,minute,0,0).getTime();
+   if(Number.isFinite(at)&&at>Date.now())out.push({id:key+'_'+index,title:String(item.text||'یادآوری').slice(0,160),at});
+  });
+ });
+ return out;
+}
+async function syncNativeCalendarReminders(){
+ const plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(!plugin?.scheduleCalendarReminders)return false;
+ await plugin.scheduleCalendarReminders({reminders:flattenCalendarReminders()});
+ return true;
+}
+function renderCalendarReminders(){const box=$('calendarReminderList');if(!box)return;const key=calendarDateKey(selectedCalendarDate),data=getCalendarReminders(),items=data[key]||[];box.innerHTML='';if(!items.length){box.textContent='برای این روز یادآوری ثبت نشده است.';return}items.forEach((it,i)=>{const row=document.createElement('div');row.className='calendar-reminder-item';const label=document.createElement('span');label.textContent=(it.time||'بدون ساعت')+' — '+it.text;const del=document.createElement('button');del.className='btn secondary';del.textContent='حذف';del.onclick=async()=>{const d=getCalendarReminders();d[key].splice(i,1);if(!d[key].length)delete d[key];localStorage.setItem('hy_calendar_reminders',JSON.stringify(d));renderCalendarReminders();try{await syncNativeCalendarReminders()}catch(e){console.warn('Native reminder update failed',e)}};row.append(label,del);box.append(row)})}
+async function saveCalendarReminder(){const text=$('calendarReminderText').value.trim(),time=$('calendarReminderTime').value;if(!text)return alert('عنوان یادآوری را وارد کن.');const data=getCalendarReminders(),key=calendarDateKey(selectedCalendarDate);(data[key]||(data[key]=[])).push({text,time});localStorage.setItem('hy_calendar_reminders',JSON.stringify(data));$('calendarReminderText').value='';renderCalendarReminders();try{await syncNativeCalendarReminders();if(time&&new Date(...key.split('-').map(Number).map((v,i)=>i===1?v-1:v),...time.split(':').map(Number)).getTime()>Date.now())$('calendarReminderList').insertAdjacentText('beforeend',' — اعلان پس‌زمینه ثبت شد.')}catch(e){$('calendarReminderList').insertAdjacentText('beforeend',' — برای اعلان پس‌زمینه، مجوز دقیق اندروید را فعال کن.');}}
+async function enableCalendarReminders(){
+ const plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(plugin){
+  try{
+   await plugin.requestCalendarNotificationPermission();
+   try{await plugin.scheduleCalendarReminders({reminders:flattenCalendarReminders()})}
+   catch(e){if(String(e).includes('Alarm')||String(e).includes('alarm')){await plugin.openExactAlarmSettings();return}throw e}
+   alert('اعلان‌ها فعال شدند و یادآوری‌های زمان‌دار برای پس‌زمینه ثبت شدند.');
+  }catch(e){alert('فعال‌سازی اعلان ناموفق بود: '+(e.message||e));}
+  return;
+ }
+ if(!('Notification'in window))return alert('اعلان در این مرورگر پشتیبانی نمی‌شود.');
+ const p=await Notification.requestPermission();alert(p==='granted'?'اجازه اعلان داده شد؛ در نسخه وب یادآوری‌ها فقط هنگام بازبودن صفحه بررسی می‌شوند.':'اجازه اعلان داده نشد.');
+}
 function checkCalendarReminders(){if(!('Notification'in window)||Notification.permission!=='granted'||document.visibilityState!=='visible')return;const n=new Date(),k=calendarDateKey(n),t=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');(getCalendarReminders()[k]||[]).forEach((it,i)=>{const token=k+'_'+i+'_'+t;if(it.time===t&&!sessionStorage.getItem('hy_reminder_'+token)){new Notification('یادآوری همراه‌یار',{body:it.text});sessionStorage.setItem('hy_reminder_'+token,'1')}})}
 setInterval(checkCalendarReminders,15000);
 function jalaliParts(date){
