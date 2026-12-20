@@ -7,7 +7,8 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.setContent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -28,7 +29,7 @@ private val tabs = listOf("خانه", "اذان", "قرآن", "تقویم", "ت�
 private val prayerNames = linkedMapOf("Fajr" to "صبح", "Dhuhr" to "ظهر", "Asr" to "عصر", "Maghrib" to "مغرب", "Isha" to "عشا")
 
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); setContent { HamrahYarApp() } }
+    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); setContentView(ComposeView(this).apply { setContent { HamrahYarApp() } }) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
