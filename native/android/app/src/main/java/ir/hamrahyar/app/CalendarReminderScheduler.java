@@ -36,7 +36,7 @@ public final class CalendarReminderScheduler {
         } catch (Exception ignored) {}
     }
 
-    private static void scheduleAll(Context context, JSONArray reminders) {
+    private static void scheduleAll(Context context, JSONArray reminders) throws Exception {
         AlarmManager manager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         long now = System.currentTimeMillis();
         for (int i = 0; i < reminders.length(); i++) {
@@ -57,8 +57,8 @@ public final class CalendarReminderScheduler {
                 } else {
                     manager.setExact(AlarmManager.RTC_WAKEUP, at, pending);
                 }
-            } catch (SecurityException ignored) {
-                // Exact-alarm access is user-controlled; the app reports the permission requirement.
+            } catch (SecurityException denied) {
+                throw new IllegalStateException("برای یادآوری دقیق، مجوز Alarm & reminders را فعال کن.", denied);
             }
         }
     }
@@ -66,7 +66,7 @@ public final class CalendarReminderScheduler {
     public static void restore(Context context) {
         try {
             JSONArray items = new JSONArray(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("items", "[]"));
-            scheduleAll(context, items);
+            try { scheduleAll(context, items); } catch (Exception ignored) {}
         } catch (Exception ignored) {}
     }
 }
