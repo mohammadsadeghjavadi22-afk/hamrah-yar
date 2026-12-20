@@ -553,18 +553,21 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
 <section id="mafatih" class="page">
  <h3>📿 مفاتیح‌الجنان</h3>
  <div class="panel">
-  <p>نسخهٔ مرجع و فهرست دعاها و زیارت‌ها</p>
+  <p>نسخهٔ کامل اسکن‌شده برای مطالعه و نگهداری آفلاین</p>
   <div class="entry">
-   <strong>نسخهٔ اسکن‌شدهٔ کتاب</strong>
-   <p class="small">نسخهٔ کتابخانهٔ کنگرهٔ آمریکا، چاپ ۱۹۳۷؛ اطلاعات حقوقی آن در صفحهٔ منبع «مالکیت عمومی یا بدون محدودیت شناخته‌شده» اعلام شده است. این نسخه اسکن کتاب است و متن آن درون برنامه OCR و جست‌وجوپذیر نشده است.</p>
-   <a class="btn" href="https://www.loc.gov/item/2017406013/" target="_blank" rel="noopener">بازکردن نسخهٔ کتابخانهٔ کنگره</a>
+   <strong>دریافت نسخهٔ ۶۱۸ صفحه‌ای</strong>
+   <p class="small">فایل PDF با حجم تقریبی ۶۵٫۱ مگابایت از سرور ویکی‌انبار دریافت می‌شود. پس از پایان دانلود، با دکمهٔ «بازکردن نسخهٔ آفلاین» می‌توانی آن را حتی بدون اینترنت بخوانی.</p>
+   <button class="btn" style="width:100%" onclick="downloadMafatihOffline()">⬇ دانلود مفاتیح‌الجنان برای استفادهٔ آفلاین</button>
+   <div id="mafatihDownloadStatus" class="small" role="status" aria-live="polite" style="margin-top:10px">هنوز فایلی دانلود نشده است.</div>
+   <button class="btn secondary" style="width:100%;margin-top:8px" onclick="openMafatihOffline()">📖 بازکردن نسخهٔ آفلاین</button>
+   <a class="btn secondary" style="width:100%;margin-top:8px" href="https://upload.wikimedia.org/wikipedia/commons/f/f0/%DA%A9%D8%AA%D8%A7%D8%A8_%D9%85%D9%81%D8%A7%D8%AA%DB%8C%D8%AD_%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D9%86.pdf" target="_blank" rel="noopener">بازکردن منبع روی سرور ویکی‌انبار</a>
   </div>
   <div class="entry" style="margin-top:12px">
-   <strong>نسخهٔ دیجیتال ویکی‌نبشته</strong>
-   <p class="small">متن دیجیتال ویکی‌نبشته هنوز ناتمام است؛ بنابراین آن را نسخهٔ کامل معرفی نمی‌کنیم.</p>
-   <a class="btn secondary" href="https://fa.wikisource.org/wiki/مفاتیح_الجنان" target="_blank" rel="noopener">مشاهدهٔ متن ویکی‌نبشته</a>
+   <strong>دربارهٔ نسخه و حقوق استفاده</strong>
+   <p class="small">این نسخه اسکن تصویری کتاب است، نه متن تایپ‌شده؛ بنابراین جست‌وجوی داخل متن در آن فعال نیست. صفحهٔ منبع، اثر را در ایران مالکیت عمومی اعلام کرده است. مشخصات و منبع فایل در ویکی‌انبار قابل مشاهده است.</p>
+   <a class="btn secondary" href="https://commons.wikimedia.org/wiki/File:%DA%A9%D8%AA%D8%A7%D8%A8_%D9%85%D9%81%D8%A7%D8%AA%DB%8C%D8%AD_%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D9%86.pdf" target="_blank" rel="noopener">مشاهدهٔ منبع و مجوز</a>
+   <a class="btn secondary" href="https://fa.wikisource.org/wiki/%D9%85%D9%81%D8%A7%D8%AA%DB%8C%D8%AD_%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D9%86" target="_blank" rel="noopener">متن تایپی ویکی‌نبشته (ناتمام)</a>
   </div>
-  <p class="small">برای نمایش کامل و آفلاین همهٔ دعاها در خود همراه‌یار، به متن دیجیتال کامل و قابل‌استفاده با مجوز روشن و بازبینی‌شده نیاز است. تا آن زمان این صفحه منابع واقعی را معرفی می‌کند و محتوای ساختگی نمایش نمی‌دهد.</p>
  </div>
 </section>
 
@@ -826,6 +829,41 @@ function updateHeaderInfo(){
 }
 updateHeaderInfo();setInterval(updateHeaderInfo,1000);if(localStorage.getItem('hy_prayer_city')&&$('homePrayerCity'))$('homePrayerCity').textContent='📍 '+localStorage.getItem('hy_prayer_city');
 localStorage.removeItem('hy_cards');
+
+
+const MAFATIH_PDF_URL='https://upload.wikimedia.org/wikipedia/commons/f/f0/%DA%A9%D8%AA%D8%A7%D8%A8_%D9%85%D9%81%D8%A7%D8%AA%DB%8C%D8%AD_%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D9%86.pdf';
+let mafatihPollTimer=null;
+async function refreshMafatihDownloadStatus(){
+ const box=$('mafatihDownloadStatus');if(!box)return;
+ const plugin=window.Capacitor?.Plugins?.MafatihDownload;
+ if(!plugin?.getDownloadStatus){box.textContent='برای دانلود و نگهداری آفلاین، از نسخهٔ اندروید برنامه استفاده کن.';return}
+ try{
+  const s=await plugin.getDownloadStatus();
+  if(s.state==='not_started')box.textContent='هنوز فایلی دانلود نشده است.';
+  else if(s.state==='pending')box.textContent='دانلود در صف قرار دارد...';
+  else if(s.state==='running')box.textContent='در حال دانلود مفاتیح‌الجنان: '+(s.progress>=0?s.progress+'٪':'در حال دریافت')+' ('+Math.round((s.downloadedBytes||0)/1048576)+' مگابایت)';
+  else if(s.state==='paused')box.textContent='دانلود موقتاً متوقف شده است؛ اتصال اینترنت را بررسی کن.';
+  else if(s.state==='successful')box.textContent='دانلود کامل شد؛ نسخهٔ آفلاین آمادهٔ مطالعه است.';
+  else if(s.state==='failed')box.textContent='دانلود ناموفق بود. دوباره تلاش کن.';
+  if(['successful','failed','not_started'].includes(s.state)&&mafatihPollTimer){clearInterval(mafatihPollTimer);mafatihPollTimer=null}
+ }catch(e){box.textContent='دریافت وضعیت دانلود ناموفق بود.';console.warn('Mafatih status failed',e)}
+}
+async function downloadMafatihOffline(){
+ const plugin=window.Capacitor?.Plugins?.MafatihDownload;
+ const box=$('mafatihDownloadStatus');
+ if(!plugin?.download){if(box)box.textContent='منبع ویکی‌انبار در مرورگر باز می‌شود.';window.open(MAFATIH_PDF_URL,'_blank','noopener');return}
+ try{
+  if(box)box.textContent='درخواست دانلود به اندروید ارسال شد...';
+  await plugin.download();
+  await refreshMafatihDownloadStatus();
+  if(!mafatihPollTimer)mafatihPollTimer=setInterval(refreshMafatihDownloadStatus,1800);
+ }catch(e){if(box)box.textContent='شروع دانلود ناموفق بود: '+(e?.message||'خطای نامشخص');console.warn('Mafatih download failed',e)}
+}
+async function openMafatihOffline(){
+ const plugin=window.Capacitor?.Plugins?.MafatihDownload;
+ if(!plugin?.openDownloaded){alert('بازکردن فایل آفلاین در نسخهٔ اندروید در دسترس است.');return}
+ try{await plugin.openDownloaded()}catch(e){alert(e?.message||'ابتدا فایل مفاتیح را دانلود کن.')}
+}
 
 function openPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
