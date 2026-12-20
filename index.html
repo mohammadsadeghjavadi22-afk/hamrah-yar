@@ -485,7 +485,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
    <button class="btn secondary" onclick="changeMonth(1)">ماه بعد</button>
   </div>
   <div id="calendarGrid" class="calendar-grid"></div>
-  <hr><div id="calendarSelected" class="small"></div><div class="panel calendar-reminder-panel"><h3>🔔 یادآوری این روز</h3><input id="calendarReminderText" class="field" placeholder="عنوان یادآوری"><input id="calendarReminderTime" class="field" type="time"><button class="btn" onclick="saveCalendarReminder()">ثبت یادآوری برای این روز</button><div id="calendarReminderList" class="small"></div><button class="btn secondary" onclick="enableCalendarReminders()">فعال‌کردن اعلان یادآوری</button></div><button class="btn" onclick="goToday()">رفتن به امروز</button>
+  <hr><div id="calendarSelected" class="small"></div><div class="panel calendar-reminder-panel"><h3>🔔 یادآوری این روز</h3><input id="calendarReminderText" class="field" placeholder="عنوان یادآوری"><input id="calendarReminderTime" class="field" type="time"><button class="btn" onclick="saveCalendarReminder()">ثبت یادآوری برای این روز</button><div id="calendarReminderList" class="small"></div><div id="calendarReminderStatus" class="small" aria-live="polite">برای اعلان در زمان تعیین‌شده، اجازه اعلان و هشدار دقیق اندروید را فعال کن.</div><button class="btn secondary" onclick="enableCalendarReminders()">فعال‌کردن اعلان یادآوری</button></div><button class="btn" onclick="goToday()">رفتن به امروز</button>
   <div class="panel" style="margin-top:14px">
    <h3>مناسبت‌های این روز</h3><div id="calendarOccasions" class="small">با دریافت اطلاعات تاریخ نمایش داده می‌شود.</div>
   </div>
@@ -1020,12 +1020,14 @@ function flattenCalendarReminders(){
 }
 async function syncNativeCalendarReminders(){
  const plugin=window.Capacitor?.Plugins?.AdhanBackground;
- if(!plugin?.scheduleCalendarReminders)return false;
+ const status=$('calendarReminderStatus');
+ if(!plugin?.scheduleCalendarReminders){if(status)status.textContent='یادآوری‌ها ذخیره شدند؛ اعلان زمان‌بندی‌شده فقط در نسخه اندروید پشتیبانی می‌شود.';return false}
  await plugin.scheduleCalendarReminders({reminders:flattenCalendarReminders()});
+ if(status)status.textContent='یادآوری‌های آینده برای اعلان در پس‌زمینهٔ اندروید ثبت شدند.';
  return true;
 }
 function renderCalendarReminders(){const box=$('calendarReminderList');if(!box)return;const key=calendarDateKey(selectedCalendarDate),data=getCalendarReminders(),items=data[key]||[];box.innerHTML='';if(!items.length){box.textContent='برای این روز یادآوری ثبت نشده است.';return}items.forEach((it,i)=>{const row=document.createElement('div');row.className='calendar-reminder-item';const label=document.createElement('span');label.textContent=(it.time||'بدون ساعت')+' — '+it.text;const del=document.createElement('button');del.className='btn secondary';del.textContent='حذف';del.onclick=async()=>{const d=getCalendarReminders();d[key].splice(i,1);if(!d[key].length)delete d[key];localStorage.setItem('hy_calendar_reminders',JSON.stringify(d));renderCalendarReminders();try{await syncNativeCalendarReminders()}catch(e){console.warn('Native reminder update failed',e)}};row.append(label,del);box.append(row)})}
-async function saveCalendarReminder(){const text=$('calendarReminderText').value.trim(),time=$('calendarReminderTime').value;if(!text)return alert('عنوان یادآوری را وارد کن.');const data=getCalendarReminders(),key=calendarDateKey(selectedCalendarDate);(data[key]||(data[key]=[])).push({text,time});localStorage.setItem('hy_calendar_reminders',JSON.stringify(data));$('calendarReminderText').value='';renderCalendarReminders();try{await syncNativeCalendarReminders();if(time&&new Date(...key.split('-').map(Number).map((v,i)=>i===1?v-1:v),...time.split(':').map(Number)).getTime()>Date.now())$('calendarReminderList').insertAdjacentText('beforeend',' — اعلان پس‌زمینه ثبت شد.')}catch(e){$('calendarReminderList').insertAdjacentText('beforeend',' — برای اعلان پس‌زمینه، مجوز دقیق اندروید را فعال کن.');}}
+async function saveCalendarReminder(){const text=$('calendarReminderText').value.trim(),time=$('calendarReminderTime').value;if(!text)return alert('عنوان یادآوری را وارد کن.');if(!time)return alert('برای یادآوری زمان‌دار، ساعت را هم انتخاب کن.');const data=getCalendarReminders(),key=calendarDateKey(selectedCalendarDate);(data[key]||(data[key]=[])).push({text,time});localStorage.setItem('hy_calendar_reminders',JSON.stringify(data));$('calendarReminderText').value='';renderCalendarReminders();try{await syncNativeCalendarReminders()}catch(e){const status=$('calendarReminderStatus');if(status)status.textContent='یادآوری ذخیره شد؛ اما زمان‌بندی اندروید ناموفق بود. مجوزها را بررسی کن.';}}
 async function enableCalendarReminders(){
  const plugin=window.Capacitor?.Plugins?.AdhanBackground;
  if(plugin){
