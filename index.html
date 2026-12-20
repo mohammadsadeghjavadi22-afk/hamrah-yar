@@ -307,6 +307,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
 .light-mode #settings .entry{background:#f8f4fc}
 @media(max-width:390px){#homePrayerTimes{grid-template-columns:1fr}#homePrayerPanel>.row{align-items:flex-start}}
 
+.calendar-today-summary{display:flex;align-items:center;gap:15px;margin:2px 0 18px;padding:12px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.035)}.calendar-today-circle{width:92px;height:92px;flex:0 0 92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#7865d8,#423a86);color:#fff}.calendar-today-circle span{font-size:34px;font-weight:800;line-height:1.1}.calendar-today-circle small{font-size:11px}.calendar-dual-dates{display:flex;flex-direction:column;gap:4px;min-width:0}.calendar-dual-dates strong{font-size:14px;color:var(--light)}.calendar-dual-dates span{font-size:11px;color:var(--muted)}.city-results{display:grid;gap:6px;margin:4px 0 12px}.city-result{width:100%;text-align:right;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit;cursor:pointer}.calendar-reminder-panel{background:rgba(120,100,190,.08);box-shadow:none}.calendar-reminder-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px;border-bottom:1px solid var(--border)}#homePrayerCity{font-weight:700}@media(max-width:420px){.calendar-today-circle{width:78px;height:78px;flex-basis:78px}.calendar-today-circle span{font-size:29px}.calendar-dual-dates strong{font-size:12px}.calendar-dual-dates span{font-size:10px}}
 </style>
 </head>
 
@@ -332,7 +333,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
  <div class="panel" id="homePrayerPanel">
   <div class="row" style="justify-content:space-between;align-items:center">
    <h3 style="margin:0">🕌 اوقات شرعی امروز</h3>
-   <button class="btn secondary" onclick="openPage('calendar')">تقویم و روزهای دیگر</button>
+   <button id="homePrayerCity" class="btn secondary" onclick="openPage('settings')">انتخاب شهر</button>
   </div>
   <div id="homePrayerTimes" class="small" style="margin-top:12px">برای نمایش اوقات امروز، مکان را در تنظیمات ثبت کن.</div>
   <div id="homeOccasion" class="small" style="margin-top:8px">مناسبت امروز پس از دریافت تاریخ نمایش داده می‌شود.</div>
@@ -476,16 +477,15 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
 </section>
 
 <section id="calendar" class="page">
- <h3>📅 تقویم شمسی</h3>
+ <h3>تقویم</h3>
  <div class="panel">
-  <div class="row">
+  <div class="calendar-today-summary"><div class="calendar-today-circle"><span id="calendarTodayDay">—</span><small id="calendarTodayMonth">امروز</small></div><div class="calendar-dual-dates"><strong id="calendarTodayJalali">تاریخ شمسی</strong><span id="calendarTodayGregorian">تاریخ میلادی</span><span id="calendarTodayHijri">تاریخ قمری</span></div></div><div class="row">
    <button class="btn secondary" onclick="changeMonth(-1)">ماه قبل</button>
    <strong id="calendarTitle"></strong>
    <button class="btn secondary" onclick="changeMonth(1)">ماه بعد</button>
   </div>
   <div id="calendarGrid" class="calendar-grid"></div>
-  <hr><div id="calendarSelected" class="small"></div>
-  <button class="btn" onclick="goToday()">رفتن به امروز</button>
+  <hr><div id="calendarSelected" class="small"></div><div class="panel calendar-reminder-panel"><h3>🔔 یادآوری این روز</h3><input id="calendarReminderText" class="field" placeholder="عنوان یادآوری"><input id="calendarReminderTime" class="field" type="time"><button class="btn" onclick="saveCalendarReminder()">ثبت یادآوری برای این روز</button><div id="calendarReminderList" class="small"></div><button class="btn secondary" onclick="enableCalendarReminders()">فعال‌کردن اعلان یادآوری</button></div><button class="btn" onclick="goToday()">رفتن به امروز</button>
   <div class="panel" style="margin-top:14px">
    <h3>مناسبت‌های این روز</h3><div id="calendarOccasions" class="small">با دریافت اطلاعات تاریخ نمایش داده می‌شود.</div>
   </div>
@@ -699,8 +699,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
    <button class="btn secondary" type="button" onclick="useManualPrayerLocation()">انتخاب دستی شهر</button>
   </div>
   <div id="prayerLocationStatus" class="small" aria-live="polite">برای شروع، مکان را با GPS تشخیص بده یا شهر را دستی وارد کن.</div>
-  <label>شهر (قابل ویرایش دستی)</label><input id="prayerCity" class="field" placeholder="مثلاً Hamburg یا Tehran">
-  <label>کشور</label><input id="prayerCountry" class="field" placeholder="مثلاً Germany یا Iran">
+  <label>جست‌وجوی واقعی شهر</label><input id="prayerCitySearch" class="field" placeholder="نام شهر را جست‌وجو کن..." autocomplete="off" oninput="searchPrayerCities()"><div id="prayerCityResults" class="city-results"></div><label>شهر انتخاب‌شده</label><input id="prayerCity" class="field" placeholder="نام شهر" readonly><label>کشور</label><input id="prayerCountry" class="field" placeholder="نام کشور" readonly>
   <label>روش محاسبه</label>
   <select id="prayerMethod" class="field">
    <option value="7">مؤسسه ژئوفیزیک دانشگاه تهران (۷)</option>
@@ -824,8 +823,7 @@ function updateHeaderInfo(){
  if($('headerZikr'))$('headerZikr').textContent='ذکر روز: '+(dailyAzkar[weekday]||'یا نور');
  if(quote){const day=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()/86400000);quote.textContent='✦ '+dailyQuotes[((day%dailyQuotes.length)+dailyQuotes.length)%dailyQuotes.length]}
 }
-updateHeaderInfo();
-setInterval(updateHeaderInfo,1000);
+updateHeaderInfo();setInterval(updateHeaderInfo,1000);if(localStorage.getItem('hy_prayer_city')&&$('homePrayerCity'))$('homePrayerCity').textContent='📍 '+localStorage.getItem('hy_prayer_city');
 localStorage.removeItem('hy_cards');
 
 function openPage(id,btn){
@@ -1004,12 +1002,20 @@ async function enableTimerNotifications(){if(!('Notification'in window))return a
 /* تقویم شمسی */
 const persianMonths=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 let calendarDate=new Date(),selectedCalendarDate=new Date();
+function calendarDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function getCalendarReminders(){try{return JSON.parse(localStorage.getItem('hy_calendar_reminders')||'{}')}catch(e){return {}}}
+function renderCalendarReminders(){const box=$('calendarReminderList');if(!box)return;const key=calendarDateKey(selectedCalendarDate),data=getCalendarReminders(),items=data[key]||[];box.innerHTML='';if(!items.length){box.textContent='برای این روز یادآوری ثبت نشده است.';return}items.forEach((it,i)=>{const row=document.createElement('div');row.className='calendar-reminder-item';const label=document.createElement('span');label.textContent=(it.time||'بدون ساعت')+' — '+it.text;const del=document.createElement('button');del.className='btn secondary';del.textContent='حذف';del.onclick=()=>{const d=getCalendarReminders();d[key].splice(i,1);if(!d[key].length)delete d[key];localStorage.setItem('hy_calendar_reminders',JSON.stringify(d));renderCalendarReminders()};row.append(label,del);box.append(row)})}
+function saveCalendarReminder(){const text=$('calendarReminderText').value.trim(),time=$('calendarReminderTime').value;if(!text)return alert('عنوان یادآوری را وارد کن.');const data=getCalendarReminders(),key=calendarDateKey(selectedCalendarDate);(data[key]||(data[key]=[])).push({text,time});localStorage.setItem('hy_calendar_reminders',JSON.stringify(data));$('calendarReminderText').value='';renderCalendarReminders()}
+async function enableCalendarReminders(){if(!('Notification'in window))return alert('اعلان پشتیبانی نمی‌شود.');const p=await Notification.requestPermission();alert(p==='granted'?'اعلان فعال شد؛ یادآوری هنگام بازبودن برنامه بررسی می‌شود.':'اجازه اعلان داده نشد.')}
+function checkCalendarReminders(){if(!('Notification'in window)||Notification.permission!=='granted'||document.visibilityState!=='visible')return;const n=new Date(),k=calendarDateKey(n),t=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');(getCalendarReminders()[k]||[]).forEach((it,i)=>{const token=k+'_'+i+'_'+t;if(it.time===t&&!sessionStorage.getItem('hy_reminder_'+token)){new Notification('یادآوری همراه‌یار',{body:it.text});sessionStorage.setItem('hy_reminder_'+token,'1')}})}
+setInterval(checkCalendarReminders,15000);
 function jalaliParts(date){
  const parts=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);
  const o={};parts.forEach(p=>o[p.type]=p.value);return {year:Number(o.year),month:Number(o.month),day:Number(o.day)};
 }
 function renderCalendar(){
- const p=jalaliParts(calendarDate);$('calendarTitle').textContent=persianMonths[p.month-1]+' '+p.year;
+  const td=new Date(),tj=jalaliParts(td);$('calendarTodayDay').textContent=String(tj.day).toLocaleString('fa-IR');$('calendarTodayMonth').textContent=persianMonths[tj.month-1];$('calendarTodayJalali').textContent=td.toLocaleDateString('fa-IR-u-ca-persian',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('calendarTodayGregorian').textContent=td.toLocaleDateString('fa-IR-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'});$('calendarTodayHijri').textContent=td.toLocaleDateString('fa-IR-u-ca-islamic-umalqura',{year:'numeric',month:'long',day:'numeric'});
+  const p=jalaliParts(calendarDate);$('calendarTitle').textContent=persianMonths[p.month-1]+' '+p.year;
  const grid=$('calendarGrid');grid.innerHTML='';
  ['ش','ی','د','س','چ','پ','ج'].forEach(x=>{const h=document.createElement('div');h.className='calendar-head';h.textContent=x;grid.append(h)});
  const first=new Date(calendarDate.getFullYear(),calendarDate.getMonth(),1);
@@ -1029,7 +1035,8 @@ function renderCalendar(){
  }
  const s=jalaliParts(selectedCalendarDate);
  $('calendarSelected').textContent='تاریخ انتخاب‌شده: '+s.day+' '+persianMonths[s.month-1]+' '+s.year;
-}
+  renderCalendarReminders();
+ }
 function changeMonth(n){calendarDate.setMonth(calendarDate.getMonth()+n);renderCalendar()}
 function goToday(){calendarDate=new Date();selectedCalendarDate=new Date();renderCalendar();getPrayerTimesForDate(selectedCalendarDate)}
 
@@ -1202,8 +1209,9 @@ function useManualPrayerLocation(){
  localStorage.setItem('hy_prayer_location_mode','manual');
  if($('prayerLocationStatus'))$('prayerLocationStatus').textContent='حالت انتخاب دستی فعال است.';
 }
+async function searchPrayerCities(){const input=$('prayerCitySearch'),box=$('prayerCityResults'),q=input?.value.trim();if(!box||!q||q.length<2){if(box)box.innerHTML='';return}box.textContent='در حال جست‌وجوی شهرها...';try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=12&language=fa&format=json');if(!r.ok)throw Error();const data=await r.json();box.innerHTML='';(data.results||[]).forEach(p=>{const b=document.createElement('button');b.type='button';b.className='city-result';b.textContent=[p.name,p.admin1,p.country].filter(Boolean).join('، ');b.onclick=()=>{$('prayerCity').value=p.name;$('prayerCountry').value=p.country||'';input.value=b.textContent;box.textContent='شهر انتخاب شد: '+b.textContent};box.append(b)});if(!box.children.length)box.textContent='شهری پیدا نشد.'}catch(e){box.textContent='جست‌وجوی شهر ناموفق بود.'}}
 function savePrayerLocation(silent=false){
- const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
+  const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
  if(localStorage.getItem('hy_prayer_location_mode')!=='gps')localStorage.setItem('hy_prayer_location_mode','manual');
  if(!city||!country){if(!silent)alert('شهر و کشور را وارد کن.');return false}
  localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',$('prayerMethod').value);
@@ -1227,7 +1235,7 @@ function formatPrayerDate(date){
 function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
  const isToday=date.toDateString()===new Date().toDateString();
  if(isToday)prayerTimesData=timings;
- const names={Fajr:'اذان صبح',Sunrise:'طلوع آفتاب',Dhuhr:'اذان ظهر',Asr:'اذان عصر',Maghrib:'اذان مغرب',Isha:'اذان عشا'};
+ const names={Fajr:'صبح',Sunrise:'طلوع',Dhuhr:'ظهر',Asr:'عصر',Sunset:'غروب',Maghrib:'مغرب',Isha:'عشاء',Midnight:'نیمه‌شب'};
  const box=$('prayerResult');box.innerHTML='';
  Object.keys(names).forEach(key=>{
   const row=document.createElement('div');row.className='prayer-time';
