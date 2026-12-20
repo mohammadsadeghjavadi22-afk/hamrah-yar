@@ -2045,14 +2045,17 @@ async function startFirstRunPermissions(){
  try{
   status.textContent='۱ از ۳: درخواست دسترسی مکان برای تشخیص شهر...';
   if(plugin?.requestLocationPermission){try{await plugin.requestLocationPermission()}catch(locationError){status.textContent='اجازهٔ مکان داده نشد؛ می‌توانی شهر را دستی انتخاب کنی. ادامهٔ دسترسی‌ها بررسی می‌شود.';}}
-  if(navigator.geolocation)await new Promise(resolve=>navigator.geolocation.getCurrentPosition(async pos=>{
-   try{
-    const url='https://geocoding-api.open-meteo.com/v1/reverse?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&language=fa&format=json';
+  try{
+   let coords=null;
+   if(plugin?.getCurrentLocation){const p=await plugin.getCurrentLocation();coords={latitude:p.latitude,longitude:p.longitude};}
+   else if(navigator.geolocation)coords=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(p=>resolve(p.coords),reject,{enableHighAccuracy:true,timeout:20000,maximumAge:60000}));
+   if(coords){
+    const url='https://geocoding-api.open-meteo.com/v1/reverse?latitude='+encodeURIComponent(coords.latitude)+'&longitude='+encodeURIComponent(coords.longitude)+'&language=fa&format=json';
     const res=await fetch(url);if(!res.ok)throw Error('geocoding failed');
     const data=await res.json(),place=data.results?.[0];
     if(place){const city=place.city||place.name||place.locality||place.admin1,country=place.country;if(city&&country){$('prayerCity').value=city;$('prayerCountry').value=country;$('prayerSetupCity').value=city;$('prayerSetupCountry').value=country;localStorage.setItem('hy_prayer_location_mode','gps');savePrayerLocation(true);}}
-   }catch(e){} resolve();
-  },()=>resolve(),{enableHighAccuracy:false,timeout:12000,maximumAge:300000}));
+   }
+  }catch(locationError){console.info('Location setup skipped',locationError);}
   status.textContent='۲ از ۳: بررسی اجازهٔ اعلان‌ها...';
   if(plugin?.requestCalendarNotificationPermission){try{await plugin.requestCalendarNotificationPermission()}catch(notificationError){status.textContent='اجازهٔ اعلان داده نشد؛ می‌توانی بعداً از تنظیمات گوشی فعالش کنی.';}}
   else if('Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
