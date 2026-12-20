@@ -69,6 +69,7 @@ jobs:
           additions = """
                   <service android:name=".AdhanPlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
                   <receiver android:name=".AdhanAlarmReceiver" android:exported="false" />
+                  <receiver android:name=".CalendarReminderReceiver" android:exported="false" />
                   <receiver android:name=".AdhanBootReceiver" android:enabled="true" android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.BOOT_COMPLETED" />
