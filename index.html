@@ -337,7 +337,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
 <style>
 /* برند همراه‌یار و نشان توسعه‌دهنده */
 .joavadi-credit{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 14px;margin:18px 0 8px;border:1px solid rgba(115,190,190,.22);border-radius:18px;background:linear-gradient(135deg,rgba(20,54,67,.62),rgba(22,31,49,.78));text-align:right}
-.joavadi-mark{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#2c8e91,#17485e);border:1px solid #d5b66b;color:#f6df9a;font-size:23px;font-weight:900;box-shadow:0 5px 16px #0004}
+.joavadi-mark{width:52px;height:52px;flex:0 0 52px;object-fit:contain;border-radius:12px;box-shadow:0 5px 16px #0004}
 .joavadi-copy{display:flex;flex-direction:column;gap:2px}.joavadi-copy strong{font-size:13px;color:#e5d39a;letter-spacing:.3px}.joavadi-copy span{font-size:10px;color:#aab8c8}
 body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3fb);border-color:#c8dfdc}.light-mode .joavadi-copy strong{color:#315c61}.light-mode .joavadi-copy span{color:#647487}
 </style>
@@ -796,7 +796,7 @@ body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3f
   <p class="small">نسخه وب/Capacitor. برخی قابلیت‌های پس‌زمینه، بلوتوث، Wi‑Fi Direct و اعلان پایدار به ماژول بومی اندروید نیاز دارند.</p>
  </div></details>
  <div class="joavadi-credit" aria-label="طراحی و توسعه توسط جوادی">
-  <div class="joavadi-mark" aria-hidden="true">J</div>
+  <img class="joavadi-mark" src="./assets/javadi_logo.png" alt="نشان جاوادی">
   <div class="joavadi-copy"><strong>JOAVADI</strong><span>طراحی و توسعهٔ همراه‌یار</span></div>
  </div>
 
@@ -804,7 +804,7 @@ body.light-mode .joavadi-credit{background:linear-gradient(135deg,#e5f2f0,#f1f3f
   <button class="btn secondary" onclick="clearAppData()">پاک‌کردن همه اطلاعات برنامه</button>
   <p class="small">این کار یادداشت‌ها، کارها و اطلاعات ذخیره‌شده را حذف می‌کند.</p>
  </div></details>
- <div class="joavadi-credit" aria-label="طراحی و توسعه توسط جوادی"><div class="joavadi-mark" aria-hidden="true">J</div><div class="joavadi-copy"><strong>JOAVADI</strong><span>طراحی و توسعهٔ همراه‌یار</span></div></div>
+ <div class="joavadi-credit" aria-label="طراحی و توسعه توسط جوادی"><img class="joavadi-mark" src="./assets/javadi_logo.png" alt="نشان جاوادی"><div class="joavadi-copy"><strong>JOAVADI</strong><span>طراحی و توسعهٔ همراه‌یار</span></div></div>
 
 </section>
 
@@ -1471,28 +1471,24 @@ function selectedAdhanPrayers(){
 let prayerTimesData=null,prayerTimer=null;
 function prayerCacheKey(dateStr){return 'hy_prayer_cache_'+$('prayerCity').value.trim().toLowerCase()+'_'+$('prayerCountry').value.trim().toLowerCase()+'_'+dateStr+'_'+$('prayerMethod').value}
 async function detectPrayerLocation(){
- const status=$('prayerLocationStatus');
- const nativePlugin=window.Capacitor?.Plugins?.AdhanBackground;
- if(nativePlugin?.requestLocationPermission){try{await nativePlugin.requestLocationPermission()}catch(e){status.textContent='اجازهٔ مکان داده نشد؛ برای اوقات شرعی می‌توانی شهر را دستی انتخاب کنی.';return}}
- if(!navigator.geolocation){status.textContent='GPS در این محیط پشتیبانی نمی‌شود؛ شهر را دستی وارد کن.';return}
- status.textContent='در حال دریافت موقعیت مکانی...';
- navigator.geolocation.getCurrentPosition(async position=>{
-  try{
-   const {latitude,longitude}=position.coords;
-   const response=await fetch('https://geocoding-api.open-meteo.com/v1/reverse?latitude='+encodeURIComponent(latitude)+'&longitude='+encodeURIComponent(longitude)+'&language=en&format=json');
-   if(!response.ok)throw Error('سرویس مکان‌یابی پاسخ نداد');
-   const data=await response.json(),place=data.results?.[0];
-   if(!place)throw Error('نام شهر برای این موقعیت پیدا نشد');
-   const city=place.city||place.name||place.locality||place.admin1;
-   const country=place.country;
-   if(!city||!country)throw Error('شهر یا کشور از موقعیت پیدا نشد');
-   $('prayerCity').value=city;$('prayerCountry').value=country;
-   status.textContent='مکان شناسایی شد: '+city+', '+country+'؛ برای ذخیره و دریافت اوقات شرعی، دکمه ذخیره را بزن.';
-   localStorage.setItem('hy_prayer_location_mode','gps');
-  }catch(error){status.textContent='تشخیص خودکار ناموفق بود: '+error.message+'؛ شهر و کشور را دستی وارد کن.'}
- },error=>{
-  status.textContent='دسترسی GPS داده نشد یا موقعیت در دسترس نیست؛ شهر و کشور را دستی وارد کن.';
- },{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+ const status=$('prayerLocationStatus'),plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(!status)return;
+ status.textContent='در حال درخواست دسترسی مکان...';
+ try{
+  let coords=null;
+  if(plugin?.requestLocationPermission)await plugin.requestLocationPermission();
+  if(plugin?.getCurrentLocation){const p=await plugin.getCurrentLocation();coords={latitude:p.latitude,longitude:p.longitude};}
+  else if(navigator.geolocation)coords=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(p=>resolve(p.coords),reject,{enableHighAccuracy:true,timeout:20000,maximumAge:60000}));
+  else throw Error('مکان‌یابی در این نسخه پشتیبانی نمی‌شود.');
+  status.textContent='موقعیت دریافت شد؛ در حال شناسایی شهر...';
+  const r=await fetch('https://geocoding-api.open-meteo.com/v1/reverse?latitude='+encodeURIComponent(coords.latitude)+'&longitude='+encodeURIComponent(coords.longitude)+'&language=fa&format=json');
+  if(!r.ok)throw Error('سرویس شناسایی شهر پاسخ نداد');
+  const p=(await r.json()).results?.[0];if(!p)throw Error('نام شهر پیدا نشد');
+  const city=p.city||p.name||p.locality||p.admin1,country=p.country;if(!city||!country)throw Error('نام شهر یا کشور پیدا نشد');
+  $('prayerCity').value=city;$('prayerCountry').value=country;if($('prayerSetupCity'))$('prayerSetupCity').value=city;if($('prayerSetupCountry'))$('prayerSetupCountry').value=country;
+  status.textContent='مکان شناسایی شد: '+city+'، '+country+'؛ برای ذخیره، دکمه ذخیره را بزن.';
+  localStorage.setItem('hy_prayer_location_mode','gps');
+ }catch(e){status.textContent='مکان‌یابی انجام نشد: '+(e?.message||'دسترسی مکان فعال نیست')+'؛ شهر را می‌توانی دستی انتخاب کنی.'}
 }
 function useManualPrayerLocation(){
  localStorage.setItem('hy_prayer_location_mode','manual');
@@ -1522,21 +1518,21 @@ function formatPrayerDate(date){
  return d+'-'+m+'-'+y;
 }
 function persianOccasionLabel(value){
- const raw=String(value||'').trim(),s=raw.toLowerCase().replace(/[’ʻ]/g,"'");
+ const raw=String(value||'').trim(),s=raw.toLowerCase().replace(/[’ʻ]/g,"'").replace(/[_-]+/g,' ').replace(/\\s+/g,' ');
+ if(!raw)return '';
  const labels=[
-  [/ashura|10 muharram/,'عاشورای حسینی'],
-  [/1 muharram|islamic new year|new hijri year/,'آغاز سال هجری قمری'],
-  [/mawlid|milad|12 rabi/,'میلاد پیامبر اکرم (ص)'],
-  [/isra.*miraj|27 rajab/,'مبعث پیامبر اکرم (ص)'],
-  [/mid.?sha.?ban|15 sha.?ban/,'ولادت حضرت مهدی (عج)'],
-  [/ramadan begins|1 ramadan|start of ramadan/,'آغاز ماه مبارک رمضان'],
-  [/laylat al.?qadr|night of power|27 ramadan/,'شب قدر'],
-  [/eid al.?fitr|1 shawwal/,'عید سعید فطر'],
-  [/day of arafah|9 dhul.?hijjah/,'روز عرفه'],
-  [/eid al.?adha|10 dhul.?hijjah/,'عید سعید قربان']
+ [/ashura|day of ashura|10 muharram/,'عاشورای حسینی'],[/tasu.?a|9 muharram/,'تاسوعای حسینی'],[/arba.?een|20 safar/,'اربعین حسینی'],
+ [/islamic new year|new hijri year|1 muharram|first of muharram/,'آغاز سال نو هجری قمری'],[/mawlid|milad|prophet.*birthday|12 rabi|17 rabi/,'میلاد پیامبر اکرم (ص)'],
+ [/isra.*miraj|miraj|27 rajab/,'مبعث پیامبر اکرم (ص)'],[/mid.?sha.?ban|15 sha.?ban|imam mahdi/,'ولادت حضرت مهدی (عج)'],
+ [/ramadan begins|1 ramadan|start of ramadan/,'آغاز ماه مبارک رمضان'],[/laylat al.?qadr|night of power|qadr/,'شب قدر'],
+ [/eid al.?fitr|1 shawwal/,'عید سعید فطر'],[/day of arafah|9 dhul.?hijjah/,'روز عرفه'],[/eid al.?adha|10 dhul.?hijjah/,'عید سعید قربان'],
+ [/ghadir|18 dhul.?hijjah/,'عید غدیر خم'],[/mubahila/,'روز مباهله'],[/bara.?at/,'شب برات'],[/martyrdom.*ali|21 ramadan/,'شهادت امام علی (ع)'],
+ [/birth.*ali|13 rajab/,'ولادت امام علی (ع)'],[/birth.*hassan|15 ramadan/,'ولادت امام حسن مجتبی (ع)'],[/birth.*hussein|3 sha.?ban/,'ولادت امام حسین (ع)'],
+ [/birth.*abbas|4 sha.?ban/,'ولادت حضرت ابوالفضل (ع)'],[/birth.*sajjad|5 sha.?ban/,'ولادت امام سجاد (ع)'],[/martyrdom.*jafar|25 shawwal/,'شهادت امام جعفر صادق (ع)'],
+ [/martyrdom.*reza|17 safar/,'شهادت امام رضا (ع)'],[/prophet.*death|28 safar/,'رحلت پیامبر اکرم (ص)'],[/fatimah|fatima/,'مناسبت حضرت فاطمه زهرا (س)']
  ];
  for(const [pattern,label] of labels)if(pattern.test(s))return label;
- return raw;
+ return /[a-z]/i.test(raw)?'مناسبت مذهبی ثبت‌شده در تقویم':raw;
 }
 function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
  const isToday=date.toDateString()===new Date().toDateString();
@@ -1580,20 +1576,26 @@ function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
  if(isToday){startPrayerCountdown();scheduleBackgroundAdhan(timings);}
 }
 function deriveCalendarOccasions(date){
+ const out=[];
  try{
-  const parts=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'}).formatToParts(date);
-  const day=Number(parts.find(x=>x.type==='day')?.value),month=Number(parts.find(x=>x.type==='month')?.value);
-  const events={
-   '1-1':['آغاز سال هجری قمری'],'10-1':['عاشورای حسینی'],'20-2':['اربعین حسینی'],
-   '17-3':['میلاد پیامبر اکرم (ص) و امام جعفر صادق (ع)'],'27-7':['مبعث پیامبر اکرم (ص)'],
-   '13-7':['ولادت امام علی (ع)'],'3-8':['ولادت امام حسین (ع)'],'4-8':['ولادت حضرت ابوالفضل (ع)'],
-   '5-8':['ولادت امام سجاد (ع)'],'15-8':['ولادت امام مهدی (عج)'],
-   '1-9':['آغاز ماه مبارک رمضان'],'19-9':['شب قدر'],'21-9':['شب قدر'],'23-9':['شب قدر'],
-   '1-10':['عید سعید فطر'],'25-10':['شهادت امام جعفر صادق (ع)'],
-   '9-12':['روز عرفه'],'10-12':['عید سعید قربان'],'18-12':['عید غدیر خم'],'24-12':['روز مباهله']
+  const p=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'}).formatToParts(date);
+  const d=Number(p.find(x=>x.type==='day')?.value),m=Number(p.find(x=>x.type==='month')?.value);
+  const lunar={
+   '1-1':['آغاز سال نو هجری قمری','آغاز ماه محرم'],'9-1':['تاسوعای حسینی'],'10-1':['عاشورای حسینی'],'20-2':['اربعین حسینی'],'28-2':['رحلت پیامبر اکرم (ص)'],'29-2':['شهادت امام حسن مجتبی (ع)'],'30-2':['شهادت امام رضا (ع)'],
+   '12-3':['میلاد پیامبر اکرم (ص)'],'17-3':['میلاد پیامبر اکرم (ص) و امام جعفر صادق (ع)'],'8-4':['شهادت امام حسن عسکری (ع)'],'9-4':['آغاز امامت امام مهدی (عج)'],'17-5':['ولادت حضرت فاطمه زهرا (س)'],
+   '13-7':['ولادت امام علی (ع)'],'27-7':['مبعث پیامبر اکرم (ص)'],'3-8':['ولادت امام حسین (ع)'],'4-8':['ولادت حضرت ابوالفضل (ع)'],'5-8':['ولادت امام سجاد (ع)'],'15-8':['ولادت امام مهدی (عج)'],
+   '1-9':['آغاز ماه مبارک رمضان'],'10-9':['وفات حضرت خدیجه (س)'],'15-9':['ولادت امام حسن مجتبی (ع)'],'19-9':['ضربت خوردن امیرالمؤمنین (ع)'],'21-9':['شهادت امام علی (ع)'],'23-9':['شب قدر'],'27-9':['شب قدر'],
+   '1-10':['عید سعید فطر'],'2-10':['تعطیلی عید سعید فطر'],'25-10':['شهادت امام جعفر صادق (ع)'],'11-11':['ولادت امام رضا (ع)'],'7-12':['شهادت امام محمد باقر (ع)'],'9-12':['روز عرفه'],'10-12':['عید سعید قربان'],'15-12':['ولادت امام هادی (ع)'],'18-12':['عید غدیر خم'],'24-12':['روز مباهله']
   };
-  return events[day+'-'+month]||[];
- }catch(e){return []}
+  if(lunar[d+'-'+m])out.push(...lunar[d+'-'+m]);
+ }catch(e){}
+ try{
+  const p=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{day:'numeric',month:'numeric'}).formatToParts(date);
+  const d=Number(p.find(x=>x.type==='day')?.value),m=Number(p.find(x=>x.type==='month')?.value);
+  const solar={'1-1':['عید نوروز','آغاز سال نو خورشیدی'],'2-1':['عید نوروز'],'3-1':['عید نوروز'],'4-1':['عید نوروز'],'12-1':['روز جمهوری اسلامی ایران'],'13-1':['روز طبیعت'],'1-2':['روز بزرگداشت سعدی'],'25-2':['روز بزرگداشت فردوسی'],'14-3':['رحلت امام خمینی (ره)'],'15-3':['قیام ۱۵ خرداد'],'1-7':['آغاز سال تحصیلی'],'13-8':['روز دانش‌آموز'],'16-9':['روز دانشجو'],'22-11':['پیروزی انقلاب اسلامی'],'29-12':['روز ملی شدن صنعت نفت']};
+  if(solar[d+'-'+m])out.push(...solar[d+'-'+m]);
+ }catch(e){}
+ return [...new Set(out)];
 }
 function translateOccasionToPersian(name){
  const value=String(name||'').trim();
@@ -2045,7 +2047,7 @@ async function startFirstRunPermissions(){
   if(plugin?.requestLocationPermission){try{await plugin.requestLocationPermission()}catch(locationError){status.textContent='اجازهٔ مکان داده نشد؛ می‌توانی شهر را دستی انتخاب کنی. ادامهٔ دسترسی‌ها بررسی می‌شود.';}}
   if(navigator.geolocation)await new Promise(resolve=>navigator.geolocation.getCurrentPosition(async pos=>{
    try{
-    const url='https://geocoding-api.open-meteo.com/v1/reverse?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&language=en&format=json';
+    const url='https://geocoding-api.open-meteo.com/v1/reverse?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&language=fa&format=json';
     const res=await fetch(url);if(!res.ok)throw Error('geocoding failed');
     const data=await res.json(),place=data.results?.[0];
     if(place){const city=place.city||place.name||place.locality||place.admin1,country=place.country;if(city&&country){$('prayerCity').value=city;$('prayerCountry').value=country;$('prayerSetupCity').value=city;$('prayerSetupCountry').value=country;localStorage.setItem('hy_prayer_location_mode','gps');savePrayerLocation(true);}}
