@@ -308,6 +308,21 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
 @media(max-width:390px){#homePrayerTimes{grid-template-columns:1fr}#homePrayerPanel>.row{align-items:flex-start}}
 
 .calendar-today-summary{display:flex;align-items:center;gap:15px;margin:2px 0 18px;padding:12px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.035)}.calendar-today-circle{width:92px;height:92px;flex:0 0 92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#7865d8,#423a86);color:#fff}.calendar-today-circle span{font-size:34px;font-weight:800;line-height:1.1}.calendar-today-circle small{font-size:11px}.calendar-dual-dates{display:flex;flex-direction:column;gap:4px;min-width:0}.calendar-dual-dates strong{font-size:14px;color:var(--light)}.calendar-dual-dates span{font-size:11px;color:var(--muted)}.city-results{display:grid;gap:6px;margin:4px 0 12px}.city-result{width:100%;text-align:right;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit;cursor:pointer}.calendar-reminder-panel{background:rgba(120,100,190,.08);box-shadow:none}.calendar-reminder-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px;border-bottom:1px solid var(--border)}#homePrayerCity{font-weight:700}@media(max-width:420px){.calendar-today-circle{width:78px;height:78px;flex-basis:78px}.calendar-today-circle span{font-size:29px}.calendar-dual-dates strong{font-size:12px}.calendar-dual-dates span{font-size:10px}}
+
+/* Dedicated spiritual adhan player */
+.adhan-player{min-height:calc(100vh - 150px);padding:24px 18px 30px;border:1px solid #6f5a36;border-radius:26px;background:radial-gradient(ellipse at 50% 34%,rgba(201,157,72,.19),transparent 34%),radial-gradient(ellipse at 50% 0%,#174b50,#08232d 68%,#071923);text-align:center;overflow:hidden;position:relative}
+.adhan-player:before{content:'☾';display:block;font-size:76px;line-height:1.2;color:#f5d58b;text-shadow:0 0 28px #dcae55;margin:5px auto 12px}
+.adhan-player-kicker{color:#e8c879;font-size:12px;letter-spacing:1px}
+.adhan-player h2{color:#fff0c8;font-size:30px;margin:6px 0 4px}
+.adhan-player .adhan-player-city{display:inline-block;border:1px solid #b68b43;border-radius:30px;padding:5px 18px;color:#f2d89e;margin:12px 0 26px}
+.adhan-player .adhan-player-prayer{font-size:25px;font-weight:800;color:#ffe4a8;padding:15px 10px;border-top:1px solid #ad8448;border-bottom:1px solid #ad8448;margin:0 auto 28px;max-width:320px}
+.adhan-player-main{width:126px;height:126px;border-radius:50%;border:2px solid #e6bd68;background:linear-gradient(145deg,#12606a,#092c3a);color:#fff5d8;font-size:43px;box-shadow:0 0 0 12px #d7ad4a18,0 0 35px #d7ad4a55;margin:10px auto 22px;cursor:pointer}
+.adhan-player input[type=range]{width:100%;accent-color:#e8bc5c}
+.adhan-player .player-times{display:flex;justify-content:space-between;color:#e8d6ad;font-size:12px;direction:ltr}
+.adhan-player .player-audio-name{margin:24px 0 12px;padding:14px;border:1px solid #31606a;border-radius:16px;color:#f3e5c4;background:#ffffff08}
+.adhan-player .player-status{margin:20px 0 4px;padding:12px;border:1px solid #b58c49;border-radius:16px;color:#f5d995;background:#ffffff08;font-size:12px}
+.adhan-player .btn{background:linear-gradient(135deg,#bd9449,#8a652c);color:#102b32}
+.adhan-settings-open{width:100%;margin-top:12px}
 </style>
 </head>
 
@@ -744,6 +759,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
    <label><input type="checkbox" class="adhanPrayer" value="Maghrib" checked> اذان مغرب</label>
    <label><input type="checkbox" class="adhanPrayer" value="Isha" checked> اذان عشا</label>
   </div>
+  <button class="btn adhan-settings-open" type="button" onclick="openPage('adhanPlayer')">نمایش صفحهٔ پخش اذان</button>
   <button class="btn secondary" type="button" onclick="requestAdhanExactAlarmPermission()">فعال‌سازی مجوز زمان‌بندی دقیق اندروید</button>
   <p class="small">برای پخش اذان با صفحهٔ خاموش، فایل صوتی باید روی دستگاه ذخیره شده باشد و اجازهٔ «اعلان‌ها» و «هشدارها و یادآورها» فعال باشد. این مجوزها برای نمایش وضعیت پخش و اجرای اذان در ساعت تعیین‌شده استفاده می‌شوند. هنگام خاموشی کامل گوشی، پخش ممکن نیست؛ پس از روشن‌شدن، زمان‌بندی بازیابی می‌شود.</p>
  </div>
@@ -776,6 +792,24 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
   <h3>🧹 مدیریت اطلاعات</h3>
   <button class="btn secondary" onclick="clearAppData()">پاک‌کردن همه اطلاعات برنامه</button>
   <p class="small">این کار یادداشت‌ها، کارها و اطلاعات ذخیره‌شده را حذف می‌کند.</p>
+ </div>
+</section>
+
+
+<section id="adhanPlayer" class="page">
+ <div class="adhan-player">
+  <div class="adhan-player-kicker">همراه‌یار · لحظه‌ای برای آرامش</div>
+  <h2>پخش اذان</h2>
+  <div class="adhan-player-city" id="adhanPlayerCity">مکان انتخاب‌شده</div>
+  <div class="adhan-player-prayer" id="adhanPlayerPrayer">اذان صبح</div>
+  <button class="adhan-player-main" id="adhanPlayerToggle" onclick="toggleAdhanPlayer()" aria-label="پخش یا مکث اذان">▶</button>
+  <div class="player-times"><span id="adhanPlayerCurrent">00:00</span><span id="adhanPlayerDuration">00:00</span></div>
+  <input id="adhanPlayerSeek" type="range" min="0" max="1000" value="0" oninput="seekAdhanPlayer(this.value)" aria-label="موقعیت پخش">
+  <div class="player-audio-name" id="adhanPlayerAudioName">فایل صوتی اذان انتخاب نشده است</div>
+  <label for="adhanPlayerVolume">میزان صدا</label>
+  <input id="adhanPlayerVolume" type="range" min="0" max="100" value="80" oninput="setAdhanPlayerVolume(this.value)">
+  <div class="player-status" id="adhanPlayerStatus">برای پخش هنگام خاموش بودن صفحه، فایل اذان را ذخیره و زمان‌بندی پس‌زمینه را فعال کن.</div>
+  <button class="btn secondary" onclick="openPage('settings')">بازگشت به تنظیمات اذان</button>
  </div>
 </section>
 
@@ -1258,6 +1292,14 @@ $('adhanVolume').addEventListener('input',()=>{
  localStorage.setItem('hy_adhan_volume',$('adhanVolume').value);
  if(prayerTimesData)scheduleBackgroundAdhan(prayerTimesData);
 });
+
+function formatAdhanPlayerTime(value){if(!Number.isFinite(value))return '00:00';const n=Math.max(0,Math.floor(value));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function toggleAdhanPlayer(){const audio=$('adhanAudio');if(!audio?.src){$('adhanPlayerStatus').textContent='ابتدا از تنظیمات، فایل صوتی اذان را انتخاب کن.';return}if(audio.paused)audio.play().catch(()=>{$('adhanPlayerStatus').textContent='پخش فایل ممکن نشد؛ فایل صوتی را بررسی کن.'});else audio.pause()}
+function seekAdhanPlayer(value){const a=$('adhanAudio');if(a?.duration)$('adhanAudio').currentTime=(Number(value)/1000)*a.duration}
+function setAdhanPlayerVolume(value){$('adhanVolume').value=value;$('adhanAudio').volume=Number(value)/100;localStorage.setItem('hy_adhan_volume',String(value))}
+function updateAdhanPlayer(){const a=$('adhanAudio');if(!a)return;$('adhanPlayerToggle').textContent=a.paused?'▶':'Ⅱ';$('adhanPlayerCurrent').textContent=formatAdhanPlayerTime(a.currentTime);$('adhanPlayerDuration').textContent=formatAdhanPlayerTime(a.duration);if(Number.isFinite(a.duration)&&a.duration>0)$('adhanPlayerSeek').value=String(Math.round(a.currentTime/a.duration*1000));$('adhanPlayerVolume').value=$('adhanVolume').value;$('adhanPlayerAudioName').textContent=a.src?'فایل صوتی انتخاب‌شدهٔ اذان':'فایل صوتی اذان انتخاب نشده است';$('adhanPlayerCity').textContent=localStorage.getItem('hy_prayer_city')||'مکان انتخاب‌شده';$('adhanPlayerStatus').textContent=$('adhanAuto').value==='on'?'پخش خودکار اذان فعال است.':'پخش خودکار خاموش است؛ از تنظیمات آن را فعال کن.'}
+['play','pause','timeupdate','loadedmetadata','ended'].forEach(event=>$('adhanAudio').addEventListener(event,updateAdhanPlayer));
+
 function testAdhan(){
  if(!$('adhanAudio').src)return alert('ابتدا فایل صوتی اذان را انتخاب کن.');
  $('adhanAudio').play().catch(()=>alert('پخش فایل ممکن نشد.'));
