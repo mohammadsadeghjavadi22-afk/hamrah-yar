@@ -583,6 +583,7 @@ body.light-mode #homePrayerPanel{background:linear-gradient(135deg,#e7e4ff,#f5f7
   </select>
   <button class="btn" onclick="showSurah()">📖 ورود به صفحه سوره</button>
   <div class="row"><button class="btn" onclick="playSurah()">▶ پخش سوره</button><button class="btn secondary" onclick="downloadQuranAudio()">⬇ دانلود صوت همین سوره</button><button class="btn secondary" onclick="downloadQuranTranslation()">⬇ دانلود ترجمه همین سوره</button><button class="btn secondary" onclick="stopQuran()">توقف</button></div>
+  <button class="btn secondary" style="width:100%;margin-top:8px" onclick="downloadAllQuranTranslation()">⬇ دانلود کامل ترجمهٔ انتخاب‌شده (همهٔ ۱۱۴ سوره)</button>
   <audio id="quranAudio" controls preload="none"></audio>
   <div id="quranAudioStatus" class="small">برای پخش آفلاین، صوت یا ترجمه سوره انتخاب‌شده را دانلود کن.</div>
   <div class="ayah-source">منبع پخش صوت: <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener" style="color:#d5baff">Al Quran Cloud CDN</a>؛ نام قاری کنار انتخاب او نمایش داده می‌شود.</div>
@@ -1419,6 +1420,34 @@ async function downloadQuranTranslation(){
   await saveQuranDownload('translation_'+translationEditions[id]+'_'+surah,verses);
   $('quranAudioStatus').textContent='ترجمه این سوره روی دستگاه ذخیره شد و آفلاین قابل استفاده است.';
  }catch(e){$('quranAudioStatus').textContent='دانلود ترجمه ناموفق بود: '+e.message}
+}
+
+async function downloadAllQuranTranslation(){
+ const id=$('quranTranslation').value;
+ if(!id||!translationEditions[id])return alert('ابتدا یکی از ترجمه‌ها را انتخاب کن.');
+ if(!quranData?.surahs?.length)return alert('ابتدا فهرست قرآن را بارگذاری کن.');
+ const surahs=quranData.surahs,edition=translationEditions[id];
+ const button=document.querySelector('[onclick="downloadAllQuranTranslation()"]');
+ if(button)button.disabled=true;
+ let completed=0,failed=[];
+ try{
+  for(const [index,surah] of surahs.entries()){
+   const number=Number(surah.number);
+   $('quranAudioStatus').textContent='دانلود ترجمهٔ '+translationNames[id]+' — سورهٔ '+number+' از '+surahs.length+'؛ '+completed+' سوره ذخیره شده';
+   try{
+    const verses=await getTranslation(number,id);
+    if(!Array.isArray(verses)||!verses.length)throw Error('متن ترجمه خالی است');
+    await saveQuranDownload('translation_'+edition+'_'+number,verses);
+    completed++;
+   }catch(error){failed.push(number)}
+   if(index<surahs.length-1)await new Promise(resolve=>setTimeout(resolve,150));
+  }
+  $('quranAudioStatus').textContent=failed.length
+   ? 'دانلود پایان یافت: '+completed+' سوره ذخیره شد؛ '+failed.length+' سوره ناموفق بود ('+failed.slice(0,20).join('، ')+'). برای موارد ناموفق دوباره تلاش کن.'
+   : 'ترجمهٔ کامل '+translationNames[id]+' برای هر ۱۱۴ سوره ذخیره شد و آفلاین قابل استفاده است.';
+ }catch(error){
+  $('quranAudioStatus').textContent='دانلود کامل متوقف شد: '+error.message+'؛ سوره‌های ذخیره‌شده باقی می‌مانند.';
+ }finally{if(button)button.disabled=false}
 }
 async function showSurah(){
  if(!quranData)return;
