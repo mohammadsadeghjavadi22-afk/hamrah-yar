@@ -6,6 +6,7 @@ import android.os.Build;
 import android.provider.Settings;
 import android.util.Base64;
 import com.getcapacitor.Plugin;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
