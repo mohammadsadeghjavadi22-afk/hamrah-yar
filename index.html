@@ -1301,6 +1301,22 @@ function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
  }
  if(isToday){startPrayerCountdown();scheduleBackgroundAdhan(timings);}
 }
+function translateOccasionToPersian(name){
+ const value=String(name||'').trim();
+ const key=value.toLowerCase().replace(/[_-]+/g,' ').replace(/\\s+/g,' ');
+ const map={
+  'ashura':'عاشورای حسینی','day of ashura':'عاشورای حسینی',
+  'arbaeen':'اربعین حسینی','arbaeen day':'اربعین حسینی',
+  'mawlid al nabi':'میلاد پیامبر اکرم (ص)','mawlid an nabi':'میلاد پیامبر اکرم (ص)','prophet muhammad birthday':'میلاد پیامبر اکرم (ص)',
+  'isra and miraj':'مبعث و معراج پیامبر (ص)','lailat al miraj':'شب معراج پیامبر (ص)',
+  'laylat al qadr':'شب قدر','night of power':'شب قدر',
+  'eid al fitr':'عید سعید فطر','eid ul fitr':'عید سعید فطر',
+  'eid al adha':'عید سعید قربان','eid ul adha':'عید سعید قربان',
+  'islamic new year':'آغاز سال نو قمری','first of muharram':'آغاز ماه محرم',
+  'day of arafah':'روز عرفه','lailat al baraat':'شب برات'
+ };
+ return map[key]||value;
+}
 async function getPrayerTimesForDate(date,options={}){
  const city=$('prayerCity').value.trim(),country=$('prayerCountry').value.trim();
  if(!city||!country){$('prayerResult').textContent='برای نمایش اوقات شرعی، ابتدا شهر و کشور را در تنظیمات ثبت کن.';return}
@@ -1320,7 +1336,7 @@ async function getPrayerTimesForDate(date,options={}){
   const url='https://api.aladhan.com/v1/timingsByCity/'+dateString+'?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method='+encodeURIComponent(method)+'&school=0';
   const response=await fetch(url);if(!response.ok)throw Error('پاسخ سرویس معتبر نیست');
   const data=await response.json();if(data.code!==200)throw Error('اطلاعات اوقات شرعی دریافت نشد.');
-  const timings=data.data.timings,holidays=data.data.date?.hijri?.holidays||[];
+  const timings=data.data.timings,holidays=(data.data.date?.hijri?.holidays||[]).map(translateOccasionToPersian);
   localStorage.setItem(key,JSON.stringify({timings,holidays,savedAt:Date.now(),date:dateString,year:new Date().getFullYear()}));
   localStorage.setItem('hy_prayer_city',city);localStorage.setItem('hy_prayer_country',country);localStorage.setItem('hy_prayer_method',method);
   renderPrayerTimes(timings,false,date,holidays);
