@@ -5,6 +5,10 @@ on:
   push:
     branches:
       - main
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
 
 jobs:
   build:
@@ -31,11 +35,54 @@ jobs:
       - name: Build web app
         run: npm run build
 
+      - name: Check embedded JavaScript syntax
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('www/index.html', 'utf8');
+          const scripts = html.split('<script>').slice(1).map(block => block.split('</script>')[0]);
+          fs.writeFileSync('/tmp/hamrah-yar-inline.js', scripts.join(''));
+          NODE
+          node --check /tmp/hamrah-yar-inline.js
+
       - name: Create Android project
         run: npx cap add android
 
       - name: Sync Android
         run: npx cap sync android
+
+      - name: Install native Android adhan service
+        run: |
+          mkdir -p android/app/src/main/java/ir/hamrahyar/app
+          cp native/android/app/src/main/java/ir/hamrahyar/app/*.java android/app/src/main/java/ir/hamrahyar/app/
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permissions = """<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+              <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+          <uses-permission android:name="android.permission.WAKE_LOCK" />
+              """
+          s = s.replace("<application", permissions + "<application", 1)
+          additions = """
+                  <service android:name=".AdhanPlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+                  <receiver android:name=".AdhanAlarmReceiver" android:exported="false" />
+                  <receiver android:name=".CalendarReminderReceiver" android:exported="false" />
+                  <receiver android:name=".AdhanBootReceiver" android:enabled="true" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.BOOT_COMPLETED" />
+                          <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                      </intent-filter>
+                  </receiver>
+          """
+          s = s.replace("</application>", additions + "\n    </application>", 1)
+          p.write_text(s)
+          PY
 
       - name: Build APK
         run: |
