@@ -26,21 +26,30 @@ import android.os.Looper;
 @CapacitorPlugin(name = "AdhanBackground", permissions = { @com.getcapacitor.annotation.Permission(alias = "notifications", strings = { android.Manifest.permission.POST_NOTIFICATIONS }), @com.getcapacitor.annotation.Permission(alias = "location", strings = { android.Manifest.permission.ACCESS_COARSE_LOCATION, android.Manifest.permission.ACCESS_FINE_LOCATION }) })
 public class AdhanBackgroundPlugin extends Plugin {
 
+    // Android 12+ lets users grant approximate location only. Treat either
+    // coarse or fine permission as sufficient, and select providers accordingly.
+    private boolean hasAnyLocationPermission() {
+        return getContext().checkCallingOrSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED
+                || getContext().checkCallingOrSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED;
+    }
+
     @PluginMethod
     public void requestLocationPermission(PluginCall call) {
-        if (hasPermission("location")) call.resolve();
+        if (hasAnyLocationPermission()) call.resolve();
         else requestPermissionForAlias("location", call, "locationPermissionCallback");
     }
 
     @com.getcapacitor.annotation.PermissionCallback
     private void locationPermissionCallback(PluginCall call) {
-        if (hasPermission("location")) call.resolve();
+        if (hasAnyLocationPermission()) call.resolve();
         else call.reject("اجازهٔ مکان داده نشد؛ برای اوقات شرعی می‌توانی شهر را دستی انتخاب کنی.");
     }
 
     @PluginMethod
     public void getCurrentLocation(PluginCall call) {
-        if (hasPermission("location")) {
+        if (hasAnyLocationPermission()) {
             locateOnce(call);
         } else {
             requestPermissionForAlias("location", call, "currentLocationPermissionCallback");
@@ -49,17 +58,25 @@ public class AdhanBackgroundPlugin extends Plugin {
 
     @com.getcapacitor.annotation.PermissionCallback
     private void currentLocationPermissionCallback(PluginCall call) {
-        if (hasPermission("location")) locateOnce(call);
+        if (hasAnyLocationPermission()) locateOnce(call);
         else call.reject("اجازهٔ مکان داده نشد.");
     }
 
     private void locateOnce(PluginCall call) {
         try {
             LocationManager manager = (LocationManager) getContext().getSystemService(android.content.Context.LOCATION_SERVICE);
-            boolean gps = manager.isProviderEnabled(LocationManager.GPS_PROVIDER);
-            boolean network = manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
+            boolean finePermission = getContext().checkCallingOrSelfPermission(
+                    android.Manifest.permission.ACCESS_FINE_LOCATION)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            boolean coarsePermission = getContext().checkCallingOrSelfPermission(
+                    android.Manifest.permission.ACCESS_COARSE_LOCATION)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            boolean gps = finePermission && manager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+            // Network location works with either fine or approximate permission.
+            boolean network = (finePermission || coarsePermission)
+                    && manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
             if (!gps && !network) {
-                call.reject("مکان‌یاب گوشی خاموش است؛ GPS یا Location را روشن کن.");
+                call.reject("مکان‌یاب گوشی خاموش است یا مجوز مکان فعال نیست؛ Location را روشن کن یا شهر را دستی انتخاب کن.");
                 return;
             }
             final Handler handler = new Handler(Looper.getMainLooper());
