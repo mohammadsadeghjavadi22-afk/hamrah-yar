@@ -1033,14 +1033,24 @@ async function enableCalendarReminders(){
  if(plugin){
   try{
    await plugin.requestCalendarNotificationPermission();
-   try{await plugin.scheduleCalendarReminders({reminders:flattenCalendarReminders()})}
-   catch(e){if(String(e).includes('Alarm')||String(e).includes('alarm')){await plugin.openExactAlarmSettings();return}throw e}
-   alert('اعلان‌ها فعال شدند و یادآوری‌های زمان‌دار برای پس‌زمینه ثبت شدند.');
-  }catch(e){alert('فعال‌سازی اعلان ناموفق بود: '+(e.message||e));}
+   const alarm=await plugin.canScheduleExactAlarms();
+   if(!alarm?.allowed){
+    const status=$('calendarReminderStatus');
+    if(status)status.textContent='در تنظیمات بازشده، اجازهٔ «هشدارها و یادآورها» را فعال کن و سپس این دکمه را دوباره بزن.';
+    await plugin.openExactAlarmSettings();
+    return;
+   }
+   await syncNativeCalendarReminders();
+   alert('مجوزها بررسی شدند و یادآوری‌های آینده برای اعلان پس‌زمینه ثبت شدند.');
+  }catch(e){
+   const status=$('calendarReminderStatus');
+   if(status)status.textContent='فعال‌سازی اعلان ناموفق بود: '+(e.message||e);
+  }
   return;
  }
  if(!('Notification'in window))return alert('اعلان در این مرورگر پشتیبانی نمی‌شود.');
- const p=await Notification.requestPermission();alert(p==='granted'?'اجازه اعلان داده شد؛ در نسخه وب یادآوری‌ها فقط هنگام بازبودن صفحه بررسی می‌شوند.':'اجازه اعلان داده نشد.');
+ const p=await Notification.requestPermission();
+ alert(p==='granted'?'اجازه اعلان داده شد؛ در نسخه وب یادآوری‌ها فقط هنگام بازبودن صفحه بررسی می‌شوند.':'اجازه اعلان داده نشد.');
 }
 function checkCalendarReminders(){if(!('Notification'in window)||Notification.permission!=='granted'||document.visibilityState!=='visible')return;const n=new Date(),k=calendarDateKey(n),t=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');(getCalendarReminders()[k]||[]).forEach((it,i)=>{const token=k+'_'+i+'_'+t;if(it.time===t&&!sessionStorage.getItem('hy_reminder_'+token)){new Notification('یادآوری همراه‌یار',{body:it.text});sessionStorage.setItem('hy_reminder_'+token,'1')}})}
 setInterval(checkCalendarReminders,15000);
@@ -1279,6 +1289,7 @@ function renderPrayerTimes(timings,offline=false,date=new Date(),holidays=[]){
   row.append(title,time);box.append(row);
  });
  $('prayerCityTitle').textContent=$('prayerCity').value.trim();
+ if($('homePrayerCity'))$('homePrayerCity').textContent=$('prayerCity').value.trim()?$('prayerCity').value.trim()+' ▾':'انتخاب شهر';
  $('prayerDate').textContent='تاریخ انتخاب‌شده: '+date.toLocaleDateString('fa-IR');
  $('prayerCacheStatus').textContent=offline?'اوقات ذخیره‌شده آفلاین':'اوقات شرعی دریافت و روی دستگاه ذخیره شد.';
  const homePrayer=$('homePrayerTimes'),homeOccasion=$('homeOccasion');
