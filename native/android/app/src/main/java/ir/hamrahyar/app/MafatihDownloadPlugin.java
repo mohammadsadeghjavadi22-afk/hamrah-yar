@@ -16,6 +16,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.io.FileInputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
@@ -98,7 +99,7 @@ public class MafatihDownloadPlugin extends Plugin {
         return pages;
     }
 
-    private void saveText(File file, String value) throws Exception {
+    private String readText(File file) throws Exception {\n        try (FileInputStream input = new FileInputStream(file); ByteArrayOutputStream output = new ByteArrayOutputStream()) {\n            byte[] buffer = new byte[16384]; int count; while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);\n            return output.toString("UTF-8");\n        }\n    }\n\n    private void saveText(File file, String value) throws Exception {
         try (FileOutputStream output = new FileOutputStream(file)) {
             output.write(value.getBytes(StandardCharsets.UTF_8));
             output.flush();
@@ -163,12 +164,12 @@ public class MafatihDownloadPlugin extends Plugin {
         try {
             File index = new File(dataDir(), "pages.json");
             if (!index.exists()) {
-                call.resolve(new JSObject().put("pages", new JSArray()));
+                JSObject empty = new JSObject();\n                empty.put("pages", new JSArray());\n                call.resolve(empty);
                 return;
             }
-            JSONArray pages = new JSONArray(new String(java.nio.file.Files.readAllBytes(index.toPath()), StandardCharsets.UTF_8));
+            JSONArray pages = new JSONArray(readText(index));
             JSObject result = new JSObject();
-            result.put("pages", JSArray.from(pages));
+            result.put("pages", new JSArray(pages.toString()));
             result.put("available", true);
             call.resolve(result);
         } catch (Exception e) {
@@ -189,7 +190,7 @@ public class MafatihDownloadPlugin extends Plugin {
                 call.reject("این بخش هنوز ذخیره نشده است.");
                 return;
             }
-            String html = new String(java.nio.file.Files.readAllBytes(page.toPath()), StandardCharsets.UTF_8);
+            String html = readText(page);
             JSObject result = new JSObject();
             result.put("html", html);
             call.resolve(result);
