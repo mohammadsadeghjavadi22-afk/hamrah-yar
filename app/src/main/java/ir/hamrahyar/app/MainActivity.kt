@@ -16,6 +16,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -36,6 +39,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun HamrahYarApp() {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val prefs = remember { context.getSharedPreferences("adhan_audio", android.content.Context.MODE_PRIVATE) }
     var tab by remember { mutableIntStateOf(0) }
     var audioUri by remember { mutableStateOf(prefs.getString("selected_uri", null)) }
@@ -61,6 +65,16 @@ private fun HamrahYarApp() {
         ) {
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
+    }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME && Build.VERSION.SDK_INT >= 31) {
+                val alarmManager = context.getSystemService(android.app.AlarmManager::class.java)
+                if (alarmManager.canScheduleExactAlarms()) AdhanScheduler.restore(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     MaterialTheme(colorScheme = darkColorScheme(primary = androidx.compose.ui.graphics.Color(0xFFB9A5FF), background = androidx.compose.ui.graphics.Color(0xFF0B1020), surface = androidx.compose.ui.graphics.Color(0xFF182238))) {
         Scaffold(
@@ -94,11 +108,11 @@ private fun HamrahYarApp() {
                     }
                     item { Button(onClick = {
                         val alarm = context.getSystemService(android.app.AlarmManager::class.java)
+                        AdhanScheduler.saveAndSchedule(context, times, enabled)
                         if (Build.VERSION.SDK_INT >= 31 && !alarm.canScheduleExactAlarms()) {
-                            status = "برای زمان‌بندی دقیق، مجوز هشدارها را در صفحه بعد فعال کن."
+                            status = "زمان‌ها ذخیره شدند؛ مجوز هشدار دقیق را فعال کن و به برنامه برگرد تا زمان‌بندی انجام شود."
                             context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
                         } else {
-                            AdhanScheduler.saveAndSchedule(context, times, enabled)
                             status = "زمان‌بندی اذان‌های انتخاب‌شده ذخیره شد."
                         }
                     }, modifier = Modifier.fillMaxWidth()) { Text("ذخیره و فعال‌سازی زمان‌بندی") } }
