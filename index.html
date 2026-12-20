@@ -1324,6 +1324,16 @@ $('adhanAuto').addEventListener('change',()=>{
  if(enabled)requestAdhanExactAlarmPermission();
  else if(prayerTimesData)scheduleBackgroundAdhan(prayerTimesData);
 });
+document.addEventListener('visibilitychange',async()=>{
+ if(document.visibilityState!=='visible'||$('adhanAuto')?.value!=='on')return;
+ const plugin=window.Capacitor?.Plugins?.AdhanBackground;
+ if(!plugin)return;
+ try{
+  const state=await plugin.canScheduleExactAlarms();
+  if(state?.allowed&&prayerTimesData)await scheduleBackgroundAdhan(prayerTimesData);
+  else if(!state?.allowed)$('adhanAudioStatus').textContent='برای فعال‌شدن زمان‌بندی، اجازهٔ «هشدارها و یادآورها» را در تنظیمات اندروید روشن کن.';
+ }catch(error){console.warn('Could not refresh adhan schedule',error)}
+});
 document.querySelectorAll('.adhanPrayer').forEach(el=>el.addEventListener('change',()=>{if(prayerTimesData)scheduleBackgroundAdhan(prayerTimesData)}));
 $('adhanVolume').addEventListener('input',()=>{
  $('adhanAudio').volume=Number($('adhanVolume').value)/100;
