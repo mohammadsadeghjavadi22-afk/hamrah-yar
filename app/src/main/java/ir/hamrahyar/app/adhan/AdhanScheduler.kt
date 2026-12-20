@@ -35,8 +35,13 @@ object AdhanScheduler {
         val pending = PendingIntent.getBroadcast(context, prayer.hashCode(), intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val manager = context.getSystemService(AlarmManager::class.java)
-        if (Build.VERSION.SDK_INT >= 23) manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
-        else manager.setExact(AlarmManager.RTC_WAKEUP, at, pending)
+        try {
+            if (Build.VERSION.SDK_INT >= 31 && !manager.canScheduleExactAlarms()) return
+            if (Build.VERSION.SDK_INT >= 23) manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+            else manager.setExact(AlarmManager.RTC_WAKEUP, at, pending)
+        } catch (_: SecurityException) {
+            // The UI requests the exact-alarm special access before scheduling.
+        }
     }
 
     fun cancelAll(context: Context) {
