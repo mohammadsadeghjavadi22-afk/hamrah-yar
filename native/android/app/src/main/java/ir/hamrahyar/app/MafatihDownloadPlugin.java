@@ -221,7 +221,7 @@ public class MafatihDownloadPlugin extends Plugin {
             JSONArray stored = new JSONArray(readText(new File(dataDir(), "pages.json")));
             JSONArray matches = new JSONArray();
             if (query.length() < 2) {
-                result.put("pages", new JSArray(matches));
+                result.put("pages", new JSArray("[]"));
                 call.resolve(result);
                 return;
             }
